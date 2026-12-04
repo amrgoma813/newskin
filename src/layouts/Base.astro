@@ -17,11 +17,6 @@ const { title, note } = Astro.props;
 <link rel="apple-touch-icon" href="/icon-180.png">
 </head>
 <body class="bg-ivory-50 text-stone-900 font-sans antialiased">
-{note && (
-  <div class="bg-amber-100 px-4 py-2 text-center text-[13px] font-semibold text-amber-900">
-    نسخة تجريبية للمراجعة فقط: مفيش أسعار ولا صور حقيقية ولا أي حاجة منشورة.
-  </div>
-)}
 <slot />
 <script>
   if ('serviceWorker' in navigator) {
