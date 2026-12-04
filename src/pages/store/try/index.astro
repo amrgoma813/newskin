@@ -2,156 +2,200 @@
 import Store from '../../../layouts/Store.astro';
 import catalog from '../../../data/catalog.json';
 
-// Every piece here is drawn from the catalogue; the photo never leaves the device.
 const items = catalog.map((d) => ({
   code: d.code,
   title: d.title,
   img: d.img,
-  kind: d.kind || 'design',
   size: d.kind === 'piece' ? '80×50 سم' : 'حسب المقاس',
 }));
-const itemsJson = JSON.stringify(items);
+const samples = [
+  { img: '/img/places/kitchens.jpg', label: 'مطبخ خشب' },
+  { img: '/img/kitchen-work.jpg', label: 'مطبخ أبيض' },
+  { img: '/img/places/living.jpg', label: 'صالون' },
+];
 ---
 
 <Store title="جرّب التصميم على صورتك - نيو سكين">
-  <section class="bg-ivory-50 py-10">
+  <section class="bg-ivory-50 py-8">
     <div class="mx-auto max-w-[1360px] px-5">
       <nav class="text-[12px] text-stone-500"><a href="/store/">الرئيسية</a> / جرّب على صورتك</nav>
-      <h1 class="mt-3 text-2xl font-extrabold text-forest-950 md:text-3xl">جرّب التصميم على صورة مطبخك</h1>
-      <p class="mt-2 max-w-2xl text-sm leading-7 text-stone-600">ارفع صورة المكان، اختار التصميم، وظبّط مكانه ومقاسه على الحيطة. الصورة بتتظبط هنا في المتصفح بس، ومش بتطلع من جهازك.</p>
+      <h1 class="mt-2 text-2xl font-extrabold text-forest-950 md:text-3xl">جرّب التصميم على صورة مطبخك</h1>
+      <p class="mt-2 max-w-2xl text-sm leading-7 text-stone-600">ارفع صورة المكان، حط الأربع زوايا على الحيطة، واختار التصميم. الصورة بتفضل على تليفونك وبتتظبط في المتصفح، ومش بتترفع على أي سيرفر.</p>
 
-      <div class="mt-6 grid gap-6 lg:grid-cols-[1fr_360px]">
-        <!-- canvas stage -->
+      <div class="mt-5 grid gap-5 lg:grid-cols-[1fr_340px]">
+        <!-- stage -->
         <div>
-          <div id="stage" class="relative overflow-hidden rounded-2xl border border-stone-300 bg-stone-200">
+          <div class="relative overflow-hidden rounded-2xl border border-stone-300 bg-stone-200">
             <canvas id="cv" class="block w-full touch-none"></canvas>
-            <div id="empty" class="absolute inset-0 grid place-items-center bg-ivory-100/95 p-6 text-center">
+            <div id="empty" class="absolute inset-0 grid place-items-center bg-ivory-100/95 p-5 text-center">
               <div>
-                <p class="text-sm font-bold text-forest-950">ارفع صورة المكان الأول</p>
-                <p class="mt-1 text-[12px] text-stone-600">صورة من موبايلك لمطبخك أو الحيطة اللي عايز تغيرها.</p>
-                <label class="mt-4 inline-flex cursor-pointer items-center gap-2 rounded-full bg-forest-900 px-5 py-3 text-sm font-bold text-white">
+                <p class="text-sm font-bold text-forest-950">ارفع صورة المكان</p>
+                <p class="mt-1 text-[12px] text-stone-600">صورة من موبايلك، وأحسن حاجة صورة للحيطة بشكل مستقيم.</p>
+                <label class="mt-3 inline-flex cursor-pointer items-center gap-2 rounded-full bg-forest-900 px-5 py-3 text-sm font-bold text-white">
                   اختار صورة
                   <input id="file" type="file" accept="image/*" class="hidden" />
                 </label>
+                <p class="mt-3 text-[11px] text-stone-500">أو جرّب على صورة جاهزة:</p>
+                <div class="mt-2 flex flex-wrap justify-center gap-2">
+                  {samples.map((s) => (
+                    <button data-sample={s.img} class="overflow-hidden rounded-lg ring-1 ring-stone-300">
+                      <img src={s.img} alt={s.label} class="h-14 w-20 object-cover" />
+                    </button>
+                  ))}
+                </div>
               </div>
             </div>
+            <div id="readout" class="pointer-events-none absolute bottom-2 left-2 hidden rounded-md bg-forest-950/80 px-2 py-1 text-[11px] font-bold text-gold-300" dir="rtl"></div>
           </div>
 
-          <div id="tools" class="mt-4 hidden flex-wrap items-center gap-3 rounded-xl bg-white p-4 ring-1 ring-stone-200">
-            <button id="mode-rect" class="rounded-full bg-forest-900 px-4 py-2 text-[12px] font-bold text-white">مستقيم</button>
-            <button id="mode-quad" class="rounded-full bg-white px-4 py-2 text-[12px] font-bold text-forest-900 ring-1 ring-stone-300">4 زوايا الحيطة</button>
-            <button id="reset" class="rounded-full bg-white px-4 py-2 text-[12px] font-bold text-forest-900 ring-1 ring-stone-300">إعادة ضبط</button>
-            <span id="hint" class="text-[11px] text-stone-500"></span>
+          <div id="tools" class="mt-3 hidden flex-wrap items-center gap-2">
+            <button id="m-corners" class="rounded-full bg-forest-900 px-4 py-2.5 text-[12px] font-bold text-white">زوايا الحيطة</button>
+            <button id="m-erase" class="rounded-full bg-white px-4 py-2.5 text-[12px] font-bold text-forest-900 ring-1 ring-stone-300">مسح</button>
+            <button id="m-compare" class="rounded-full bg-white px-4 py-2.5 text-[12px] font-bold text-forest-900 ring-1 ring-stone-300">قبل / بعد</button>
+            <button id="reset" class="rounded-full bg-white px-4 py-2.5 text-[12px] font-bold text-forest-900 ring-1 ring-stone-300">إعادة ضبط</button>
+            <span id="hint" class="text-[11px] text-stone-500">اسحب الزوايا على أركان الحيطة.</span>
           </div>
 
-          <div id="sliders" class="mt-3 hidden gap-4 rounded-xl bg-white p-4 ring-1 ring-stone-200 sm:flex">
-            <label class="flex-1 text-[12px] font-bold text-forest-900">
-              المقاس
-              <input id="size" type="range" min="8" max="90" value="34" class="mt-2 w-full accent-forest-900" />
-            </label>
-            <label class="flex-1 text-[12px] font-bold text-forest-900">
-              الدوران
-              <input id="rot" type="range" min="-40" max="40" value="0" class="mt-2 w-full accent-forest-900" />
-            </label>
+          <div id="sliders" class="mt-3 hidden space-y-3 rounded-xl bg-white p-4 ring-1 ring-stone-200">
+            <div class="grid gap-3 sm:grid-cols-2">
+              <label class="text-[12px] font-bold text-forest-900">عرض الحيطة (سم)
+                <input id="wall" type="number" value="300" min="40" max="2000" step="10" class="mt-1 w-full rounded-lg border border-stone-300 px-3 py-2 text-sm" />
+              </label>
+              <label class="text-[12px] font-bold text-forest-900">مقاس وحدة التصميم (سم)
+                <input id="repeat" type="number" value="60" min="10" max="500" step="5" class="mt-1 w-full rounded-lg border border-stone-300 px-3 py-2 text-sm" />
+              </label>
+              <label class="text-[12px] font-bold text-forest-900">قوة الإضاءة والظل <span id="lightv" class="text-stone-500">65%</span>
+                <input id="light" type="range" min="0" max="100" value="65" class="mt-2 w-full accent-forest-900" />
+              </label>
+              <label class="text-[12px] font-bold text-forest-900">شفافية التصميم <span id="opv" class="text-stone-500">100%</span>
+                <input id="opacity" type="range" min="10" max="100" value="100" class="mt-2 w-full accent-forest-900" />
+              </label>
+              <label class="text-[12px] font-bold text-forest-900">حجم الفرشاة <span id="brushv" class="text-stone-500">40</span>
+                <input id="brush" type="range" min="10" max="160" value="40" class="mt-2 w-full accent-forest-900" />
+              </label>
+            </div>
           </div>
         </div>
 
-        <!-- side panel -->
+        <!-- side -->
         <aside class="space-y-4">
           <div class="rounded-2xl bg-white p-4 ring-1 ring-stone-200">
             <p class="text-[13px] font-bold text-forest-950">اختار التصميم</p>
-            <div id="picker" class="mt-3 grid max-h-[320px] grid-cols-3 gap-2 overflow-y-auto pl-1"></div>
+            <div id="picker" class="mt-3 grid max-h-[300px] grid-cols-3 gap-2 overflow-y-auto"></div>
           </div>
-
           <div class="rounded-2xl bg-white p-4 ring-1 ring-stone-200">
             <p class="text-[13px] font-bold text-forest-950">الطلب</p>
             <p id="chosen" class="mt-1 text-[11px] text-stone-500">مفيش تصميم مختار</p>
             <button id="share" class="mt-3 w-full rounded-full bg-forest-900 px-5 py-3 text-sm font-bold text-white">ابعت الطلب بالصورة</button>
             <button id="download" class="mt-2 w-full rounded-full bg-white px-5 py-3 text-sm font-bold text-forest-900 ring-1 ring-stone-300">نزّل الصورة</button>
-            <p class="mt-3 text-[11px] leading-5 text-stone-500">الصورة والطلب بيروحوا على واتساب من موبايلك. مفيش رفع على أي سيرفر ومفيش دفع على الموقع.</p>
+            <p class="mt-3 text-[11px] leading-5 text-stone-500">الصورة بتفضل على جهازك ومش بتترفع على أي سيرفر. الطلب بيروح على واتساب من موبايلك، ومفيش دفع على الموقع.</p>
           </div>
         </aside>
       </div>
     </div>
   </section>
 
-  <script define:vars={{ itemsJson }}>
-    const items = JSON.parse(itemsJson);
+  <script define:vars={{ items }}>
+    const ITEMS = items;
     const cv = document.getElementById('cv');
     const ctx = cv.getContext('2d');
-    const stage = document.getElementById('stage');
     const empty = document.getElementById('empty');
     const tools = document.getElementById('tools');
     const sliders = document.getElementById('sliders');
     const hint = document.getElementById('hint');
+    const readout = document.getElementById('readout');
     const chosenEl = document.getElementById('chosen');
-    const sizeInput = document.getElementById('size');
-    const rotInput = document.getElementById('rot');
-    const modeRectBtn = document.getElementById('mode-rect');
-    const modeQuadBtn = document.getElementById('mode-quad');
+    const wallIn = document.getElementById('wall');
+    const repeatIn = document.getElementById('repeat');
+    const lightIn = document.getElementById('light');
+    const opIn = document.getElementById('opacity');
+    const brushIn = document.getElementById('brush');
 
-    let photo = null;           // HTMLImageElement of the room photo
-    let designImg = null;       // HTMLImageElement of the chosen design
-    let design = null;          // chosen item
-    let mode = 'rect';
-    let rect = { cx: 0, cy: 0, w: 0, rot: 0 };
-    let quad = [];              // 4 points once picked
-    let picking = false;        // waiting for the 4 taps
-    let drag = null;            // {type:'move'|'corner', index}
-
-    const ASPECT = 1.6;         // pieces are 80×50
+    let photo = null, photoCv = null;
+    let designImg = null, design = null, tileCv = null;
+    let mode = 'corners';
+    let quad = [];             // 4 points in canvas px
+    let eraseCv = null;        // mask: painted = erased
+    let divider = 0.5;         // 0..1 of canvas width
+    let drag = null;
+    let showBefore = false;
+    const MESH = 12;
 
     // ---------- picker ----------
     const picker = document.getElementById('picker');
-    items.forEach((it) => {
+    const want = new URLSearchParams(location.search).get('d');
+    ITEMS.forEach((it, idx) => {
       const b = document.createElement('button');
       b.className = 'overflow-hidden rounded-lg ring-1 ring-stone-200';
-      b.innerHTML = `<img src="${it.img}" alt="${it.title}" class="aspect-square w-full object-cover"><span class="block px-1 py-1 text-[10px] font-bold text-forest-900">${it.title}</span>`;
+      b.innerHTML = `<img src="${it.img}" alt="${it.title}" class="aspect-square w-full object-cover" loading="lazy"><span class="block px-1 py-1 text-[10px] font-bold text-forest-900">${it.title}</span>`;
       b.addEventListener('click', () => {
         design = it;
         chosenEl.textContent = `${it.title} (${it.code})`;
         const im = new Image();
-        im.onload = () => { designImg = im; render(); };
+        im.onload = () => { designImg = im; buildTile(); render(); };
         im.src = it.img;
-        [...picker.children].forEach((c) => c.classList.remove('ring-forest-900', 'ring-2'));
-        b.classList.add('ring-forest-900', 'ring-2');
+        [...picker.children].forEach((c) => c.classList.remove('ring-forest-900','ring-2'));
+        b.classList.add('ring-forest-900','ring-2');
       });
       picker.appendChild(b);
+      if (want && it.code === want) b.click();
     });
 
-    // ---------- photo ----------
+    // ---------- photo intake: EXIF-aware, downscaled to 1600 long edge ----------
+    async function loadPhoto(src) {
+      let bmp;
+      if (src instanceof File || src instanceof Blob) {
+        bmp = await createImageBitmap(src, { imageOrientation: 'from-image' });
+      } else {
+        const r = await fetch(src);
+        bmp = await createImageBitmap(await r.blob(), { imageOrientation: 'from-image' });
+      }
+      const max = 1600;
+      const s = Math.min(1, max / Math.max(bmp.width, bmp.height));
+      const w = Math.round(bmp.width * s), h = Math.round(bmp.height * s);
+      photoCv = document.createElement('canvas');
+      photoCv.width = w; photoCv.height = h;
+      photoCv.getContext('2d').drawImage(bmp, 0, 0, w, h);
+      photo = photoCv;
+      cv.width = w; cv.height = h;
+      eraseCv = document.createElement('canvas');
+      eraseCv.width = w; eraseCv.height = h;
+      quad = [
+        { x: w * 0.18, y: h * 0.22 }, { x: w * 0.82, y: h * 0.22 },
+        { x: w * 0.82, y: h * 0.72 }, { x: w * 0.18, y: h * 0.72 },
+      ];
+      empty.classList.add('hidden');
+      tools.classList.remove('hidden'); tools.classList.add('flex');
+      sliders.classList.remove('hidden');
+      setMode('corners');
+      render();
+    }
+
     document.getElementById('file').addEventListener('change', (e) => {
       const f = e.target.files && e.target.files[0];
-      if (!f) return;
-      const url = URL.createObjectURL(f);
-      const im = new Image();
-      im.onload = () => {
-        photo = im;
-        const max = 1600;
-        const s = Math.min(1, max / Math.max(im.width, im.height));
-        cv.width = Math.round(im.width * s);
-        cv.height = Math.round(im.height * s);
-        empty.classList.add('hidden');
-        tools.classList.remove('hidden');
-        tools.classList.add('flex');
-        sliders.classList.remove('hidden');
-        rect = { cx: cv.width / 2, cy: cv.height * 0.42, w: cv.width * 0.34, rot: 0 };
-        sizeInput.value = 34; rotInput.value = 0;
-        setMode('rect');
-        render();
-      };
-      im.src = url;
+      if (f) loadPhoto(f);
+    });
+    document.querySelectorAll('[data-sample]').forEach((b) => {
+      b.addEventListener('click', () => loadPhoto(b.dataset.sample));
     });
 
-    // ---------- geometry ----------
-    const rectCorners = () => {
-      const h = rect.w / ASPECT;
-      const c = Math.cos(rect.rot), s = Math.sin(rect.rot);
-      const pts = [[-rect.w / 2, -h / 2], [rect.w / 2, -h / 2], [rect.w / 2, h / 2], [-rect.w / 2, h / 2]];
-      return pts.map(([x, y]) => ({ x: rect.cx + x * c - y * s, y: rect.cy + x * s + y * c }));
-    };
+    // ---------- tiled pattern at the real repeat size ----------
+    function buildTile() {
+      if (!designImg) return;
+      const wallCm = Math.max(40, +wallIn.value || 300);
+      const repCm = Math.max(10, +repeatIn.value || 60);
+      const repeats = Math.min(12, Math.max(1, wallCm / repCm));
+      const px = Math.min(1024, Math.round(designImg.width * Math.min(1, 512 / designImg.width)));
+      const n = Math.ceil(repeats);
+      const t = document.createElement('canvas');
+      t.width = px * n; t.height = px * Math.ceil(n / 1);
+      const c = t.getContext('2d');
+      for (let y = 0; y < t.height; y += px) for (let x = 0; x < t.width; x += px) c.drawImage(designImg, x, y, px, px);
+      tileCv = t;
+    }
 
-    function drawTriangleAffine(img, s0, s1, s2, d0, d1, d2) {
+    // ---------- mesh warp: 12x12 cells, two affine triangles each ----------
+    function drawTriangleAffine(img, s0, s1, s2, d0, d1, d2, target) {
       const den = s0.x * (s1.y - s2.y) + s1.x * (s2.y - s0.y) + s2.x * (s0.y - s1.y);
       if (!den) return;
       const a = (d0.x * (s1.y - s2.y) + d1.x * (s2.y - s0.y) + d2.x * (s0.y - s1.y)) / den;
@@ -160,68 +204,168 @@ const itemsJson = JSON.stringify(items);
       const d = (d0.y * (s2.x - s1.x) + d1.y * (s0.x - s2.x) + d2.y * (s1.x - s0.x)) / den;
       const e = (d0.x * (s1.x * s2.y - s2.x * s1.y) + d1.x * (s2.x * s0.y - s0.x * s2.y) + d2.x * (s0.x * s1.y - s1.x * s0.y)) / den;
       const f = (d0.y * (s1.x * s2.y - s2.x * s1.y) + d1.y * (s2.x * s0.y - s0.x * s2.y) + d2.y * (s0.x * s1.y - s1.x * s0.y)) / den;
-      ctx.save();
-      ctx.beginPath();
-      ctx.moveTo(d0.x, d0.y); ctx.lineTo(d1.x, d1.y); ctx.lineTo(d2.x, d2.y); ctx.closePath();
-      ctx.clip();
-      ctx.setTransform(a, b, c, d, e, f);
-      ctx.drawImage(img, 0, 0);
-      ctx.restore();
+      target.save();
+      target.beginPath();
+      target.moveTo(d0.x, d0.y); target.lineTo(d1.x, d1.y); target.lineTo(d2.x, d2.y); target.closePath();
+      target.clip();
+      target.setTransform(a, b, c, d, e, f);
+      target.drawImage(img, 0, 0);
+      target.restore();
+    }
+
+    // bilinear point inside the quad for (u,v)
+    function quadPoint(u, v) {
+      const [p0, p1, p2, p3] = quad;
+      const top = { x: p0.x + (p1.x - p0.x) * u, y: p0.y + (p1.y - p0.y) * u };
+      const bot = { x: p3.x + (p2.x - p3.x) * u, y: p3.y + (p2.y - p3.y) * u };
+      return { x: top.x + (bot.x - top.x) * v, y: top.y + (bot.y - top.y) * v };
+    }
+
+    function warpLayer() {
+      const layer = document.createElement('canvas');
+      layer.width = cv.width; layer.height = cv.height;
+      const g = layer.getContext('2d');
+      if (!tileCv || quad.length !== 4) return layer;
+      const tw = tileCv.width, th = tileCv.height;
+      for (let i = 0; i < MESH; i++) {
+        for (let j = 0; j < MESH; j++) {
+          const u0 = i / MESH, u1 = (i + 1) / MESH, v0 = j / MESH, v1 = (j + 1) / MESH;
+          const d00 = quadPoint(u0, v0), d10 = quadPoint(u1, v0), d11 = quadPoint(u1, v1), d01 = quadPoint(u0, v1);
+          const s00 = { x: u0 * tw, y: v0 * th }, s10 = { x: u1 * tw, y: v0 * th };
+          const s11 = { x: u1 * tw, y: v1 * th }, s01 = { x: u0 * tw, y: v1 * th };
+          drawTriangleAffine(tileCv, s00, s10, s11, d00, d10, d11, g);
+          drawTriangleAffine(tileCv, s00, s11, s01, d00, d11, d01, g);
+        }
+      }
+      // erase brush: painted areas drop out
+      g.globalCompositeOperation = 'destination-out';
+      g.drawImage(eraseCv, 0, 0);
+      g.globalCompositeOperation = 'source-over';
+      return layer;
+    }
+
+    function compose(includeUI = false) {
+      const out = document.createElement('canvas');
+      out.width = cv.width; out.height = cv.height;
+      const g = out.getContext('2d');
+      g.drawImage(photoCv, 0, 0);
+      const layer = warpLayer();
+      const light = (+lightIn.value) / 100;
+      const op = (+opIn.value) / 100;
+      if (designImg) {
+        g.globalAlpha = light;
+        g.globalCompositeOperation = 'multiply';
+        g.drawImage(layer, 0, 0);
+        g.globalCompositeOperation = 'source-over';
+        g.globalAlpha = 1;
+        // opacity: fade the whole effect back toward the original photo
+        g.globalAlpha = 1 - op;
+        g.drawImage(photoCv, 0, 0);
+        g.globalAlpha = 1;
+      }
+      return { canvas: out, layer };
+    }
+
+    let rafPending = false;
+    function requestRender() {
+      if (rafPending) return;
+      rafPending = true;
+      requestAnimationFrame(() => { rafPending = false; render(); });
     }
 
     function render() {
       if (!photo) return;
+      const { canvas: out } = compose();
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.clearRect(0, 0, cv.width, cv.height);
-      ctx.drawImage(photo, 0, 0, cv.width, cv.height);
-      if (designImg) {
-        if (mode === 'quad' && quad.length === 4) {
-          const w = designImg.width, h = designImg.height;
-          const S = [{ x: 0, y: 0 }, { x: w, y: 0 }, { x: w, y: h }, { x: 0, y: h }];
-          drawTriangleAffine(designImg, S[0], S[1], S[2], quad[0], quad[1], quad[2]);
-          drawTriangleAffine(designImg, S[0], S[2], S[3], quad[0], quad[2], quad[3]);
-        } else if (mode === 'rect') {
-          const h = rect.w / ASPECT;
-          ctx.save();
-          ctx.translate(rect.cx, rect.cy);
-          ctx.rotate(rect.rot);
-          ctx.drawImage(designImg, -rect.w / 2, -h / 2, rect.w, h);
-          ctx.restore();
-        }
+      ctx.drawImage(showBefore ? photoCv : out, 0, 0);
+      if (showBefore) return;
+
+      // before/after divider
+      if (mode === 'compare' && !showBefore) {
+        ctx.save();
+        ctx.globalAlpha = 1;
+        ctx.beginPath(); ctx.rect(0, 0, cv.width * divider, cv.height); ctx.clip();
+        ctx.drawImage(photoCv, 0, 0);
+        ctx.restore();
+        const x = cv.width * divider;
+        ctx.save();
+        ctx.strokeStyle = '#c9a227'; ctx.lineWidth = Math.max(2, cv.width / 500);
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, cv.height); ctx.stroke();
+        ctx.beginPath(); ctx.arc(x, cv.height / 2, cv.width * 0.03, 0, Math.PI * 2);
+        ctx.fillStyle = '#c9a227'; ctx.fill();
+        ctx.strokeStyle = '#061a0f'; ctx.lineWidth = 3; ctx.stroke();
+        ctx.restore();
       }
-      // handles
-      const pts = mode === 'quad' && quad.length ? quad : (mode === 'rect' && designImg ? rectCorners() : []);
-      ctx.save();
-      pts.forEach((p, i) => {
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, 9, 0, Math.PI * 2);
-        ctx.fillStyle = i < (picking ? quad.length : 4) ? '#c9a227' : 'rgba(201,162,39,.35)';
-        ctx.fill();
-        ctx.strokeStyle = '#061a0f'; ctx.lineWidth = 2; ctx.stroke();
-      });
-      ctx.restore();
+
+      // corner handles (44px minimum, scaled to canvas px)
+      if (mode === 'corners' && quad.length === 4) {
+        const r = Math.max(22, cv.width / 40);
+        quad.forEach((p) => {
+          ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(201,162,39,.35)'; ctx.fill();
+          ctx.beginPath(); ctx.arc(p.x, p.y, r * 0.45, 0, Math.PI * 2);
+          ctx.fillStyle = '#c9a227'; ctx.fill();
+          ctx.strokeStyle = '#061a0f'; ctx.lineWidth = 2; ctx.stroke();
+        });
+      }
+
+      // loupe while dragging a corner
+      if (drag && drag.type === 'corner') {
+        const p = quad[drag.index];
+        const R = cv.width * 0.14, Z = 2.2;
+        const cx = Math.min(Math.max(p.x, R), cv.width - R);
+        const cy = Math.max(R, p.y - R * 1.6);
+        ctx.save();
+        ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.clip();
+        ctx.drawImage(cv, p.x - R / Z, p.y - R / Z, (2 * R) / Z, (2 * R) / Z, cx - R, cy - R, 2 * R, 2 * R);
+        ctx.restore();
+        ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2);
+        ctx.strokeStyle = '#c9a227'; ctx.lineWidth = 3; ctx.stroke();
+      }
+
+      // readout: real size of the wall area
+      if (quad.length === 4) {
+        const wallCm = +wallIn.value || 300;
+        const top = Math.hypot(quad[1].x - quad[0].x, quad[1].y - quad[0].y);
+        const left = Math.hypot(quad[3].x - quad[0].x, quad[3].y - quad[0].y);
+        const hCm = Math.round((left / top) * wallCm);
+        readout.textContent = `عرض ${wallCm} سم × ارتفاع ~${hCm} سم`;
+        readout.classList.remove('hidden');
+      }
     }
 
+    // ---------- modes ----------
+    const btnCorners = document.getElementById('m-corners');
+    const btnErase = document.getElementById('m-erase');
+    const btnCompare = document.getElementById('m-compare');
     function setMode(m) {
       mode = m;
-      picking = m === 'quad' && quad.length < 4;
-      if (m === 'quad' && quad.length === 0) hint.textContent = 'اضغط على 4 زوايا الحيطة في الصورة بالترتيب.';
-      else if (m === 'quad') hint.textContent = 'اسحب أي زاوية عشان تظبطها.';
-      else hint.textContent = 'اسحب القطعة على الحيطة، واستخدم المقاس والدوران.';
-      modeRectBtn.className = m === 'rect' ? 'rounded-full bg-forest-900 px-4 py-2 text-[12px] font-bold text-white' : 'rounded-full bg-white px-4 py-2 text-[12px] font-bold text-forest-900 ring-1 ring-stone-300';
-      modeQuadBtn.className = m === 'quad' ? 'rounded-full bg-forest-900 px-4 py-2 text-[12px] font-bold text-white' : 'rounded-full bg-white px-4 py-2 text-[12px] font-bold text-forest-900 ring-1 ring-stone-300';
+      const on = 'rounded-full bg-forest-900 px-4 py-2.5 text-[12px] font-bold text-white';
+      const off = 'rounded-full bg-white px-4 py-2.5 text-[12px] font-bold text-forest-900 ring-1 ring-stone-300';
+      btnCorners.className = m === 'corners' ? on : off;
+      btnErase.className = m === 'erase' ? on : off;
+      btnCompare.className = m === 'compare' ? on : off;
+      hint.textContent = m === 'corners' ? 'اسحب الزوايا على أركان الحيطة.'
+        : m === 'erase' ? 'اسحب بإصبعك على الحاجة اللي عايزها تفضل قدام التصميم.'
+        : 'اسحب الفاصل، أو اضغط مطوّل على الصورة تشوف قبل.';
       render();
     }
-
-    modeRectBtn.addEventListener('click', () => { quad = []; setMode('rect'); });
-    modeQuadBtn.addEventListener('click', () => { quad = []; setMode('quad'); });
+    btnCorners.addEventListener('click', () => setMode('corners'));
+    btnErase.addEventListener('click', () => setMode('erase'));
+    btnCompare.addEventListener('click', () => setMode('compare'));
     document.getElementById('reset').addEventListener('click', () => {
-      quad = []; rect = { cx: cv.width / 2, cy: cv.height * 0.42, w: cv.width * 0.34, rot: 0 };
-      sizeInput.value = 34; rotInput.value = 0; setMode('rect');
+      if (!photo) return;
+      quad = [{ x: cv.width * 0.18, y: cv.height * 0.22 }, { x: cv.width * 0.82, y: cv.height * 0.22 },
+              { x: cv.width * 0.82, y: cv.height * 0.72 }, { x: cv.width * 0.18, y: cv.height * 0.72 }];
+      eraseCv.getContext('2d').clearRect(0, 0, cv.width, cv.height);
+      divider = 0.5; setMode('corners');
     });
 
-    sizeInput.addEventListener('input', () => { rect.w = cv.width * (+sizeInput.value / 100); render(); });
-    rotInput.addEventListener('input', () => { rect.rot = (+rotInput.value * Math.PI) / 180; render(); });
+    [wallIn, repeatIn].forEach((el) => el.addEventListener('input', () => { buildTile(); render(); }));
+    lightIn.addEventListener('input', () => { document.getElementById('lightv').textContent = lightIn.value + '%'; render(); });
+    opIn.addEventListener('input', () => { document.getElementById('opv').textContent = opIn.value + '%'; render(); });
+    brushIn.addEventListener('input', () => { document.getElementById('brushv').textContent = brushIn.value; });
 
     // ---------- pointer ----------
     const toCanvas = (ev) => {
@@ -231,75 +375,95 @@ const itemsJson = JSON.stringify(items);
     cv.addEventListener('pointerdown', (ev) => {
       if (!photo) return;
       const p = toCanvas(ev);
-      if (mode === 'quad' && picking) {
-        quad.push(p);
-        if (quad.length === 4) { picking = false; hint.textContent = 'اسحب أي زاوية عشان تظبطها.'; }
-        render(); return;
-      }
-      if (mode === 'quad' && quad.length === 4) {
-        const i = quad.findIndex((q) => Math.hypot(q.x - p.x, q.y - p.y) < 28);
-        if (i >= 0) { drag = { type: 'corner', index: i }; cv.setPointerCapture(ev.pointerId); }
+      if (mode === 'corners') {
+        const r = Math.max(30, cv.width / 30);
+        let best = -1, bd = 1e9;
+        quad.forEach((q, i) => { const d = Math.hypot(q.x - p.x, q.y - p.y); if (d < bd) { bd = d; best = i; } });
+        if (bd < r * 1.6) { drag = { type: 'corner', index: best }; cv.setPointerCapture(ev.pointerId); render(); }
         return;
       }
-      if (mode === 'rect' && designImg) {
-        drag = { type: 'move', dx: p.x - rect.cx, dy: p.y - rect.cy };
+      if (mode === 'erase') {
+        drag = { type: 'erase' };
         cv.setPointerCapture(ev.pointerId);
+        paintErase(p);
+        return;
+      }
+      if (mode === 'compare') {
+        drag = { type: 'divider' };
+        cv.setPointerCapture(ev.pointerId);
+        divider = Math.min(1, Math.max(0, p.x / cv.width));
+        render();
       }
     });
     cv.addEventListener('pointermove', (ev) => {
       if (!drag) return;
       const p = toCanvas(ev);
-      if (drag.type === 'move') { rect.cx = p.x - drag.dx; rect.cy = p.y - drag.dy; }
-      else quad[drag.index] = p;
-      render();
+      if (drag.type === 'corner') { quad[drag.index] = p; requestRender(); }
+      else if (drag.type === 'erase') { paintErase(p); }
+      else if (drag.type === 'divider') { divider = Math.min(1, Math.max(0, p.x / cv.width)); render(); }
     });
-    const endDrag = () => { drag = null; };
-    cv.addEventListener('pointerup', endDrag);
-    cv.addEventListener('pointercancel', endDrag);
+    const end = () => { drag = null; if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; } showBefore = false; render(); };
+    cv.addEventListener('pointerup', end);
+    cv.addEventListener('pointercancel', end);
 
-    // ---------- output ----------
-    function composeBlob() {
-      return new Promise((resolve) => {
-        const out = document.createElement('canvas');
-        out.width = cv.width; out.height = cv.height;
-        out.getContext('2d').drawImage(cv, 0, 0);
-        out.toBlob((b) => resolve(b), 'image/jpeg', 0.92);
-      });
+    function paintErase(p) {
+      const g = eraseCv.getContext('2d');
+      const r = (+brushIn.value) * (cv.width / 800);
+      g.beginPath(); g.arc(p.x, p.y, Math.max(8, r), 0, Math.PI * 2);
+      g.fillStyle = '#000'; g.fill();
+      render();
     }
 
-    function orderText() {
-      const d = design ? `${design.title} (${design.code})` : 'بدون تصميم';
-      return [
-        'طلب من نيو سكين',
-        '',
-        'التصميم: ' + d,
-        'المقاس: ' + (design ? design.size : ''),
-        'الكمية: ',
-        '',
-        'الاسم: ',
-        'الموبايل: ',
-        'العنوان بالتفصيل: ',
-        '',
-        'معايا صورة المكان بعد التركيب.',
-      ].join('\n');
+    // compare mode: hold to peek at the original, drag to move the divider
+    let holdTimer = null;
+    cv.addEventListener('pointerdown', () => {
+      if (mode !== 'compare') return;
+      holdTimer = setTimeout(() => { showBefore = true; render(); }, 300);
+    });
+    cv.addEventListener('pointermove', () => { if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; } });
+    ['pointerup','pointercancel'].forEach((t) => cv.addEventListener(t, () => {
+      if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
+    }));
+
+    // ---------- export ----------
+    function exportCanvas() {
+      const { canvas: out } = compose();
+      const g = out.getContext('2d');
+      const code = design ? design.code : 'NEWSKIN';
+      const fs = Math.max(14, Math.round(out.width / 40));
+      g.font = `700 ${fs}px Cairo, sans-serif`;
+      g.textAlign = 'left'; g.textBaseline = 'bottom';
+      const pad = fs * 0.6;
+      const w = g.measureText(code).width;
+      g.fillStyle = 'rgba(6,26,15,.65)';
+      g.fillRect(pad * 0.5, out.height - fs * 1.9, w + pad, fs * 1.5);
+      g.fillStyle = '#c9a227';
+      g.fillText(code, pad, out.height - fs * 0.6);
+      return out;
     }
+    const toBlob = (c) => new Promise((res) => c.toBlob(res, 'image/jpeg', 0.92));
 
     document.getElementById('download').addEventListener('click', async () => {
-      const blob = await composeBlob();
+      const blob = await toBlob(exportCanvas());
       const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'newskin-tryon.jpg';
-      a.click();
+      a.href = URL.createObjectURL(blob); a.download = 'newskin-tryon.jpg'; a.click();
       URL.revokeObjectURL(a.href);
     });
 
+    function orderText() {
+      const d = design ? `${design.title} (${design.code})` : 'بدون تصميم';
+      return ['طلب من نيو سكين', '', 'التصميم: ' + d, 'المقاس: ' + (design ? design.size : ''),
+        'عرض الحيطة: ' + (wallIn.value || '') + ' سم', 'الكمية: ', '', 'الاسم: ', 'الموبايل: ', 'العنوان بالتفصيل: ', '',
+        'معايا صورة المكان بعد التركيب.'].join('\n');
+    }
+
     document.getElementById('share').addEventListener('click', async () => {
       if (!photo) return;
-      const blob = await composeBlob();
+      const blob = await toBlob(exportCanvas());
       const file = new File([blob], 'newskin-tryon.jpg', { type: 'image/jpeg' });
       const text = orderText();
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        try { await navigator.share({ files: [file], text }); return; } catch (e) { /* user cancelled */ }
+        try { await navigator.share({ files: [file], text }); return; } catch (e) { /* cancelled */ }
       }
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob); a.download = 'newskin-tryon.jpg'; a.click();
