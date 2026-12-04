@@ -16,6 +16,11 @@ const TIERS = {
 const bands = d.materials.map((m) => TIERS[m]).filter(Boolean);
 const lo = Math.min(...bands.map((b) => b[0]));
 const hi = Math.max(...bands.map((b) => b[1]));
+// Kitchen decor pieces are sold per piece: same market band x the piece area.
+const isPiece = d.kind === 'piece';
+const pieceSizes = isPiece
+  ? d.pieceSizes.map((s) => ({ ...s, lo: Math.round(lo * s.area), hi: Math.round(hi * s.area) }))
+  : [];
 const WA = `https://wa.me/201126734920?text=${encodeURIComponent('مهتم بالتصميم ' + d.code + ' - ' + d.title)}`;
 ---
 <Store title={`${d.title} (${d.code}) - نيو سكين`}>
@@ -45,9 +50,15 @@ const WA = `https://wa.me/201126734920?text=${encodeURIComponent('مهتم با�
 
           <dl class="mt-5 divide-y divide-stone-200 rounded-xl bg-white p-4 ring-1 ring-stone-200 text-sm">
             <div class="flex items-center justify-between py-2">
-              <dt class="text-stone-500">المقاسات</dt>
-              <dd class="font-semibold text-forest-950">{d.sizes.join(' · ')}</dd>
+              <dt class="text-stone-500">{isPiece ? 'المقاسات' : 'المقاسات'}</dt>
+              <dd class="font-semibold text-forest-950">{isPiece ? d.pieceSizes.map((s) => s.label).join(' · ') + ' · أو حسب الطلب' : d.sizes.join(' · ')}</dd>
             </div>
+            {isPiece && (
+              <div class="flex items-center justify-between py-2">
+                <dt class="text-stone-500">مكان اللزق</dt>
+                <dd class="font-semibold text-forest-950">{d.placement}</dd>
+              </div>
+            )}
             <div class="flex items-center justify-between py-2">
               <dt class="text-stone-500">الخامات المتاحة</dt>
               <dd class="font-semibold text-forest-950 text-left">{d.materials.join(' · ')}</dd>
@@ -59,9 +70,28 @@ const WA = `https://wa.me/201126734920?text=${encodeURIComponent('مهتم با�
           </dl>
 
           <div class="mt-4 rounded-xl border border-dashed border-gold-500 bg-ivory-100 p-4">
-            <p class="text-[12px] font-bold text-forest-900">سعر استرشادي</p>
-            <p class="mt-1 text-2xl font-extrabold text-forest-950">من {lo} إلى {hi} <span class="text-sm font-semibold text-stone-500">جنيه / م²</span></p>
-            <p class="mt-1 text-[11px] leading-5 text-stone-600">النطاق مبني على أسعار معلنة من السوق المصري للفينيل وورق الحائط حسب الخامة ({d.materials.join(' / ')}). التركيب لوحده في حدود 20 – 40 جنيه للمتر. السعر النهائي بيتحدد بعد المقاسات وبيتبعتلك على واتساب قبل أي تنفيذ.</p>
+            <p class="text-[12px] font-bold text-forest-900">{isPiece ? 'سعر استرشادي للقطعة' : 'سعر استرشادي'}</p>
+            {isPiece ? (
+              <ul class="mt-2 divide-y divide-stone-200 rounded-lg bg-white/70 px-3 ring-1 ring-stone-200">
+                {pieceSizes.map((s) => (
+                  <li class="flex items-center justify-between py-2">
+                    <span class="text-[13px] font-bold text-forest-900">{s.label}</span>
+                    <span class="text-[13px] font-extrabold text-forest-950">من {s.lo} إلى {s.hi} <span class="text-[10px] font-semibold text-stone-500">جنيه</span></span>
+                  </li>
+                ))}
+                <li class="flex items-center justify-between py-2">
+                  <span class="text-[13px] font-bold text-forest-900">مقاس حسب الطلب</span>
+                  <a href={WA} class="text-[12px] font-bold text-forest-900 underline">ابعته على واتساب</a>
+                </li>
+              </ul>
+            ) : (
+              <p class="mt-1 text-2xl font-extrabold text-forest-950">من {lo} إلى {hi} <span class="text-sm font-semibold text-stone-500">جنيه / م²</span></p>
+            )}
+            <p class="mt-1 text-[11px] leading-5 text-stone-600">
+              {isPiece
+                ? `الأسعار محسوبة من متوسطات السوق المصري للمتر للخامة ${d.materials.join(' / ')} على مساحة القطعة. المقاسين 80×50 و55×50 هما المقاسين المتاحين في السوق، وأي مقاس تاني بيتعمل حسب الطلب. السعر النهائي بيتأكد على واتساب قبل التنفيذ.`
+                : `النطاق مبني على أسعار معلنة من السوق المصري للفينيل وورق الحائط حسب الخامة (${d.materials.join(' / ')}). التركيب لوحده في حدود 20 – 40 جنيه للمتر. السعر النهائي بيتحدد بعد المقاسات وبيتبعتلك على واتساب قبل أي تنفيذ.`}
+            </p>
           </div>
 
           <div class="mt-4 flex flex-wrap gap-3">
@@ -70,6 +100,8 @@ const WA = `https://wa.me/201126734920?text=${encodeURIComponent('مهتم با�
           </div>
 
           <ul class="mt-5 space-y-2 text-[12px] text-stone-600">
+            {isPiece && <li>· {d.purpose}</li>}
+            {isPiece && <li>· الخامة: {d.materials.join(' / ')}، بتتلزق وتتشال من غير تكسير.</li>}
             <li>· التصميم بيتظبط على مقاس المكان أو الجهاز.</li>
             <li>· بنبعتلك معاينة قبل التنفيذ.</li>
             <li>· التركيب متاح حسب المكان.</li>
