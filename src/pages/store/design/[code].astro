@@ -50,10 +50,10 @@ const WA = orderLink(isPiece ? d.pieceSizes[0].label : 'حسب المقاس ال
         <div>
           <img src={d.img} alt={d.title} data-pagefind-meta="image[src]" class="w-full rounded-2xl ring-1 ring-stone-200" />
           <div class="mt-3 grid grid-cols-3 gap-3">
-            {['معاينة على الحائط','معاينة على المطبخ','معاينة على الجهاز'].map((t) => (
+            {[['wall','معاينة على الحائط'],['kitchen','معاينة على المطبخ'],['appliance','معاينة على الجهاز']].map(([k,t]) => (
               <div class="overflow-hidden rounded-lg ring-1 ring-stone-200">
-                <img src={d.img} alt="" class="aspect-[4/3] w-full object-cover opacity-90" />
-                <p class="bg-white px-2 py-1 text-center text-[10px] text-stone-500">{t}</p>
+                <img src={`/img/mockups/${d.code}-${k}.jpg`} alt={`${d.title} — ${t}`} loading="lazy" class="aspect-[4/3] w-full object-cover" />
+                <p class="bg-white px-2 py-1 text-center text-[10px] text-stone-600">{t}</p>
               </div>
             ))}
           </div>
