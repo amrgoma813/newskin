@@ -88,11 +88,14 @@ const paths = {
     </div>
   </header>
 
+  <main>
   <!-- hero -->
   <section class="relative isolate overflow-hidden bg-forest-950">
     <picture>
-      <source srcset="/img/hero-kitchen.webp" type="image/webp" />
-      <img src="/img/hero-kitchen.jpg" width="1880" height="1005" fetchpriority="high"
+      <source type="image/webp" sizes="100vw"
+              srcset="/img/hero-kitchen-800.webp 800w, /img/hero-kitchen-1200.webp 1200w, /img/hero-kitchen.webp 1880w" />
+      <img src="/img/hero-kitchen.jpg" width="1880" height="1005" fetchpriority="high" sizes="100vw"
+           srcset="/img/hero-kitchen-800.jpg 800w, /img/hero-kitchen-1200.jpg 1200w, /img/hero-kitchen.jpg 1880w"
            alt="مطبخ حديث بدواليب خشب وجزيرة رخام وإضاءة دافئة تحت الدولاب"
            class="hero-media absolute inset-0 h-full w-full object-cover" />
     </picture>
@@ -256,6 +259,8 @@ const paths = {
     </div>
   </section>
 
+  </main>
+
   <footer class="bg-forest-950 py-8">
     <div class="mx-auto flex max-w-[1360px] flex-wrap items-center justify-between gap-4 px-5">
       <div class="flex items-center gap-3">
@@ -263,7 +268,7 @@ const paths = {
       </div>
       <div class="text-[11px] leading-5 text-stone-400">
         <p>دمياط · مصر</p>
-        <p class="mt-1 text-stone-500">كل الحقوق محفوظة · NewSkin</p>
+        <p class="mt-1 text-stone-400">كل الحقوق محفوظة · NewSkin</p>
       </div>
     </div>
   </footer>
