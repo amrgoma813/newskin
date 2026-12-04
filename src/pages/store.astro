@@ -53,12 +53,8 @@ const paths = {
   <!-- header -->
   <header class="bg-forest-950 text-white">
     <div class="mx-auto flex max-w-[1360px] flex-wrap items-center justify-between gap-4 px-5 py-4">
-      <a href="/store/" class="flex items-center gap-3">
-        <span class="grid h-11 w-11 place-items-center rounded-md border border-gold-500/70 text-xl font-extrabold text-gold-400">N</span>
-        <span class="leading-tight">
-          <span class="block text-lg font-extrabold tracking-wide">NEW SKIN</span>
-          <span class="block text-[9px] font-semibold tracking-[0.18em] text-gold-300/80">CUSTOM SURFACE DESIGN &amp; DECOR</span>
-        </span>
+      <a href="/store/" class="flex items-center">
+        <img src="/brand/header-lockup.png" alt="نيو سكين NewSkin" width="560" height="192" class="h-12 w-auto" />
       </a>
       <nav class="order-3 hidden w-full md:order-none md:block md:w-auto">
         <ul class="flex items-center justify-start gap-5 overflow-x-auto whitespace-nowrap pb-1 text-[13px] font-semibold md:justify-center md:gap-6 md:overflow-visible md:pb-0">
@@ -88,21 +84,21 @@ const paths = {
   </header>
 
   <!-- hero -->
-  <section class="relative isolate overflow-hidden bg-forest-950">
-    <img src="/designs/marble-green.svg" alt="صورة توضيحية مؤقتة" class="absolute inset-0 h-full w-full object-cover opacity-80" />
-    <div class="absolute inset-0 bg-gradient-to-l from-forest-950 via-forest-950/85 to-forest-950/20"></div>
-    <div class="relative mx-auto grid max-w-[1360px] gap-8 px-5 py-16 md:py-24 lg:grid-cols-[1.1fr_1fr]">
-      <div class="order-2 flex items-end lg:order-none">
-        <div class="rounded-2xl border border-white/15 bg-forest-950/50 p-4 text-[11px] leading-6 text-stone-200 backdrop-blur-sm">
-          <p class="font-bold text-gold-300">ملاحظة على النسخة التجريبية</p>
-          <p>الخلفيات هنا أشكال مؤقتة من إنتاجي، مش صور شغلك. مكانها صور حقيقية من أعمالك، وبتتحط بعد ما تختارها.</p>
+  <section class="relative isolate bg-forest-950">
+    <h1 class="sr-only">نيو سكين · نغير شكل أي سطح بدون تكسير</h1>
+    <picture>
+      <source srcset="/brand/cover-banner.webp" type="image/webp" />
+      <img src="/brand/cover-banner.jpg" width="2048" height="1143" fetchpriority="high"
+           alt="مطبخ قديم متقشر جنب مطبخ أخضر لامع بعد التجديد، ومكتوب عليه نغير شكل أي سطح بدون تكسير"
+           class="block h-auto w-full" />
+    </picture>
+    <div class="border-t border-white/10">
+      <div class="mx-auto flex max-w-[1360px] flex-wrap items-center justify-between gap-4 px-5 py-5">
+        <div>
+          <p class="text-sm font-bold text-stone-100">تصميمات عصرية .. جودة عالية .. لمسة فريدة</p>
+          <p class="mt-1 text-[11px] leading-5 text-stone-400">الخلفيات جوه الصفحة أشكال مؤقتة من إنتاجي، مش صور شغلك. مكانها صور حقيقية من أعمالك.</p>
         </div>
-      </div>
-      <div class="text-right">
-        <h1 class="text-4xl font-extrabold leading-[1.25] text-white md:text-5xl">صمّم مساحتك بطريقتك</h1>
-        <p class="mt-2 text-4xl font-extrabold leading-[1.2] text-gold-400 md:text-5xl">مع NEW SKIN</p>
-        <p class="mt-5 text-sm leading-8 text-stone-200 md:text-base">تصميمات عصرية .. جودة عالية .. لمسة فريدة</p>
-        <div class="mt-8 flex flex-wrap gap-3">
+        <div class="flex flex-wrap gap-3">
           <a href="#designs" class="flex items-center gap-2 rounded-full border border-gold-500 px-6 py-3 text-sm font-bold text-gold-300">
             <Icon d={paths.sparkle} cls="h-4 w-4" /> اكتشف التصميمات
             <Icon d={paths.arrowLeft} cls="h-4 w-4" />
@@ -231,8 +227,16 @@ const paths = {
     </div>
   </section>
 
-  <footer class="bg-forest-950 py-6 text-center text-[11px] text-stone-400">
-    <p>نيو سكين · دمياط · نسخة تجريبية للمراجعة، مش منشورة</p>
+  <footer class="bg-forest-950 py-8">
+    <div class="mx-auto flex max-w-[1360px] flex-wrap items-center justify-between gap-4 px-5">
+      <div class="flex items-center gap-3">
+        <img src="/brand/footer-lockup.png" alt="نيو سكين NewSkin · Renewal Transformation Innovation" width="769" height="260" class="h-24 w-auto" />
+      </div>
+      <div class="text-[11px] leading-5 text-stone-400">
+        <p>دمياط · نسخة تجريبية للمراجعة، مش منشورة</p>
+        <p class="mt-1 text-stone-500">كل الحقوق محفوظة · NewSkin</p>
+      </div>
+    </div>
   </footer>
 
   <script>
