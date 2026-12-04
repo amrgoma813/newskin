@@ -1,11 +1,12 @@
 ---
-const { title, note, bodyClass = '' } = Astro.props;
+const { title, note, bodyClass = '', desc = 'نيو سكين: تصميمات ورق حائط وفينيل بأشكال وألوان مختلفة، وتفصيل على مقاس الحيط.' } = Astro.props;
 ---
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content={desc}>
 <title>{title}</title>
 <link rel="preload" href="/fonts/cairo-slxvc1ny6hkvangtzmpqdkhzfh5lksscqyys4j0.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/cairo-slxvc1ny6hkvangtzmpqdkhzfh5lksscriys.woff2" as="font" type="font/woff2" crossorigin>
