@@ -1,0 +1,379 @@
+{
+ "hero": [
+  {
+   "file": "assets/stock/hero-0.jpg",
+   "w": 5330,
+   "h": 3543,
+   "license": "cc0",
+   "creator": null,
+   "source": "https://www.rawpixel.com/image/5955270/free-public-domain-cc0-photo",
+   "title": null
+  }
+ ],
+ "cat-kitchen": [
+  {
+   "file": "assets/stock/cat-kitchen-0.jpg",
+   "w": 5184,
+   "h": 3456,
+   "license": "cc0",
+   "creator": null,
+   "source": "https://www.rawpixel.com/image/5925293/photo-image-public-domain-kitchen-living-room",
+   "title": "Free modern kitchen interior image"
+  },
+  {
+   "file": "assets/stock/cat-kitchen-1.jpg",
+   "w": 3000,
+   "h": 2000,
+   "license": "cc0",
+   "creator": null,
+   "source": "https://www.rawpixel.com/image/5912749/image-public-domain-kitchen-interior",
+   "title": "Free modern kitchen interior image"
+  },
+  {
+   "file": "assets/stock/cat-kitchen-2.jpg",
+   "w": 4000,
+   "h": 2666,
+   "license": "cc0",
+   "creator": null,
+   "source": "https://www.rawpixel.com/image/5924425/photo-image-public-domain-kitchen-living-room",
+   "title": "Free modern kitchen interior image"
+  },
+  {
+   "file": "assets/stock/cat-kitchen-3.jpg",
+   "w": 2125,
+   "h": 2096,
+   "license": "cc0",
+   "creator": null,
+   "source": "https://www.rawpixel.com/image/5906894/photo-image-public-domain-kitchen-interior",
+   "title": "Free modern kitchen interior image"
+  }
+ ],
+ "cat-living": [
+  {
+   "file": "assets/stock/cat-living-0.jpg",
+   "w": 2500,
+   "h": 1667,
+   "license": "cc0",
+   "creator": "Joshua Ness",
+   "source": "https://stocksnap.io/photo/house-home-CLD6T4J9VZ",
+   "title": "House Home"
+  },
+  {
+   "file": "assets/stock/cat-living-1.jpg",
+   "w": 4800,
+   "h": 2701,
+   "license": "cc0",
+   "creator": "Mike Birdy",
+   "source": "https://stocksnap.io/photo/house-home-6KJ12UWOKQ",
+   "title": "House Home"
+  },
+  {
+   "file": "assets/stock/cat-living-2.jpg",
+   "w": 5266,
+   "h": 3511,
+   "license": "cc0",
+   "creator": "Kristin Hardwick",
+   "source": "https://stocksnap.io/photo/interior-design-HIH67XC5G0",
+   "title": "Interior Design"
+  },
+  {
+   "file": "assets/stock/cat-living-3.jpg",
+   "w": 2496,
+   "h": 1664,
+   "license": "cc0",
+   "creator": "Justin Schüler",
+   "source": "https://stocksnap.io/photo/house-interior-NF6P1OX124",
+   "title": "House Interior"
+  }
+ ],
+ "cat-bedroom": [
+  {
+   "file": "assets/stock/cat-bedroom-0.jpg",
+   "w": 1920,
+   "h": 1080,
+   "license": "cc0",
+   "creator": null,
+   "source": "https://www.rawpixel.com/image/5903851/photo-image-public-domain-interior-free",
+   "title": "Free bedroom interior design"
+  },
+  {
+   "file": "assets/stock/cat-bedroom-1.jpg",
+   "w": 5184,
+   "h": 3456,
+   "license": "cc0",
+   "creator": null,
+   "source": "https://www.rawpixel.com/image/5920688/photo-image-public-domain-house-home",
+   "title": "Bedroom interior design"
+  },
+  {
+   "file": "assets/stock/cat-bedroom-2.jpg",
+   "w": 10000,
+   "h": 5627,
+   "license": "cc0",
+   "creator": "Medhat Ayad",
+   "source": "https://stocksnap.io/photo/apartment-bed-EGXWIV409M",
+   "title": "Apartment Bed"
+  },
+  {
+   "file": "assets/stock/cat-bedroom-3.jpg",
+   "w": 4000,
+   "h": 1401,
+   "license": "cc0",
+   "creator": "Dahl House Design",
+   "source": "https://stocksnap.io/photo/modern-interior-KWRZNZ6DC6",
+   "title": "Modern Interior"
+  }
+ ],
+ "cat-furniture": [
+  {
+   "file": "assets/stock/cat-furniture-0.jpg",
+   "w": 2048,
+   "h": 1369,
+   "license": "by-sa",
+   "creator": "Bikashrd",
+   "source": "https://commons.wikimedia.org/w/index.php?curid=49190969",
+   "title": "Bangalore Palace - Jayamahal"
+  },
+  {
+   "file": "assets/stock/cat-furniture-1.jpg",
+   "w": 3489,
+   "h": 3489,
+   "license": "by",
+   "creator": "https://www.flickr.com/people/94852245@N00 seier+seier#",
+   "source": "https://commons.wikimedia.org/w/index.php?curid=33487852",
+   "title": "Korshagenhus 2"
+  },
+  {
+   "file": "assets/stock/cat-furniture-2.jpg",
+   "w": 5517,
+   "h": 3639,
+   "license": "cc0",
+   "creator": "Breather",
+   "source": "https://stocksnap.io/photo/white-room-Y5OWUE5TW7",
+   "title": "White Room"
+  },
+  {
+   "file": "assets/stock/cat-furniture-3.jpg",
+   "w": 4608,
+   "h": 3072,
+   "license": "cc0",
+   "creator": "Candace McDaniel",
+   "source": "https://stocksnap.io/photo/book-interior-KLXLJSBKJI",
+   "title": "Book Interior"
+  }
+ ],
+ "cat-wall": [
+  {
+   "file": "assets/stock/cat-wall-0.jpg",
+   "w": 6000,
+   "h": 4000,
+   "license": "by-sa",
+   "creator": "Bentley Bentley",
+   "source": "https://commons.wikimedia.org/w/index.php?curid=181891281",
+   "title": "Russia, Krasnojarsk, Norilsk, Норильск, Талнахская ул., 39а - Гостиница «Норильск» WMID4952423"
+  }
+ ],
+ "cat-appliance": [
+  {
+   "file": "assets/stock/cat-appliance-0.jpg",
+   "w": 3072,
+   "h": 2304,
+   "license": "by-sa",
+   "creator": "ChristosV",
+   "source": "https://commons.wikimedia.org/w/index.php?curid=18512553",
+   "title": "File:Eskimo-factory.JPG"
+  },
+  {
+   "file": "assets/stock/cat-appliance-1.jpg",
+   "w": 4256,
+   "h": 2832,
+   "license": "by",
+   "creator": "Yasuhiko Ito from Sendai, Japan",
+   "source": "https://commons.wikimedia.org/w/index.php?curid=8393466",
+   "title": "Japanese dining room"
+  },
+  {
+   "file": "assets/stock/cat-appliance-2.jpg",
+   "w": 4928,
+   "h": 3264,
+   "license": "cc0",
+   "creator": "vedanti",
+   "source": "https://stocksnap.io/photo/restaurant-store-JQECRTOLPK",
+   "title": "Restaurant Store"
+  },
+  {
+   "file": "assets/stock/cat-appliance-3.jpg",
+   "w": 6321,
+   "h": 4220,
+   "license": "cc0",
+   "creator": null,
+   "source": "https://www.rawpixel.com/image/5919723/photo-image-public-domain-wood-kitchen",
+   "title": "Free bold classic character 6"
+  }
+ ],
+ "studio": [],
+ "ba-old": [
+  {
+   "file": "assets/stock/ba-old-0.jpg",
+   "w": 2448,
+   "h": 3264,
+   "license": "by",
+   "creator": "terri_bateman",
+   "source": "https://commons.wikimedia.org/w/index.php?curid=57946743",
+   "title": "Old fridge and band-aid storage (25197192591)"
+  }
+ ],
+ "ba-new": [],
+ "surf-marble": [
+  {
+   "file": "assets/stock/surf-marble-0.jpg",
+   "w": 3882,
+   "h": 2774,
+   "license": "cc0",
+   "creator": "libraryofcongress",
+   "source": "https://www.rawpixel.com/image/6838433/photo-image-texture-art-vintage",
+   "title": "Jewish factories Palestine Plain Sharon"
+  },
+  {
+   "file": "assets/stock/surf-marble-1.jpg",
+   "w": 6892,
+   "h": 4016,
+   "license": "by-sa",
+   "creator": "http://semantics.gr/authorities/searchculture-persons/1535959680, Μυλωνά, Άλεξ (1920-2016), Mylona, Alex (1920-2016)",
+   "source": "https://www.momus.gr/collections/0009714",
+   "title": "Τέσσερα Σκαλοπάτια"
+  },
+  {
+   "file": "assets/stock/surf-marble-2.jpg",
+   "w": 1427,
+   "h": 2085,
+   "license": "by-sa",
+   "creator": "http://semantics.gr/authorities/searchculture-persons/1535959680, Μυλωνά, Άλεξ (1920-2016), Mylona, Alex (1920-2016)",
+   "source": "https://www.momus.gr/collections/0000967",
+   "title": "Δίσκος"
+  },
+  {
+   "file": "assets/stock/surf-marble-3.jpg",
+   "w": 3928,
+   "h": 5014,
+   "license": "by-sa",
+   "creator": "http://semantics.gr/authorities/searchculture-persons/1535959680, Μυλωνά, Άλεξ (1920-2016), Mylona, Alex (1920-2016)",
+   "source": "https://www.momus.gr/collections/0010892",
+   "title": "Άλογα"
+  }
+ ],
+ "surf-geo": [
+  {
+   "file": "assets/stock/surf-geo-0.jpg",
+   "w": 4264,
+   "h": 3378,
+   "license": "cc0",
+   "creator": null,
+   "source": "https://www.rawpixel.com/image/7457119/image-border-flower-patterns",
+   "title": "panel dark blue borders; central"
+  },
+  {
+   "file": "assets/stock/surf-geo-1.jpg",
+   "w": 3870,
+   "h": 1559,
+   "license": "cc0",
+   "creator": null,
+   "source": "https://www.rawpixel.com/image/7453604/image-background-fabric-patterns",
+   "title": "Woven panel, white background; pairs"
+  },
+  {
+   "file": "assets/stock/surf-geo-2.jpg",
+   "w": 4868,
+   "h": 1528,
+   "license": "cc0",
+   "creator": null,
+   "source": "https://www.rawpixel.com/image/7451014/image-patterns-black-gold",
+   "title": "heavily embroidered bodice--skirt has been"
+  },
+  {
+   "file": "assets/stock/surf-geo-3.jpg",
+   "w": 3000,
+   "h": 3000,
+   "license": "cc0",
+   "creator": "artinstitutechicago",
+   "source": "https://www.rawpixel.com/image/9009842/goldweight-with-geometric-design-asante",
+   "title": "Goldweight Geometric Design Asante"
+  }
+ ],
+ "surf-floral": [
+  {
+   "file": "assets/stock/surf-floral-0.jpg",
+   "w": 1686,
+   "h": 1061,
+   "license": "cc0",
+   "creator": "artinstitutechicago",
+   "source": "https://www.rawpixel.com/image/9052958/panel",
+   "title": "Vintage floral wallpaper pattern"
+  },
+  {
+   "file": "assets/stock/surf-floral-1.jpg",
+   "w": 4874,
+   "h": 7076,
+   "license": "cc0",
+   "creator": null,
+   "source": "https://www.rawpixel.com/image/2722267/vintage-floral-wallpaper-pattern-soft-beige-and-pastel-tones",
+   "title": "Vintage floral wallpaper pattern soft"
+  },
+  {
+   "file": "assets/stock/surf-floral-2.jpg",
+   "w": 4594,
+   "h": 7079,
+   "license": "cc0",
+   "creator": null,
+   "source": "https://www.rawpixel.com/image/2725303/vintage-pastel-floral-wallpaper-pattern-with-delicate-ornaments",
+   "title": "Vintage pastel floral wallpaper pattern"
+  },
+  {
+   "file": "assets/stock/surf-floral-3.jpg",
+   "w": 6000,
+   "h": 4000,
+   "license": "cc0",
+   "creator": "Macro Mama",
+   "source": "https://stocksnap.io/photo/flower-blossom-YRHRKRPJMS",
+   "title": "Flower Blossom"
+  }
+ ],
+ "surf-damask": [
+  {
+   "file": "assets/stock/surf-damask-0.jpg",
+   "w": 5732,
+   "h": 7512,
+   "license": "cc0",
+   "creator": "rijksmuseum",
+   "source": "https://www.rawpixel.com/image/13747563/servet-met-bloemen-1640-1660-anonymous",
+   "title": "Servet met bloemen (1640 -"
+  },
+  {
+   "file": "assets/stock/surf-damask-1.jpg",
+   "w": 4972,
+   "h": 6606,
+   "license": "cc0",
+   "creator": "rijksmuseum",
+   "source": "https://www.rawpixel.com/image/13745925/servet-van-wit-linnendamast-1603-1627",
+   "title": "Servet van wit linnendamast (1603"
+  },
+  {
+   "file": "assets/stock/surf-damask-2.jpg",
+   "w": 16787,
+   "h": 19593,
+   "license": "cc0",
+   "creator": "rijksmuseum",
+   "source": "https://www.rawpixel.com/image/13747285/image-wallpaper-background-texture",
+   "title": "Dekkleed, vervaardigd van vier stroken"
+  },
+  {
+   "file": "assets/stock/surf-damask-3.jpg",
+   "w": 4887,
+   "h": 6723,
+   "license": "cc0",
+   "creator": "rijksmuseum",
+   "source": "https://www.rawpixel.com/image/13746220/image-wallpaper-background-art",
+   "title": "Servet van wit linnen met"
+  }
+ ]
+}

@@ -4,7 +4,7 @@
     "title": "رخام كريمي",
     "use": "مطابخ",
     "style": "كلاسيك",
-    "img": "/designs/marble-cream.svg",
+    "img": "/img/designs/marble-cream.jpg",
     "sizes": [
       "60×60 سم",
       "100×100 سم",
@@ -21,7 +21,7 @@
     "title": "رخام أخضر بخطوط ذهبية",
     "use": "جدران",
     "style": "فخم",
-    "img": "/designs/marble-green.svg",
+    "img": "/img/designs/marble-green.jpg",
     "sizes": [
       "60×60 سم",
       "100×100 سم",
@@ -37,7 +37,7 @@
     "title": "هندسي ذهبي",
     "use": "جدران",
     "style": "مودرن",
-    "img": "/designs/gold-geo.svg",
+    "img": "/img/designs/gold-geo.jpg",
     "sizes": [
       "60×60 سم",
       "بالمقاس"
@@ -52,7 +52,7 @@
     "title": "أرابيسك داكن",
     "use": "جدران",
     "style": "تراثي",
-    "img": "/designs/arabesque.svg",
+    "img": "/img/designs/arabesque.jpg",
     "sizes": [
       "60×60 سم",
       "100×100 سم",
@@ -68,7 +68,7 @@
     "title": "خشب جوز",
     "use": "مطابخ",
     "style": "طبيعي",
-    "img": "/designs/wood-walnut.svg",
+    "img": "/img/designs/wood-walnut.jpg",
     "sizes": [
       "60×60 سم",
       "بالمقاس"
@@ -84,7 +84,7 @@
     "title": "تيرازو فاتح",
     "use": "أجهزة",
     "style": "مودرن",
-    "img": "/designs/terrazzo.svg",
+    "img": "/img/designs/terrazzo.jpg",
     "sizes": [
       "60×60 سم",
       "بالمقاس"
@@ -99,7 +99,7 @@
     "title": "زهور عاجية",
     "use": "غرف أطفال",
     "style": "هادئ",
-    "img": "/designs/floral-ivory.svg",
+    "img": "/img/designs/floral-ivory.jpg",
     "sizes": [
       "53×1000 سم رول",
       "بالمقاس"
@@ -114,7 +114,7 @@
     "title": "زهور على أخضر",
     "use": "غرف أطفال",
     "style": "طبيعي",
-    "img": "/designs/floral-green.svg",
+    "img": "/img/designs/floral-green.jpg",
     "sizes": [
       "53×1000 سم رول",
       "بالمقاس"

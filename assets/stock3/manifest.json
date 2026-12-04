@@ -1,0 +1,415 @@
+{
+ "hero": [
+  {
+   "file": "assets/stock3/hero-10153053.jpg",
+   "pid": "10153053",
+   "page": "https://www.pexels.com/photo/furniture-in-luxurious-kitchen-10153053/"
+  },
+  {
+   "file": "assets/stock3/hero-6980655.jpg",
+   "pid": "6980655",
+   "page": "https://www.pexels.com/photo/contemporary-kitchen-interior-with-table-and-chairs-at-home-6980655/"
+  },
+  {
+   "file": "assets/stock3/hero-37153437.jpg",
+   "pid": "37153437",
+   "page": "https://www.pexels.com/photo/modern-kitchen-with-marble-countertops-37153437/"
+  },
+  {
+   "file": "assets/stock3/hero-34876952.jpg",
+   "pid": "34876952",
+   "page": "https://www.pexels.com/photo/modern-kitchen-interior-with-elegant-lighting-34876952/"
+  },
+  {
+   "file": "assets/stock3/hero-6585767.jpg",
+   "pid": "6585767",
+   "page": "https://www.pexels.com/photo/interior-of-stylish-kitchen-with-minimalist-furniture-and-round-table-with-chairs-6585767/"
+  }
+ ],
+ "cat-kitchen": [
+  {
+   "file": "assets/stock3/cat-kitchen-7601156.jpg",
+   "pid": "7601156",
+   "page": "https://www.pexels.com/photo/modern-kitchen-interior-7601156/"
+  },
+  {
+   "file": "assets/stock3/cat-kitchen-35843928.jpg",
+   "pid": "35843928",
+   "page": "https://www.pexels.com/photo/spacious-wooden-cabinet-kitchen-interior-design-35843928/"
+  },
+  {
+   "file": "assets/stock3/cat-kitchen-8504308.jpg",
+   "pid": "8504308",
+   "page": "https://www.pexels.com/photo/kitchen-interior-with-wooden-cabinets-and-marble-top-counters-8504308/"
+  },
+  {
+   "file": "assets/stock3/cat-kitchen-6980708.jpg",
+   "pid": "6980708",
+   "page": "https://www.pexels.com/photo/contemporary-kitchen-interior-with-cupboards-and-stove-at-home-6980708/"
+  },
+  {
+   "file": "assets/stock3/cat-kitchen-15062162.jpg",
+   "pid": "15062162",
+   "page": "https://www.pexels.com/photo/modern-kitchen-with-white-cabinets-15062162/"
+  },
+  {
+   "file": "assets/stock3/cat-kitchen-19814196.jpg",
+   "pid": "19814196",
+   "page": "https://www.pexels.com/photo/interior-view-of-a-contemporary-kitchen-19814196/"
+  }
+ ],
+ "cat-living": [
+  {
+   "file": "assets/stock3/cat-living-6920439.jpg",
+   "pid": "6920439",
+   "page": "https://www.pexels.com/photo/modern-living-room-design-with-corner-sofa-6920439/"
+  },
+  {
+   "file": "assets/stock3/cat-living-4846087.jpg",
+   "pid": "4846087",
+   "page": "https://www.pexels.com/photo/interior-of-cozy-living-room-with-stylish-sofa-and-decorations-4846087/"
+  },
+  {
+   "file": "assets/stock3/cat-living-6585599.jpg",
+   "pid": "6585599",
+   "page": "https://www.pexels.com/photo/spacious-living-room-interior-with-wooden-furniture-and-soft-sofa-6585599/"
+  },
+  {
+   "file": "assets/stock3/cat-living-12513488.jpg",
+   "pid": "12513488",
+   "page": "https://www.pexels.com/photo/cozy-brown-sofa-in-the-living-room-with-wooden-interior-design-12513488/"
+  },
+  {
+   "file": "assets/stock3/cat-living-25237143.jpg",
+   "pid": "25237143",
+   "page": "https://www.pexels.com/photo/living-room-interior-25237143/"
+  }
+ ],
+ "cat-bedroom": [
+  {
+   "file": "assets/stock3/cat-bedroom-7031718.jpg",
+   "pid": "7031718",
+   "page": "https://www.pexels.com/photo/bedroom-interior-with-parquet-floor-and-comfy-bed-7031718/"
+  },
+  {
+   "file": "assets/stock3/cat-bedroom-11125433.jpg",
+   "pid": "11125433",
+   "page": "https://www.pexels.com/photo/white-bed-with-black-metal-frames-in-a-bedroom-11125433/"
+  },
+  {
+   "file": "assets/stock3/cat-bedroom-34880965.jpg",
+   "pid": "34880965",
+   "page": "https://www.pexels.com/photo/modern-luxurious-bedroom-interior-design-34880965/"
+  },
+  {
+   "file": "assets/stock3/cat-bedroom-31267712.jpg",
+   "pid": "31267712",
+   "page": "https://www.pexels.com/photo/modern-cozy-bedroom-interior-design-31267712/"
+  },
+  {
+   "file": "assets/stock3/cat-bedroom-6956623.jpg",
+   "pid": "6956623",
+   "page": "https://www.pexels.com/photo/bedroom-interior-with-bed-against-window-in-house-6956623/"
+  },
+  {
+   "file": "assets/stock3/cat-bedroom-6585768.jpg",
+   "pid": "6585768",
+   "page": "https://www.pexels.com/photo/contemporary-bedroom-interior-with-comfy-bed-and-big-mirror-6585768/"
+  }
+ ],
+ "cat-furniture": [
+  {
+   "file": "assets/stock3/cat-furniture-8251240.jpg",
+   "pid": "8251240",
+   "page": "https://www.pexels.com/photo/wooden-cabinet-beside-the-white-wall-8251240/"
+  },
+  {
+   "file": "assets/stock3/cat-furniture-5997975.jpg",
+   "pid": "5997975",
+   "page": "https://www.pexels.com/photo/cozy-room-with-armchair-and-cabinet-5997975/"
+  },
+  {
+   "file": "assets/stock3/cat-furniture-8618285.jpg",
+   "pid": "8618285",
+   "page": "https://www.pexels.com/photo/green-wooden-furniture-in-a-room-8618285/"
+  },
+  {
+   "file": "assets/stock3/cat-furniture-5748719.jpg",
+   "pid": "5748719",
+   "page": "https://www.pexels.com/photo/vintage-cupboard-and-table-in-room-5748719/"
+  },
+  {
+   "file": "assets/stock3/cat-furniture-12277013.jpg",
+   "pid": "12277013",
+   "page": "https://www.pexels.com/photo/brown-wooden-sideboard-beside-a-white-chair-12277013/"
+  },
+  {
+   "file": "assets/stock3/cat-furniture-5998051.jpg",
+   "pid": "5998051",
+   "page": "https://www.pexels.com/photo/interior-with-wooden-walls-round-mirror-shelves-and-cupboard-5998051/"
+  }
+ ],
+ "cat-wall": [
+  {
+   "file": "assets/stock3/cat-wall-34733210.jpg",
+   "pid": "34733210",
+   "page": "https://www.pexels.com/photo/colorful-artistic-living-room-with-skylight-34733210/"
+  },
+  {
+   "file": "assets/stock3/cat-wall-20002393.jpg",
+   "pid": "20002393",
+   "page": "https://www.pexels.com/photo/view-of-a-room-with-speakers-and-a-floor-lamp-20002393/"
+  },
+  {
+   "file": "assets/stock3/cat-wall-20718128.jpg",
+   "pid": "20718128",
+   "page": "https://www.pexels.com/photo/living-room-with-a-leather-sofa-and-an-old-fashioned-lamp-with-a-shade-20718128/"
+  },
+  {
+   "file": "assets/stock3/cat-wall-9099743.jpg",
+   "pid": "9099743",
+   "page": "https://www.pexels.com/photo/ornate-wallpaper-with-pattern-9099743/"
+  },
+  {
+   "file": "assets/stock3/cat-wall-8135258.jpg",
+   "pid": "8135258",
+   "page": "https://www.pexels.com/photo/furniture-and-leaves-wallpaper-8135258/"
+  },
+  {
+   "file": "assets/stock3/cat-wall-575425.jpg",
+   "pid": "575425",
+   "page": "https://www.pexels.com/photo/black-and-white-wallpaper-575425/"
+  }
+ ],
+ "cat-appliance": [
+  {
+   "file": "assets/stock3/cat-appliance-8032016.jpg",
+   "pid": "8032016",
+   "page": "https://www.pexels.com/photo/a-stainless-steel-refrigerator-surrounded-with-wooden-cabinets-8032016/"
+  },
+  {
+   "file": "assets/stock3/cat-appliance-2343467.jpg",
+   "pid": "2343467",
+   "page": "https://www.pexels.com/photo/stainless-steel-refrigerator-beside-white-kitchen-cabinet-2343467/"
+  },
+  {
+   "file": "assets/stock3/cat-appliance-6631793.jpg",
+   "pid": "6631793",
+   "page": "https://www.pexels.com/photo/stainless-steel-french-door-refrigerator-in-the-kitchen-6631793/"
+  },
+  {
+   "file": "assets/stock3/cat-appliance-6835124.jpg",
+   "pid": "6835124",
+   "page": "https://www.pexels.com/photo/fridge-oven-and-microwaves-in-kitchen-6835124/"
+  },
+  {
+   "file": "assets/stock3/cat-appliance-8583864.jpg",
+   "pid": "8583864",
+   "page": "https://www.pexels.com/photo/silver-refrigerator-in-the-kitchen-8583864/"
+  }
+ ],
+ "studio": [
+  {
+   "file": "assets/stock3/studio-18695906.jpg",
+   "pid": "18695906",
+   "page": "https://www.pexels.com/photo/colorful-stickers-on-a-wall-18695906/"
+  },
+  {
+   "file": "assets/stock3/studio-13140539.jpg",
+   "pid": "13140539",
+   "page": "https://www.pexels.com/photo/collection-of-stickers-on-wall-13140539/"
+  },
+  {
+   "file": "assets/stock3/studio-34112015.jpg",
+   "pid": "34112015",
+   "page": "https://www.pexels.com/photo/colorful-sticker-wall-in-urban-setting-34112015/"
+  },
+  {
+   "file": "assets/stock3/studio-35711591.jpg",
+   "pid": "35711591",
+   "page": "https://www.pexels.com/photo/rustic-red-urban-wall-with-posters-and-stickers-35711591/"
+  },
+  {
+   "file": "assets/stock3/studio-15636412.jpg",
+   "pid": "15636412",
+   "page": "https://www.pexels.com/photo/photographs-taped-to-wall-next-to-shelf-with-books-15636412/"
+  }
+ ],
+ "ba-old": [
+  {
+   "file": "assets/stock3/ba-old-34823761.jpg",
+   "pid": "34823761",
+   "page": "https://www.pexels.com/photo/abandoned-kitchen-interior-with-open-cabinets-34823761/"
+  },
+  {
+   "file": "assets/stock3/ba-old-15124969.jpg",
+   "pid": "15124969",
+   "page": "https://www.pexels.com/photo/renovation-of-interior-15124969/"
+  },
+  {
+   "file": "assets/stock3/ba-old-36035073.jpg",
+   "pid": "36035073",
+   "page": "https://www.pexels.com/photo/modern-interior-kitchen-under-renovation-36035073/"
+  },
+  {
+   "file": "assets/stock3/ba-old-38934134.jpg",
+   "pid": "38934134",
+   "page": "https://www.pexels.com/photo/home-renovation-caulking-a-kitchen-cabinet-38934134/"
+  },
+  {
+   "file": "assets/stock3/ba-old-30924413.jpg",
+   "pid": "30924413",
+   "page": "https://www.pexels.com/photo/modern-kitchen-renovation-in-progress-30924413/"
+  },
+  {
+   "file": "assets/stock3/ba-old-13388284.jpg",
+   "pid": "13388284",
+   "page": "https://www.pexels.com/sk-sk/photo/budova-dom-zlomeny-pokazeny-13388284/"
+  }
+ ],
+ "ba-new": [
+  {
+   "file": "assets/stock3/ba-new-37357024.jpg",
+   "pid": "37357024",
+   "page": "https://www.pexels.com/photo/modern-renovated-kitchen-with-hardwood-floors-37357024/"
+  },
+  {
+   "file": "assets/stock3/ba-new-41329495.jpg",
+   "pid": "41329495",
+   "page": "https://www.pexels.com/photo/modern-white-kitchen-in-akron-ohio-home-41329495/"
+  },
+  {
+   "file": "assets/stock3/ba-new-39383478.jpg",
+   "pid": "39383478",
+   "page": "https://www.pexels.com/photo/modern-white-kitchen-with-granite-island-39383478/"
+  },
+  {
+   "file": "assets/stock3/ba-new-31913354.jpg",
+   "pid": "31913354",
+   "page": "https://www.pexels.com/photo/modern-white-kitchen-with-large-island-and-sink-31913354/"
+  },
+  {
+   "file": "assets/stock3/ba-new-36511381.jpg",
+   "pid": "36511381",
+   "page": "https://www.pexels.com/photo/modern-white-kitchen-interior-with-elegant-lighting-36511381/"
+  }
+ ],
+ "surf-marble": [
+  {
+   "file": "assets/stock3/surf-marble-18325785.jpg",
+   "pid": "18325785",
+   "page": "https://www.pexels.com/photo/decorative-marble-slab-18325785/"
+  },
+  {
+   "file": "assets/stock3/surf-marble-23322336.jpg",
+   "pid": "23322336",
+   "page": "https://www.pexels.com/photo/marble-surface-with-visible-veins-23322336/"
+  },
+  {
+   "file": "assets/stock3/surf-marble-36022184.jpg",
+   "pid": "36022184",
+   "page": "https://www.pexels.com/photo/high-detail-brown-marble-surface-texture-36022184/"
+  },
+  {
+   "file": "assets/stock3/surf-marble-18325786.jpg",
+   "pid": "18325786",
+   "page": "https://www.pexels.com/photo/dark-marble-stone-texture-18325786/"
+  },
+  {
+   "file": "assets/stock3/surf-marble-6634144.jpg",
+   "pid": "6634144",
+   "page": "https://www.pexels.com/photo/close-up-of-marble-texture-6634144/"
+  },
+  {
+   "file": "assets/stock3/surf-marble-7718462.jpg",
+   "pid": "7718462",
+   "page": "https://www.pexels.com/photo/close-up-photo-of-marble-surface-7718462/"
+  }
+ ],
+ "surf-geo": [
+  {
+   "file": "assets/stock3/surf-geo-4046684.jpg",
+   "pid": "4046684",
+   "page": "https://www.pexels.com/photo/green-rock-with-gold-paint-4046684/"
+  },
+  {
+   "file": "assets/stock3/surf-geo-28398621.jpg",
+   "pid": "28398621",
+   "page": "https://www.pexels.com/photo/abstract-green-geometric-pattern-design-28398621/"
+  },
+  {
+   "file": "assets/stock3/surf-geo-34842142.jpg",
+   "pid": "34842142",
+   "page": "https://www.pexels.com/photo/abstract-geometric-pattern-with-blue-and-gold-hues-34842142/"
+  },
+  {
+   "file": "assets/stock3/surf-geo-36153717.jpg",
+   "pid": "36153717",
+   "page": "https://www.pexels.com/photo/golden-abstract-metallic-geometry-with-bokeh-36153717/"
+  },
+  {
+   "file": "assets/stock3/surf-geo-40619010.jpg",
+   "pid": "40619010",
+   "page": "https://www.pexels.com/photo/abstract-green-triangular-geometric-pattern-40619010/"
+  },
+  {
+   "file": "assets/stock3/surf-geo-40633163.jpg",
+   "pid": "40633163",
+   "page": "https://www.pexels.com/photo/abstract-green-and-silver-geometric-design-40633163/"
+  }
+ ],
+ "surf-floral": [
+  {
+   "file": "assets/stock3/surf-floral-9099751.jpg",
+   "pid": "9099751",
+   "page": "https://www.pexels.com/photo/photo-of-wallpaper-9099751/"
+  },
+  {
+   "file": "assets/stock3/surf-floral-19456126.jpg",
+   "pid": "19456126",
+   "page": "https://www.pexels.com/photo/traditional-floral-pattern-on-a-wall-19456126/"
+  },
+  {
+   "file": "assets/stock3/surf-floral-9099743.jpg",
+   "pid": "9099743",
+   "page": "https://www.pexels.com/photo/ornate-wallpaper-with-pattern-9099743/"
+  },
+  {
+   "file": "assets/stock3/surf-floral-14523380.jpg",
+   "pid": "14523380",
+   "page": "https://www.pexels.com/photo/pattern-with-flowers-and-leaves-14523380/"
+  },
+  {
+   "file": "assets/stock3/surf-floral-8793702.jpg",
+   "pid": "8793702",
+   "page": "https://www.pexels.com/photo/a-blue-floral-design-on-a-white-based-paper-8793702/"
+  }
+ ],
+ "surf-damask": [
+  {
+   "file": "assets/stock3/surf-damask-9099743.jpg",
+   "pid": "9099743",
+   "page": "https://www.pexels.com/photo/ornate-wallpaper-with-pattern-9099743/"
+  },
+  {
+   "file": "assets/stock3/surf-damask-30460505.jpg",
+   "pid": "30460505",
+   "page": "https://www.pexels.com/photo/vintage-decor-with-hanging-orchid-and-floral-wallpaper-30460505/"
+  },
+  {
+   "file": "assets/stock3/surf-damask-19501811.jpg",
+   "pid": "19501811",
+   "page": "https://www.pexels.com/photo/patterns-on-the-walls-and-ceiling-of-a-palace-interior-19501811/"
+  },
+  {
+   "file": "assets/stock3/surf-damask-35161388.jpg",
+   "pid": "35161388",
+   "page": "https://www.pexels.com/photo/elegant-woman-posing-against-floral-wallpaper-35161388/"
+  },
+  {
+   "file": "assets/stock3/surf-damask-7605538.jpg",
+   "pid": "7605538",
+   "page": "https://www.pexels.com/photo/sepia-wallpaper-with-pattern-7605538/"
+  }
+ ]
+}

@@ -1,9 +1,9 @@
 ---
 import Store from '../../../layouts/Store.astro';
 const pairs = [
-  { title: 'مطبخ', before: '/designs/wood-walnut.svg', after: '/designs/marble-green.svg', note: 'خشب قديم ← رخام أخضر بخطوط ذهبية' },
-  { title: 'جدار صالون', before: '/designs/marble-cream.svg', after: '/designs/arabesque.svg', note: 'جدار سادة ← أرابيسك داكن' },
-  { title: 'أوضة أطفال', before: '/designs/terrazzo.svg', after: '/designs/floral-green.svg', note: 'تيرازو ← زهور على أخضر' },
+  { title: 'مطبخ', before: '/img/ba-before.jpg', after: '/img/ba-after.jpg', note: 'مطبخ قديم ← مطبخ أبيض بجزيرة' },
+  { title: 'جدار صالون', before: '/img/designs/marble-cream.jpg', after: '/img/designs/arabesque.jpg', note: 'رخام كريمي ← أرابيسك داكن' },
+  { title: 'أوضة أطفال', before: '/img/designs/terrazzo.jpg', after: '/img/designs/floral-green.jpg', note: 'تيرازو فاتح ← زهور على أخضر' },
 ];
 ---
 <Store title="قبل وبعد - نيو سكين">
@@ -11,7 +11,7 @@ const pairs = [
     <div class="mx-auto max-w-[1100px] px-5">
       <nav class="text-[12px] text-stone-500"><a href="/store/">الرئيسية</a> / قبل وبعد</nav>
       <h1 class="mt-3 text-2xl font-extrabold text-forest-950 md:text-3xl">قبل وبعد</h1>
-      <p class="mt-2 text-sm text-stone-600">اسحب الفاصل في كل صورة. الصور هنا تصاميم مولّدة للعرض، وبتتحول لصور شغلك الحقيقية بعد ما تختارها.</p>
+      <p class="mt-2 text-sm text-stone-600">اسحب الفاصل في كل صورة عشان تشوف الفرق بين السطح قبل وبعد التغليف.</p>
 
       <div class="mt-8 space-y-8">
         {pairs.map((p, i) => (

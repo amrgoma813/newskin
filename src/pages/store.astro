@@ -9,12 +9,12 @@ const nav = [
   { t: 'صمّم بنفسك', href: '/store/custom/' },
 ];
 const places = [
-  { t: 'المطابخ', img: '/designs/marble-cream.svg' },
-  { t: 'الجدران', img: '/designs/arabesque.svg' },
-  { t: 'غرف الأطفال', img: '/designs/floral-ivory.svg' },
-  { t: 'الأجهزة', img: '/designs/gold-geo.svg' },
-  { t: 'الأثاث', img: '/designs/wood-walnut.svg' },
-  { t: 'الصالونات', img: '/designs/marble-green.svg' },
+  { t: 'المطابخ', img: '/img/places/kitchens.jpg' },
+  { t: 'الجدران', img: '/img/places/walls.jpg' },
+  { t: 'غرف الأطفال', img: '/img/places/kids.jpg' },
+  { t: 'الأجهزة', img: '/img/places/appliances.jpg' },
+  { t: 'الأثاث', img: '/img/places/furniture.jpg' },
+  { t: 'الصالونات', img: '/img/places/living.jpg' },
 ];
 const trust = [
   { t: 'جودة مضمونة', i: 'shield' },
@@ -24,12 +24,17 @@ const trust = [
   { t: 'توصيل لجميع المحافظات', i: 'truck' },
 ];
 const designs = [
-  { code: 'NS-FLR-0001', t: 'زهور عاجية', img: '/designs/floral-ivory.svg' },
-  { code: 'NS-GEO-0001', t: 'هندسي ذهبي', img: '/designs/gold-geo.svg' },
-  { code: 'NS-MRB-0001', t: 'رخام كريمي', img: '/designs/marble-cream.svg' },
-  { code: 'NS-FLR-0002', t: 'زهور على أخضر', img: '/designs/floral-green.svg' },
-  { code: 'NS-TRZ-0001', t: 'تيرازو فاتح', img: '/designs/terrazzo.svg' },
-  { code: 'NS-ARB-0001', t: 'أرابيسك داكن', img: '/designs/arabesque.svg' },
+  { code: 'NS-FLR-0001', t: 'زهور عاجية', img: '/img/designs/floral-ivory.jpg' },
+  { code: 'NS-GEO-0001', t: 'هندسي ذهبي', img: '/img/designs/gold-geo.jpg' },
+  { code: 'NS-MRB-0001', t: 'رخام كريمي', img: '/img/designs/marble-cream.jpg' },
+  { code: 'NS-FLR-0002', t: 'زهور على أخضر', img: '/img/designs/floral-green.jpg' },
+  { code: 'NS-TRZ-0001', t: 'تيرازو فاتح', img: '/img/designs/terrazzo.jpg' },
+  { code: 'NS-ARB-0001', t: 'أرابيسك داكن', img: '/img/designs/arabesque.jpg' },
+];
+const tiers = [
+  { t: 'فينيل قياسي', lo: 70, hi: 150 },
+  { t: 'فينيل سميك', lo: 150, hi: 300 },
+  { t: 'فينيل مقاوم للماء', lo: 250, hi: 450 },
 ];
 const paths = {
   search: 'M21 21l-4.3-4.3M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14z',
@@ -84,29 +89,31 @@ const paths = {
   </header>
 
   <!-- hero -->
-  <section class="relative isolate bg-forest-950">
-    <h1 class="sr-only">نيو سكين · نغير شكل أي سطح بدون تكسير</h1>
+  <section class="relative isolate overflow-hidden bg-forest-950">
     <picture>
-      <source srcset="/brand/cover-banner.webp" type="image/webp" />
-      <img src="/brand/cover-banner.jpg" width="2048" height="1143" fetchpriority="high"
-           alt="مطبخ قديم متقشر جنب مطبخ أخضر لامع بعد التجديد، ومكتوب عليه نغير شكل أي سطح بدون تكسير"
-           class="block h-auto w-full" />
+      <source srcset="/img/hero-kitchen.webp" type="image/webp" />
+      <img src="/img/hero-kitchen.jpg" width="1880" height="1005" fetchpriority="high"
+           alt="مطبخ حديث بدواليب خشب وجزيرة رخام وإضاءة دافئة تحت الدولاب"
+           class="absolute inset-0 h-full w-full object-cover" />
     </picture>
-    <div class="border-t border-white/10">
-      <div class="mx-auto flex max-w-[1360px] flex-wrap items-center justify-between gap-4 px-5 py-5">
-        <div>
-          <p class="text-sm font-bold text-stone-100">تصميمات عصرية .. جودة عالية .. لمسة فريدة</p>
-          <p class="mt-1 text-[11px] leading-5 text-stone-400">الخلفيات جوه الصفحة أشكال مؤقتة من إنتاجي، مش صور شغلك. مكانها صور حقيقية من أعمالك.</p>
-        </div>
-        <div class="flex flex-wrap gap-3">
-          <a href="#designs" class="flex items-center gap-2 rounded-full border border-gold-500 px-6 py-3 text-sm font-bold text-gold-300">
-            <Icon d={paths.sparkle} cls="h-4 w-4" /> اكتشف التصميمات
-            <Icon d={paths.arrowLeft} cls="h-4 w-4" />
-          </a>
-          <a href="#studio" class="flex items-center gap-2 rounded-full bg-forest-800 px-6 py-3 text-sm font-bold text-white ring-1 ring-white/15">
-            صمّم بنفسك <Icon d={paths.upload} cls="h-4 w-4" />
-          </a>
-        </div>
+    <div class="absolute inset-0 bg-gradient-to-l from-forest-950/92 via-forest-950/60 to-forest-950/15"></div>
+    <div class="relative mx-auto flex min-h-[400px] max-w-[1360px] flex-col justify-end px-5 py-10 md:min-h-[520px] md:py-14">
+      <h1 class="max-w-2xl text-3xl font-extrabold leading-[1.25] text-ivory-50 md:text-5xl">نغيّر شكل أي سطح<br />بدون تكسير</h1>
+      <p class="mt-4 max-w-xl text-sm leading-7 text-ivory-100/90 md:text-base">فينيل وورق حائط للجدران والمطابخ والأجهزة والأثاث. تصميمات جاهزة أو تصميم مخصص باسمك، وتركيب نظيف من غير فك ولا تكسير.</p>
+      <div class="mt-7 flex flex-wrap gap-3">
+        <a href="#designs" class="flex items-center gap-2 rounded-full border border-gold-500 px-6 py-3 text-sm font-bold text-gold-300">
+          <Icon d={paths.sparkle} cls="h-4 w-4" /> اكتشف التصميمات
+          <Icon d={paths.arrowLeft} cls="h-4 w-4" />
+        </a>
+        <a href="#studio" class="flex items-center gap-2 rounded-full bg-forest-800 px-6 py-3 text-sm font-bold text-white ring-1 ring-white/15">
+          صمّم بنفسك <Icon d={paths.upload} cls="h-4 w-4" />
+        </a>
+      </div>
+    </div>
+    <div class="relative border-t border-white/10 bg-forest-950">
+      <div class="mx-auto flex max-w-[1360px] flex-wrap items-center justify-between gap-4 px-5 py-4">
+        <p class="text-sm font-bold text-stone-100">تصميمات عصرية .. جودة عالية .. لمسة فريدة</p>
+        <p class="max-w-xl text-[11px] leading-5 text-stone-400">تركيب نظيف من غير فك ولا تكسير، ومعاينة قبل التنفيذ.</p>
       </div>
     </div>
   </section>
@@ -147,14 +154,14 @@ const paths = {
           <span class="text-[10px] font-semibold text-stone-300">اسحب الفاصل</span>
         </div>
         <div class="ba relative mt-3 overflow-hidden rounded-xl" id="ba">
-          <img src="/designs/marble-green.svg" alt="" class="ba-after h-[320px] w-full object-cover" />
-          <img src="/designs/wood-walnut.svg" alt="" class="ba-before absolute inset-0 h-full w-full object-cover" />
+          <img src="/img/ba-after.jpg" alt="" class="ba-after h-[320px] w-full object-cover" />
+          <img src="/img/ba-before.jpg" alt="" class="ba-before absolute inset-0 h-full w-full object-cover" />
           <span class="absolute right-3 top-3 rounded-full bg-forest-950/80 px-3 py-1 text-[11px] font-bold text-gold-300">قبل</span>
           <span class="absolute left-3 top-3 rounded-full bg-forest-950/80 px-3 py-1 text-[11px] font-bold text-gold-300">بعد</span>
           <span class="ba-line pointer-events-none absolute inset-y-0 w-[2px] bg-gold-400"></span>
           <input type="range" min="0" max="100" value="50" class="ba-range absolute inset-0 h-full w-full cursor-ew-resize opacity-0" aria-label="مقارنة قبل وبعد" />
         </div>
-        <p class="mt-3 text-[11px] leading-6 text-stone-300">الصورتين تجريبيتين لتوضيح الفكرة. بعد ما تبعت صور قبل وبعد من شغلك، بتتحط مكانهم.</p>
+        <p class="mt-3 text-[11px] leading-6 text-stone-300">نفس الفكرة بتتنفذ على المطابخ والدواليب والأجهزة والأثاث.</p>
       </div>
       <div id="studio" class="overflow-hidden rounded-2xl border border-gold-300 bg-ivory-100 p-6 md:p-8">
         <h2 class="text-xl font-extrabold text-forest-950 md:text-2xl">استوديو التصميم المخصص</h2>
@@ -165,7 +172,16 @@ const paths = {
           <li class="flex items-center gap-3"><Icon d={paths.eye} cls="h-5 w-5 text-gold-500" /> شاهد المعاينة</li>
         </ul>
         <a href={WA} class="mt-6 inline-flex items-center gap-2 rounded-full bg-forest-900 px-6 py-3 text-sm font-bold text-ivory-50">ابدأ الآن <Icon d={paths.sparkle} cls="h-4 w-4 text-gold-400" /></a>
-        <img src="/designs/marble-cream.svg" alt="" class="mt-6 h-44 w-full rounded-xl object-cover" />
+        <div class="relative mt-6 overflow-hidden rounded-xl">
+          <img src="/img/studio.jpg" alt="صالون فاتح فيه جدار عليه لوحة كبيرة" class="h-44 w-full object-cover" />
+          <div class="absolute bottom-3 right-3 flex items-center gap-1.5 rounded-full bg-forest-950/85 px-2.5 py-1.5 ring-1 ring-white/20">
+            <span class="h-4 w-4 rounded-full bg-[#c9a227]"></span>
+            <span class="h-4 w-4 rounded-full bg-[#0b2417]"></span>
+            <span class="h-4 w-4 rounded-full bg-[#faf6ec]"></span>
+            <span class="h-4 w-4 rounded-full bg-[#8c6a4a]"></span>
+            <span class="mr-1 text-[10px] font-bold text-stone-200">لوحة الألوان</span>
+          </div>
+        </div>
       </div>
 
     </div>
@@ -180,6 +196,27 @@ const paths = {
           <span class="text-xs font-bold text-forest-900">{t.t}</span>
         </div>
       ))}
+    </div>
+  </section>
+
+  <!-- indicative prices -->
+  <section class="bg-ivory-50 pb-2 pt-10">
+    <div class="mx-auto max-w-[1360px] px-5">
+      <div class="rounded-2xl border border-gold-300 bg-white p-5 md:p-6">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 class="text-lg font-extrabold text-forest-950 md:text-xl">أسعار استرشادية للمتر المربع</h2>
+          <span class="rounded-full bg-gold-500/15 px-3 py-1 text-[11px] font-bold text-forest-900">أسعار السوق المصري · استرشادية</span>
+        </div>
+        <ul class="mt-4 grid gap-3 sm:grid-cols-3">
+          {tiers.map((x) => (
+            <li class="rounded-xl bg-ivory-100 px-4 py-3 ring-1 ring-stone-200">
+              <p class="text-[12px] font-bold text-forest-900">{x.t}</p>
+              <p class="mt-1 text-lg font-extrabold text-forest-950">من {x.lo} إلى {x.hi} <span class="text-[11px] font-semibold text-stone-500">جنيه / م²</span></p>
+            </li>
+          ))}
+        </ul>
+        <p class="mt-3 text-[11px] leading-6 text-stone-600">الأسعار دي متوسطات معلنة من السوق المصري لفينيل وورق الحائط، ومش عرض سعر. التركيب بيتحسب لوحده (في حدود 20 – 40 جنيه للمتر). السعر النهائي بيتحدد بعد المقاسات ونوع الخامة وبيتبعتلك على واتساب قبل أي تنفيذ.</p>
+      </div>
     </div>
   </section>
 
@@ -209,13 +246,13 @@ const paths = {
           </li>
         ))}
       </ul>
-      <p class="mt-4 text-center text-[11px] text-stone-500">الخامات والأسعار بتظهر بعد اختيار التصميم والمقاس، وبتتعتمد من صاحب المشروع قبل النشر.</p>
+      <p class="mt-4 text-center text-[11px] text-stone-500">الخامات والأسعار بتظهر بعد اختيار التصميم والمقاس.</p>
     </div>
   </section>
 
   <!-- bottom cta -->
   <section class="relative overflow-hidden bg-forest-900">
-    <img src="/designs/arabesque.svg" alt="" class="absolute inset-0 h-full w-full object-cover opacity-30" /><div class="absolute inset-0 bg-forest-950/45"></div>
+    <img src="/img/designs/arabesque.jpg" alt="" class="absolute inset-0 h-full w-full object-cover opacity-30" /><div class="absolute inset-0 bg-forest-950/45"></div>
     <div class="relative mx-auto flex max-w-[1360px] flex-col items-center gap-4 px-5 py-10 text-center md:flex-row md:justify-between md:text-right">
       <div>
         <h2 class="text-xl font-extrabold text-white md:text-2xl">جاهز لتجديد مساحتك؟</h2>

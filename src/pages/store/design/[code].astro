@@ -6,6 +6,16 @@ export function getStaticPaths() {
 }
 const { d } = Astro.props;
 const related = catalog.filter((x) => x.code !== d.code).slice(0, 4);
+// Indicative Egyptian market ranges per m² for the three vinyl grades.
+// Source: published Egyptian market prices (see the store page note).
+const TIERS = {
+  'فينيل قياسي': [70, 150],
+  'فينيل سميك': [150, 300],
+  'فينيل مقاوم للماء': [250, 450],
+};
+const bands = d.materials.map((m) => TIERS[m]).filter(Boolean);
+const lo = Math.min(...bands.map((b) => b[0]));
+const hi = Math.max(...bands.map((b) => b[1]));
 const WA = `https://wa.me/201126734920?text=${encodeURIComponent('مهتم بالتصميم ' + d.code + ' - ' + d.title)}`;
 ---
 <Store title={`${d.title} (${d.code}) - نيو سكين`}>
@@ -49,9 +59,9 @@ const WA = `https://wa.me/201126734920?text=${encodeURIComponent('مهتم با�
           </dl>
 
           <div class="mt-4 rounded-xl border border-dashed border-gold-500 bg-ivory-100 p-4">
-            <p class="text-[12px] font-bold text-forest-900">السعر</p>
-            <p class="mt-1 text-2xl font-extrabold text-forest-950">— <span class="text-sm font-semibold text-stone-500">جنيه / م²</span></p>
-            <p class="mt-1 text-[11px] leading-5 text-stone-600">السعر بيتحدد بعد المقاسات ونوع الخامة، وبيتبعتلك على واتساب قبل أي تنفيذ. مفيش سعر ثابت على الموقع.</p>
+            <p class="text-[12px] font-bold text-forest-900">سعر استرشادي</p>
+            <p class="mt-1 text-2xl font-extrabold text-forest-950">من {lo} إلى {hi} <span class="text-sm font-semibold text-stone-500">جنيه / م²</span></p>
+            <p class="mt-1 text-[11px] leading-5 text-stone-600">النطاق مبني على أسعار معلنة من السوق المصري للفينيل وورق الحائط حسب الخامة ({d.materials.join(' / ')}). التركيب لوحده في حدود 20 – 40 جنيه للمتر. السعر النهائي بيتحدد بعد المقاسات وبيتبعتلك على واتساب قبل أي تنفيذ.</p>
           </div>
 
           <div class="mt-4 flex flex-wrap gap-3">
