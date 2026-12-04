@@ -8,12 +8,12 @@ const nav = [
   { t: 'صمّم بنفسك', href: '/store/custom/' },
 ];
 const places = [
-  { t: 'المطابخ', img: '/img/places/kitchens.jpg' },
-  { t: 'الجدران', img: '/img/places/walls.jpg' },
-  { t: 'غرف الأطفال', img: '/img/places/kids.jpg' },
-  { t: 'الأجهزة', img: '/img/places/appliances.jpg' },
-  { t: 'الأثاث', img: '/img/places/furniture.jpg' },
-  { t: 'الصالونات', img: '/img/places/living.jpg' },
+  { t: 'المطابخ', img: '/img/places/kitchens.jpg', href: '/store/category/kitchens/' },
+  { t: 'الجدران', img: '/img/places/walls.jpg', href: '/store/category/walls/' },
+  { t: 'غرف الأطفال', img: '/img/places/kids.jpg', href: '/store/category/kids/' },
+  { t: 'الأجهزة', img: '/img/places/appliances.jpg', href: '/store/category/appliances/' },
+  { t: 'الأثاث', img: '/img/places/furniture.jpg', href: '/store/category/' },
+  { t: 'الصالونات', img: '/img/places/living.jpg', href: '/store/category/' },
 ];
 const trust = [
   { t: 'جودة مضمونة', i: 'shield' },
@@ -132,7 +132,7 @@ const paths = {
       </div>
       <ul class="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
         {places.map((p) => (
-          <li class="group relative overflow-hidden rounded-xl"><a href="/store/category/">
+          <li class="group relative overflow-hidden rounded-xl"><a href={p.href}>
             <img src={p.img} alt="" class="h-32 w-full object-cover transition group-hover:scale-105" />
             <div class="absolute inset-x-0 bottom-0 flex items-center justify-between bg-forest-950/85 px-3 py-2">
               <span class="text-xs font-bold text-gold-300">{p.t}</span>

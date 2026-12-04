@@ -62,7 +62,7 @@ const WA = orderLink(isPiece ? d.pieceSizes[0].label : 'حسب المقاس ال
         <div>
           <span class="inline-block rounded-full bg-forest-900 px-3 py-1 text-[11px] font-bold text-gold-300" dir="ltr">{d.code}</span>
           <h1 class="mt-3 text-2xl font-extrabold text-forest-950 md:text-3xl">{d.title}</h1>
-          <p class="mt-2 text-sm text-stone-600">{d.use} · {d.style}</p>
+          <p class="mt-2 text-sm text-stone-600"><a href={`/store/category/`} class="underline-offset-4 hover:underline">{d.use}</a> · {d.group} · {d.style}</p>
 
           <dl class="mt-5 divide-y divide-stone-200 rounded-xl bg-white p-4 ring-1 ring-stone-200 text-sm">
             <div class="flex items-center justify-between py-2">
