@@ -9,7 +9,7 @@ the furniture and the framed art. The "before" is the untouched crop, so the
 pair is literally the same room from the same angle.
 """
 import os
-from PIL import Image, ImageFilter, ImageChops
+from PIL import Image, ImageFilter, ImageChops, ImageDraw
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'public', 'img')
@@ -20,8 +20,12 @@ PAIRS = {
         room='assets/stock3/cat-living-4846087.jpg',
         texture='public/img/designs/arabesque.jpg',
         crop=(0, 400, 1777, 1585),
-        tile=760,
-        keep=[(0, 845, 700, 1185), (350, 1090, 650, 1185)],  # green chair, side table
+        tile=620,
+        keep=[],
+        keep_poly=[
+            [(0, 838), (150, 832), (300, 890), (430, 852), (610, 900), (700, 930), (700, 1185), (0, 1185)],
+            [(300, 1080), (640, 1080), (660, 1185), (290, 1185)],
+        ],
         size=(1320, 880),
     ),
 }
@@ -32,11 +36,20 @@ def luminance(im):
 
 
 def tile_texture(tex, w, h, tile):
+    """Mirror-tile so the repeat has no visible seam."""
     t = tex.resize((tile, tile), Image.LANCZOS)
+    flip_h = t.transpose(Image.FLIP_LEFT_RIGHT)
+    flip_v = t.transpose(Image.FLIP_TOP_BOTTOM)
+    flip_hv = flip_v.transpose(Image.FLIP_LEFT_RIGHT)
+    block = Image.new('RGB', (tile * 2, tile * 2))
+    block.paste(t, (0, 0))
+    block.paste(flip_h, (tile, 0))
+    block.paste(flip_v, (0, tile))
+    block.paste(flip_hv, (tile, tile))
     base = Image.new('RGB', (w, h))
-    for y in range(0, h, tile):
-        for x in range(0, w, tile):
-            base.paste(t, (x, y))
+    for y in range(0, h, tile * 2):
+        for x in range(0, w, tile * 2):
+            base.paste(block, (x, y))
     return base
 
 
@@ -59,7 +72,9 @@ def build(name, cfg):
     mask = Image.new('L', (w, h), 255)
     for r in cfg.get('keep', []):
         mask.paste(0, r)
-    mask = mask.filter(ImageFilter.GaussianBlur(4))
+    for poly in cfg.get('keep_poly', []):
+        ImageDraw.Draw(mask).polygon(poly, fill=0)
+    mask = mask.filter(ImageFilter.GaussianBlur(3))
 
     after = Image.composite(shaded, room, mask)
 
