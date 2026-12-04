@@ -6,6 +6,7 @@ const nav = [
   { t: 'الرئيسية', href: '/store/', active: true },
   { t: 'مكتبة التصميمات', href: '/store/category/' },
   { t: 'صمّم بنفسك', href: '/store/custom/' },
+  { t: 'جرّب على صورتك', href: '/store/try/' },
 ];
 const places = [
   { t: 'المطابخ', img: '/img/places/kitchens.jpg', href: '/store/category/kitchens/' },
@@ -53,10 +54,10 @@ const paths = {
   whatsapp: 'M20 12a8 8 0 0 1-11.8 7L4 20l1-4.2A8 8 0 1 1 20 12z',
 };
 ---
-<Base title="نيو سكين - تجربة تصميم المتجر" note={true}>
+<Base title="نيو سكين - تجربة تصميم المتجر" note={true} bodyClass="head-over-hero">
   <!-- header -->
-  <header class="bg-forest-950 text-white">
-    <div class="mx-auto flex max-w-[1360px] flex-wrap items-center justify-between gap-4 px-5 py-4">
+  <header class="site-head bg-forest-950 text-white">
+    <div class="head-inner mx-auto flex max-w-[1360px] flex-wrap items-center justify-between gap-4 px-5 py-4">
       <a href="/store/" class="flex items-center">
         <img src="/brand/header-lockup.png" alt="نيو سكين NewSkin" width="560" height="192" class="h-12 w-auto" />
       </a>
@@ -93,10 +94,10 @@ const paths = {
       <source srcset="/img/hero-kitchen.webp" type="image/webp" />
       <img src="/img/hero-kitchen.jpg" width="1880" height="1005" fetchpriority="high"
            alt="مطبخ حديث بدواليب خشب وجزيرة رخام وإضاءة دافئة تحت الدولاب"
-           class="absolute inset-0 h-full w-full object-cover" />
+           class="hero-media absolute inset-0 h-full w-full object-cover" />
     </picture>
     <div class="absolute inset-0 bg-gradient-to-l from-forest-950/92 via-forest-950/60 to-forest-950/15"></div>
-    <div class="relative mx-auto flex min-h-[400px] max-w-[1360px] flex-col justify-end px-5 py-10 md:min-h-[520px] md:py-14">
+    <div class="hero-copy relative mx-auto flex min-h-[400px] max-w-[1360px] flex-col justify-end px-5 py-10 md:min-h-[520px] md:py-14">
       <h1 class="max-w-2xl text-3xl font-extrabold leading-[1.25] text-ivory-50 md:text-5xl">نغيّر شكل أي سطح<br />بدون تكسير</h1>
       <p class="mt-4 max-w-xl text-sm leading-7 text-ivory-100/90 md:text-base">فينيل وورق حائط للجدران والمطابخ والأجهزة والأثاث. تصميمات جاهزة أو تصميم مخصص باسمك، وتركيب نظيف من غير فك ولا تكسير.</p>
       <div class="mt-7 flex flex-wrap gap-3">
@@ -118,7 +119,7 @@ const paths = {
   </section>
 
   <!-- discover by place -->
-  <section class="bg-ivory-50 py-12">
+  <section data-reveal class="bg-ivory-50 py-12">
     <div class="mx-auto max-w-[1360px] px-5">
       <div class="flex items-center justify-between gap-4">
         <h2 class="relative pb-2 text-xl font-extrabold text-forest-950 md:text-2xl">
@@ -132,7 +133,7 @@ const paths = {
       </div>
       <ul class="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
         {places.map((p) => (
-          <li class="group relative overflow-hidden rounded-xl"><a href={p.href}>
+          <li class="card-frame group relative overflow-hidden rounded-xl"><a href={p.href}>
             <img src={p.img} alt="" class="h-32 w-full object-cover transition group-hover:scale-105" />
             <div class="absolute inset-x-0 bottom-0 flex items-center justify-between bg-forest-950/85 px-3 py-2">
               <span class="text-xs font-bold text-gold-300">{p.t}</span>
@@ -145,7 +146,7 @@ const paths = {
   </section>
 
   <!-- studio -->
-  <section class="bg-ivory-50 pb-14">
+  <section data-reveal class="bg-ivory-50 pb-14">
     <div class="mx-auto grid max-w-[1360px] gap-6 px-5 lg:grid-cols-[1fr_0.85fr]">
       <div class="relative order-2 overflow-hidden rounded-2xl border border-gold-300 lg:order-1">
         <img src="/img/kitchen-work.jpg" alt="مطبخ أبيض بجزيرة رخام وإضاءة معلقة" class="h-full min-h-[320px] w-full object-cover" />
@@ -179,7 +180,7 @@ const paths = {
   </section>
 
   <!-- trust strip -->
-  <section class="border-y border-gold-300/60 bg-ivory-100">
+  <section data-reveal class="border-y border-gold-300/60 bg-ivory-100">
     <div class="mx-auto grid max-w-[1360px] grid-cols-2 gap-y-4 px-5 py-5 text-center sm:grid-cols-3 lg:grid-cols-5">
       {trust.map((t) => (
         <div class="flex items-center justify-center gap-2 border-stone-300/60 lg:border-l lg:last:border-l-0">
@@ -191,7 +192,7 @@ const paths = {
   </section>
 
   <!-- indicative prices -->
-  <section class="bg-ivory-50 pb-2 pt-10">
+  <section data-reveal class="bg-ivory-50 pb-2 pt-10">
     <div class="mx-auto max-w-[1360px] px-5">
       <div class="rounded-2xl border border-gold-300 bg-white p-5 md:p-6">
         <div class="flex flex-wrap items-baseline justify-between gap-2">
@@ -226,7 +227,7 @@ const paths = {
       </div>
       <ul class="mt-6 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6">
         {designs.map((d) => (
-          <li class="relative overflow-hidden rounded-xl bg-white ring-1 ring-stone-200">
+          <li class="card-frame relative overflow-hidden rounded-xl bg-white ring-1 ring-stone-200">
             <a href={`/store/design/${d.code}/`}>
             <img src={d.img} alt="" class="aspect-square w-full object-cover" />
             <div class="px-3 py-2">
@@ -242,7 +243,7 @@ const paths = {
   </section>
 
   <!-- bottom cta -->
-  <section class="relative overflow-hidden bg-forest-900">
+  <section data-reveal class="relative overflow-hidden bg-forest-900">
     <img src="/img/designs/arabesque.jpg" alt="" class="absolute inset-0 h-full w-full object-cover opacity-30" /><div class="absolute inset-0 bg-forest-950/45"></div>
     <div class="relative mx-auto flex max-w-[1360px] flex-col items-center gap-4 px-5 py-10 text-center md:flex-row md:justify-between md:text-right">
       <div>

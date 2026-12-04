@@ -1,0 +1,23 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch();
+const out = [];
+for (const [name, w, reduce] of [['motion-1280',1280,false],['motion-390',390,false],['motion-reduce-1280',1280,true]]) {
+  const ctx = await b.newContext({ viewport:{width:w,height:900}, reducedMotion: reduce ? 'reduce' : 'no-preference' });
+  const p = await ctx.newPage();
+  await p.goto('http://127.0.0.1:8811/store/', { waitUntil:'networkidle' });
+  const h = await p.evaluate(() => document.body.scrollHeight);
+  for (let y = 0; y < h; y += 500) { await p.evaluate((y)=>window.scrollTo(0,y), y); await p.waitForTimeout(90); }
+  await p.evaluate(()=>window.scrollTo(0,0));
+  await p.waitForTimeout(400);
+  const stats = await p.evaluate(() => ({
+    hidden: [...document.querySelectorAll('[data-reveal]')].filter(e=>!e.classList.contains('is-in')).length,
+    total: document.querySelectorAll('[data-reveal]').length,
+    overflow: document.documentElement.scrollWidth - window.innerWidth,
+    sticky: getComputedStyle(document.querySelector('header.site-head')).position,
+  }));
+  out.push({ name, ...stats });
+  await p.screenshot({ path:`previews/${name}.png`, fullPage:true });
+  await ctx.close();
+}
+await b.close();
+console.log(JSON.stringify(out, null, 1));

@@ -40,7 +40,7 @@ const orderLink = (size) => {
 const WA = orderLink(isPiece ? d.pieceSizes[0].label : 'حسب المقاس المطلوب');
 ---
 <Store title={`${d.title} (${d.code}) - نيو سكين`}>
-  <section class="bg-ivory-50 py-10">
+  <section data-reveal class="bg-ivory-50 py-10">
     <div class="mx-auto max-w-[1360px] px-5">
       <nav class="text-[12px] text-stone-500">
         <a href="/store/">الرئيسية</a> / <a href="/store/category/">مكتبة التصميمات</a> / {d.title}
@@ -136,7 +136,7 @@ const WA = orderLink(isPiece ? d.pieceSizes[0].label : 'حسب المقاس ال
       <ul class="mt-4 grid grid-cols-2 gap-4 md:grid-cols-4">
         {related.map((x) => (
           <li>
-            <a href={`/store/design/${x.code}/`} class="block overflow-hidden rounded-xl bg-white ring-1 ring-stone-200">
+            <a href={`/store/design/${x.code}/`} class="card-frame block overflow-hidden rounded-xl bg-white ring-1 ring-stone-200">
               <img src={x.img} alt={x.title} class="aspect-square w-full object-cover" loading="lazy" />
               <div class="px-3 py-2">
                 <p class="text-[12px] font-bold text-forest-950">{x.title}</p>

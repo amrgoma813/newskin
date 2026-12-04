@@ -18,7 +18,7 @@ const WA_SIZE = 'https://wa.me/201126734920?text=' + encodeURIComponent('عاي�
 ---
 
 <Store title={`${c.name} - نيو سكين`}>
-  <section class="bg-ivory-50 py-10">
+  <section data-reveal class="bg-ivory-50 py-10">
     <div class="mx-auto max-w-[1360px] px-5">
       <nav class="text-[12px] text-stone-500">
         <a href="/store/">الرئيسية</a> / <a href="/store/category/">مكتبة التصميمات</a> / {c.name}
@@ -28,7 +28,7 @@ const WA_SIZE = 'https://wa.me/201126734920?text=' + encodeURIComponent('عاي�
       <p class="mt-1 text-[12px] text-stone-500">{total} تصميم في {groups.length} مجموعة</p>
 
       {groups.map((g) => (
-        <section class="mt-8 flex flex-wrap items-start gap-6 border-t border-stone-200 pt-6">
+        <section data-reveal class="mt-8 flex flex-wrap items-start gap-6 border-t border-stone-200 pt-6">
           <div class="w-full shrink-0 sm:w-56">
             <h2 class="relative inline-block pb-2 text-xl font-extrabold text-forest-950 md:text-2xl">
               {g.name}
@@ -41,7 +41,7 @@ const WA_SIZE = 'https://wa.me/201126734920?text=' + encodeURIComponent('عاي�
           <ul class="flex min-w-0 flex-1 flex-wrap justify-start gap-4">
             {g.items.map((d) => (
               <li class="w-[calc(50%-0.5rem)] sm:w-48">
-                <a href={`/store/design/${d.code}/`} class="block overflow-hidden rounded-xl bg-white ring-1 ring-stone-200">
+                <a href={`/store/design/${d.code}/`} class="card-frame block overflow-hidden rounded-xl bg-white ring-1 ring-stone-200">
                   <img src={d.img} alt={d.title} class="aspect-square w-full object-cover" loading="lazy" />
                   <div class="px-3 py-3">
                     <p class="text-[13px] font-bold text-forest-950">{d.title}</p>
