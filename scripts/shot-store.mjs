@@ -1,0 +1,11 @@
+import { chromium } from 'playwright';
+const b=await chromium.launch();
+const ctx=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:2,locale:'ar-EG'});
+const p=await ctx.newPage(); const errs=[];
+p.on('pageerror',e=>errs.push(e.message));
+await p.goto('http://127.0.0.1:8811/store/',{waitUntil:'load'});
+await p.waitForTimeout(900);
+const hero=await p.evaluate(()=>{const i=document.querySelector('picture img');return {cur:i.currentSrc, w:i.naturalWidth, h:i.naturalHeight};});
+await p.screenshot({path:'/downloads/newskin/previews/store-hero-390.png'});
+console.log(JSON.stringify(hero), 'errors', JSON.stringify(errs));
+await b.close();
