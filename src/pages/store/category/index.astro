@@ -1,0 +1,67 @@
+---
+import Store from '../../../layouts/Store.astro';
+import catalog from '../../../data/catalog.json';
+const uses = ['الكل', ...Array.from(new Set(catalog.map((d) => d.use)))];
+---
+<Store title="مكتبة التصميمات - نيو سكين">
+  <section class="bg-ivory-50 py-10">
+    <div class="mx-auto max-w-[1360px] px-5">
+      <nav class="text-[12px] text-stone-500"><a href="/store/">الرئيسية</a> / مكتبة التصميمات</nav>
+      <h1 class="mt-3 text-2xl font-extrabold text-forest-950 md:text-3xl">مكتبة التصميمات</h1>
+      <p class="mt-2 text-sm text-stone-600">{catalog.length} تصميم · كل تصميم له كود ومقاسات وخامات، والسعر بيتحدد بعد المقاسات.</p>
+
+      <div class="mt-6 rounded-xl bg-white p-4 ring-1 ring-stone-200" dir="rtl">
+        <div id="search"></div>
+      </div>
+
+      <div class="mt-4 flex flex-wrap gap-2 text-[12px] font-bold" id="filters">
+        {uses.map((u, i) => (
+          <button class:list={['rounded-full px-4 py-2 ring-1', i === 0 ? 'bg-forest-900 text-white ring-forest-900' : 'bg-white text-forest-900 ring-stone-300']} data-use={u}>{u}</button>
+        ))}
+      </div>
+
+      <ul class="mt-6 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4" id="grid">
+        {catalog.map((d) => (
+          <li data-use={d.use}>
+            <a href={`/store/design/${d.code}/`} class="block overflow-hidden rounded-xl bg-white ring-1 ring-stone-200">
+              <img src={d.img} alt={d.title} class="aspect-square w-full object-cover" loading="lazy" />
+              <div class="px-3 py-3">
+                <p class="text-[13px] font-bold text-forest-950">{d.title}</p>
+                <p class="mt-0.5 text-[11px] text-stone-500">{d.use} · {d.style}</p>
+                <p class="mt-1 text-[10px] text-stone-400" dir="ltr">{d.code}</p>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-5 text-center text-[11px] text-stone-500">الصور تصاميم مولّدة للعرض. الصور النهائية والخامات والأسعار بتتعتمد معاك قبل النشر.</p>
+    </div>
+  </section>
+  <script>
+    const pf = document.createElement('script');
+    pf.src = '/pagefind/pagefind-ui.js';
+    pf.onload = () => {
+      new window.PagefindUI({
+        element: '#search',
+        showSubResults: true,
+        translations: {
+          placeholder: 'ابحث في التصميمات (مثال: رخام، زهور، NS-MRB-0001)',
+          zero_results: 'مفيش نتائج لـ [SEARCH_TERM]',
+          many_results: '[COUNT] نتيجة لـ [SEARCH_TERM]',
+          one_result: 'نتيجة واحدة لـ [SEARCH_TERM]',
+          searching: 'بيدوّر...',
+        },
+      });
+    };
+    document.body.appendChild(pf);
+
+    const btns = document.querySelectorAll('#filters button');
+    const items = document.querySelectorAll('#grid li');
+    btns.forEach((b) => b.addEventListener('click', () => {
+      const use = b.getAttribute('data-use');
+      btns.forEach((x) => { x.className = 'rounded-full px-4 py-2 ring-1 bg-white text-forest-900 ring-stone-300'; });
+      b.className = 'rounded-full px-4 py-2 ring-1 bg-forest-900 text-white ring-forest-900';
+      items.forEach((li) => { li.style.display = (use === 'الكل' || li.getAttribute('data-use') === use) ? '' : 'none'; });
+    }));
+  </script>
+</Store>

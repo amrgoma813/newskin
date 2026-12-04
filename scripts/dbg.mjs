@@ -1,0 +1,11 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch();
+const p = await b.newPage();
+p.on('console', (m) => console.log('console:', m.type(), m.text().slice(0,300)));
+p.on('pageerror', (e) => console.log('pageerror:', String(e).slice(0,300)));
+p.on('requestfailed', (r) => console.log('reqfail:', r.url().slice(0,120), r.failure()?.errorText));
+await p.goto('http://127.0.0.1:8811/pftest.html', { waitUntil: 'networkidle' });
+await p.waitForTimeout(5000);
+console.log('done=', await p.evaluate(() => window.__done));
+console.log('out=', JSON.stringify(await p.evaluate(() => window.__out), null, 1));
+await b.close();

@@ -1,0 +1,72 @@
+---
+import Base from './Base.astro';
+import Icon from '../components/Icon.astro';
+const { title } = Astro.props;
+const WA = 'https://wa.me/201126734920';
+const nav = [
+  { t: 'الرئيسية', href: '/store/' },
+  { t: 'مكتبة التصميمات', href: '/store/category/' },
+  { t: 'قبل وبعد', href: '/store/gallery/' },
+  { t: 'صمّم بنفسك', href: '/store/custom/' },
+];
+const p = {
+  search: 'M21 21l-4.3-4.3M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14z',
+  cart: 'M6 6h15l-1.5 9h-12zM6 6L5 3H2m4 15a1 1 0 1 0 2 0 1 1 0 0 0-2 0m9 0a1 1 0 1 0 2 0 1 1 0 0 0-2 0',
+  heart: 'M12 20s-7-4.4-7-9.2A4 4 0 0 1 12 8a4 4 0 0 1 7 2.8C19 15.6 12 20 12 20z',
+  user: 'M20 21a8 8 0 1 0-16 0M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z',
+  whatsapp: 'M20 12a8 8 0 0 1-11.8 7L4 20l1-4.2A8 8 0 1 1 20 12z',
+};
+---
+<Base title={title} note={true}>
+  <header class="bg-forest-950 text-white">
+    <div class="mx-auto flex max-w-[1360px] flex-wrap items-center justify-between gap-4 px-5 py-4">
+      <a href="/store/" class="flex items-center gap-3">
+        <span class="grid h-11 w-11 place-items-center rounded-md border border-gold-500/70 text-xl font-extrabold text-gold-400">N</span>
+        <span class="leading-tight">
+          <span class="block text-lg font-extrabold tracking-wide">NEW SKIN</span>
+          <span class="block text-[9px] font-semibold tracking-[0.18em] text-gold-300/80">CUSTOM SURFACE DESIGN &amp; DECOR</span>
+        </span>
+      </a>
+      <nav class="order-3 hidden w-full md:order-none md:block md:w-auto">
+        <ul class="flex items-center justify-center gap-6 text-[13px] font-semibold">
+          {nav.map((n) => (
+            <li class="text-stone-200/90 hover:text-gold-300"><a href={n.href}>{n.t}</a></li>
+          ))}
+        </ul>
+      </nav>
+      <div class="flex items-center gap-3">
+        <button class="grid h-9 w-9 place-items-center rounded-md ring-1 ring-white/20 md:hidden" aria-label="القائمة">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+        </button>
+        <div class="hidden items-center gap-2 rounded-full bg-white/5 px-4 py-2 ring-1 ring-white/10 sm:flex">
+          <Icon d={p.search} cls="h-4 w-4 text-stone-300" />
+          <span class="text-[12px] text-stone-300">ابحث عن تصميم أو خدمة</span>
+        </div>
+        <div class="flex items-center gap-3 text-stone-200">
+          <span class="relative"><Icon d={p.cart} cls="h-5 w-5" /><span class="absolute -top-2 -right-2 grid h-4 w-4 place-items-center rounded-full bg-gold-500 text-[9px] font-bold text-forest-950">0</span></span>
+          <Icon d={p.heart} cls="h-5 w-5" />
+          <Icon d={p.user} cls="h-5 w-5" />
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <slot />
+
+  <section class="relative overflow-hidden bg-forest-900">
+    <img src="/designs/arabesque.svg" alt="" class="absolute inset-0 h-full w-full object-cover opacity-30" /><div class="absolute inset-0 bg-forest-950/50"></div>
+    <div class="relative mx-auto flex max-w-[1360px] flex-col items-center gap-4 px-5 py-10 text-center md:flex-row md:justify-between md:text-right">
+      <div>
+        <h2 class="text-xl font-extrabold text-white md:text-2xl">جاهز لتجديد مساحتك؟</h2>
+        <p class="mt-1 text-sm text-stone-200">تواصل معنا الآن واحصل على استشارة مجانية</p>
+      </div>
+      <a href={WA} class="flex items-center gap-3 rounded-full bg-gold-400 px-6 py-3 text-sm font-extrabold text-forest-950">
+        <Icon d={p.whatsapp} cls="h-5 w-5" /> <span dir="ltr">01126734920</span>
+      </a>
+    </div>
+  </section>
+
+  <footer class="bg-forest-950 py-6 text-center text-[11px] text-stone-400">
+    <p>نيو سكين · دمياط · نسخة تجريبية للمراجعة، مش منشورة</p>
+  </footer>
+</Base>

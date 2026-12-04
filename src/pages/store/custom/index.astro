@@ -1,0 +1,94 @@
+---
+import Store from '../../../layouts/Store.astro';
+---
+<Store title="اطلب تصميم مخصص - نيو سكين">
+  <section class="bg-ivory-50 py-10">
+    <div class="mx-auto max-w-[1100px] px-5">
+      <nav class="text-[12px] text-stone-500"><a href="/store/">الرئيسية</a> / صمّم بنفسك</nav>
+      <h1 class="mt-3 text-2xl font-extrabold text-forest-950 md:text-3xl">اطلب تصميم مخصص</h1>
+      <p class="mt-2 max-w-2xl text-sm leading-7 text-stone-600">ارفع صورة أو مرجع، حدّد المكان والمقاس، وإحنا نعملك التصميم على مقاسك ونبعتلك معاينة قبل التنفيذ.</p>
+
+      <div class="mt-8 grid gap-6 lg:grid-cols-[1.2fr_1fr]">
+        <div class="rounded-2xl bg-white p-5 ring-1 ring-stone-200 md:p-7">
+          <div class="grid gap-4">
+            <label class="block">
+              <span class="text-[12px] font-bold text-forest-900">صورة أو مرجع للتصميم</span>
+              <span id="drop" class="mt-2 grid cursor-pointer place-items-center rounded-xl border border-dashed border-stone-300 bg-ivory-50 px-4 py-8 text-center">
+                <span class="text-[12px] text-stone-500" id="dropText">اضغط لاختيار صورة (JPG أو PNG)</span>
+                <img id="preview" alt="" class="mt-3 hidden max-h-40 rounded-lg" />
+              </span>
+              <input id="file" type="file" accept="image/*" class="hidden" />
+            </label>
+
+            <label class="block">
+              <span class="text-[12px] font-bold text-forest-900">المكان</span>
+              <select id="place" class="mt-1 w-full rounded-lg border border-stone-300 bg-white px-3 py-2.5 text-sm">
+                <option>مطبخ</option><option>غرفة أطفال</option><option>جدار / صالون</option><option>تلاجة أو غسالة</option><option>تكييف</option><option>حاجة تانية</option>
+              </select>
+            </label>
+
+            <div class="grid grid-cols-2 gap-4">
+              <label class="block">
+                <span class="text-[12px] font-bold text-forest-900">الطول (سم)</span>
+                <input id="len" type="number" min="1" inputmode="numeric" class="mt-1 w-full rounded-lg border border-stone-300 px-3 py-2.5 text-sm" placeholder="مثال 240" />
+              </label>
+              <label class="block">
+                <span class="text-[12px] font-bold text-forest-900">العرض (سم)</span>
+                <input id="wid" type="number" min="1" inputmode="numeric" class="mt-1 w-full rounded-lg border border-stone-300 px-3 py-2.5 text-sm" placeholder="مثال 120" />
+              </label>
+            </div>
+
+            <label class="block">
+              <span class="text-[12px] font-bold text-forest-900">ملاحظات</span>
+              <textarea id="notes" rows="3" class="mt-1 w-full rounded-lg border border-stone-300 px-3 py-2.5 text-sm" placeholder="الألوان اللي بتحبها، أو أي تفاصيل"></textarea>
+            </label>
+
+            <a id="send" href="https://wa.me/201126734920" class="rounded-full bg-forest-900 px-6 py-3 text-center text-sm font-bold text-white">ابعت الطلب على واتساب</a>
+            <p class="text-center text-[11px] leading-5 text-stone-500">الزر بيفتح واتساب برسالة فيها تفاصيل طلبك. الصورة نفسها بترفعها في واتساب، لأن الصفحة دي تجريبية ومفيش سيرفر بيستقبل ملفات.</p>
+          </div>
+        </div>
+
+        <aside class="space-y-4">
+          <div class="rounded-2xl bg-forest-950 p-5 text-white">
+            <h2 class="text-sm font-extrabold text-gold-300">إزاي بنشتغل</h2>
+            <ol class="mt-3 space-y-3 text-[12px] leading-6 text-stone-200">
+              <li><span class="text-gold-400">1.</span> تبعت الصورة أو المرجع والمقاسات.</li>
+              <li><span class="text-gold-400">2.</span> نعملك تصميم ومعاينة، ونعدّل براحتك.</li>
+              <li><span class="text-gold-400">3.</span> نعتمد الخامة والسعر، وبعدها التنفيذ.</li>
+            </ol>
+          </div>
+          <div class="rounded-2xl border border-gold-300 bg-ivory-100 p-5">
+            <h2 class="text-sm font-extrabold text-forest-950">ملاحظة على النسخة دي</h2>
+            <p class="mt-2 text-[12px] leading-6 text-stone-600">النموذج تجريبي: مفيش رفع ملفات على سيرفر، ومفيش دفع أونلاين. الطلب بيتم على واتساب، والسعر بيتأكد قبل التنفيذ.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+  <script>
+    const file = document.getElementById('file');
+    const preview = document.getElementById('preview');
+    const dropText = document.getElementById('dropText');
+    document.getElementById('drop')?.addEventListener('click', () => file.click());
+    file?.addEventListener('change', () => {
+      const f = file.files && file.files[0];
+      if (!f) return;
+      preview.src = URL.createObjectURL(f);
+      preview.classList.remove('hidden');
+      dropText.textContent = f.name;
+    });
+    const send = document.getElementById('send');
+    const build = () => {
+      const place = document.getElementById('place').value;
+      const len = document.getElementById('len').value;
+      const wid = document.getElementById('wid').value;
+      const notes = document.getElementById('notes').value;
+      const lines = ['طلب تصميم مخصص - نيو سكين', 'المكان: ' + place];
+      if (len || wid) lines.push('المقاس: ' + (len || '?') + ' × ' + (wid || '?') + ' سم');
+      if (notes) lines.push('ملاحظات: ' + notes);
+      send.href = 'https://wa.me/201126734920?text=' + encodeURIComponent(lines.join('\n'));
+    };
+    ['place', 'len', 'wid', 'notes'].forEach((id) => document.getElementById(id)?.addEventListener('input', build));
+    build();
+  </script>
+</Store>

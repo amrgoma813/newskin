@@ -3,13 +3,19 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 const WA = 'https://wa.me/201126734920';
 const nav = [
-  { t: 'الرئيسية', active: true },
-  { t: 'مكتبة التصميمات' },
-  { t: 'عن الشركة' },
-  { t: 'مدونة' },
-  { t: 'تواصل معنا' },
+  { t: 'الرئيسية', href: '/store/', active: true },
+  { t: 'مكتبة التصميمات', href: '/store/category/' },
+  { t: 'قبل وبعد', href: '/store/gallery/' },
+  { t: 'صمّم بنفسك', href: '/store/custom/' },
 ];
-const places = ['المطابخ', 'الصالونات', 'غرف النوم', 'الأثاث', 'الجدران', 'الأجهزة'];
+const places = [
+  { t: 'المطابخ', img: '/designs/marble-cream.svg' },
+  { t: 'الجدران', img: '/designs/arabesque.svg' },
+  { t: 'غرف الأطفال', img: '/designs/floral-ivory.svg' },
+  { t: 'الأجهزة', img: '/designs/gold-geo.svg' },
+  { t: 'الأثاث', img: '/designs/wood-walnut.svg' },
+  { t: 'الصالونات', img: '/designs/marble-green.svg' },
+];
 const trust = [
   { t: 'جودة مضمونة', i: 'shield' },
   { t: 'تصميمات متنوعة', i: 'grid' },
@@ -18,12 +24,12 @@ const trust = [
   { t: 'توصيل لجميع المحافظات', i: 'truck' },
 ];
 const designs = [
-  { code: 'NS-FLR-0001', t: 'زهور كلاسيك' },
-  { code: 'NS-GEO-0001', t: 'هندسي أخضر' },
-  { code: 'NS-MRB-0001', t: 'رخام فاتح' },
-  { code: 'NS-NAT-0001', t: 'أوراق طبيعية' },
-  { code: 'NS-FLR-0002', t: 'زهور بيج' },
-  { code: 'NS-ARB-0001', t: 'أرابيسك داكن' },
+  { code: 'NS-FLR-0001', t: 'زهور عاجية', img: '/designs/floral-ivory.svg' },
+  { code: 'NS-GEO-0001', t: 'هندسي ذهبي', img: '/designs/gold-geo.svg' },
+  { code: 'NS-MRB-0001', t: 'رخام كريمي', img: '/designs/marble-cream.svg' },
+  { code: 'NS-FLR-0002', t: 'زهور على أخضر', img: '/designs/floral-green.svg' },
+  { code: 'NS-TRZ-0001', t: 'تيرازو فاتح', img: '/designs/terrazzo.svg' },
+  { code: 'NS-ARB-0001', t: 'أرابيسك داكن', img: '/designs/arabesque.svg' },
 ];
 const paths = {
   search: 'M21 21l-4.3-4.3M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14z',
@@ -58,7 +64,7 @@ const paths = {
         <ul class="flex items-center justify-start gap-5 overflow-x-auto whitespace-nowrap pb-1 text-[13px] font-semibold md:justify-center md:gap-6 md:overflow-visible md:pb-0">
           {nav.map((n) => (
             <li class={n.active ? 'relative pb-1 text-gold-400' : 'text-stone-200/90'}>
-              <a href="#">{n.t}</a>
+              <a href={n.href}>{n.t}</a>
               {n.active && <span class="absolute inset-x-0 -bottom-1 h-[2px] bg-gold-500"></span>}
             </li>
           ))}
@@ -83,7 +89,7 @@ const paths = {
 
   <!-- hero -->
   <section class="relative isolate overflow-hidden bg-forest-950">
-    <img src="/img/hero.jpg" alt="صورة توضيحية مؤقتة" class="absolute inset-0 h-full w-full object-cover opacity-80" />
+    <img src="/designs/marble-green.svg" alt="صورة توضيحية مؤقتة" class="absolute inset-0 h-full w-full object-cover opacity-80" />
     <div class="absolute inset-0 bg-gradient-to-l from-forest-950 via-forest-950/85 to-forest-950/20"></div>
     <div class="relative mx-auto grid max-w-[1360px] gap-8 px-5 py-16 md:py-24 lg:grid-cols-[1.1fr_1fr]">
       <div class="order-2 flex items-end lg:order-none">
@@ -123,13 +129,13 @@ const paths = {
         </div>
       </div>
       <ul class="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
-        {places.map((p, i) => (
-          <li class="group relative overflow-hidden rounded-xl">
-            <img src={`/img/cat-${i + 1}.jpg`} alt="" class="h-32 w-full object-cover transition group-hover:scale-105" />
+        {places.map((p) => (
+          <li class="group relative overflow-hidden rounded-xl"><a href="/store/category/">
+            <img src={p.img} alt="" class="h-32 w-full object-cover transition group-hover:scale-105" />
             <div class="absolute inset-x-0 bottom-0 flex items-center justify-between bg-forest-950/85 px-3 py-2">
-              <span class="text-xs font-bold text-gold-200">{p}</span>
+              <span class="text-xs font-bold text-gold-300">{p.t}</span>
               <span class="grid h-6 w-6 place-items-center rounded-full bg-gold-500/20 text-gold-300"><Icon d={paths.arrowLeft} cls="h-3 w-3" /></span>
-            </div>
+            </div></a>
           </li>
         ))}
       </ul>
@@ -145,8 +151,8 @@ const paths = {
           <span class="text-[10px] font-semibold text-stone-300">اسحب الفاصل</span>
         </div>
         <div class="ba relative mt-3 overflow-hidden rounded-xl" id="ba">
-          <img src="/img/after.jpg" alt="" class="ba-after h-[320px] w-full object-cover" />
-          <img src="/img/before.jpg" alt="" class="ba-before absolute inset-0 h-full w-full object-cover" />
+          <img src="/designs/marble-green.svg" alt="" class="ba-after h-[320px] w-full object-cover" />
+          <img src="/designs/wood-walnut.svg" alt="" class="ba-before absolute inset-0 h-full w-full object-cover" />
           <span class="absolute right-3 top-3 rounded-full bg-forest-950/80 px-3 py-1 text-[11px] font-bold text-gold-300">قبل</span>
           <span class="absolute left-3 top-3 rounded-full bg-forest-950/80 px-3 py-1 text-[11px] font-bold text-gold-300">بعد</span>
           <span class="ba-line pointer-events-none absolute inset-y-0 w-[2px] bg-gold-400"></span>
@@ -163,7 +169,7 @@ const paths = {
           <li class="flex items-center gap-3"><Icon d={paths.eye} cls="h-5 w-5 text-gold-500" /> شاهد المعاينة</li>
         </ul>
         <a href={WA} class="mt-6 inline-flex items-center gap-2 rounded-full bg-forest-900 px-6 py-3 text-sm font-bold text-ivory-50">ابدأ الآن <Icon d={paths.sparkle} cls="h-4 w-4 text-gold-400" /></a>
-        <img src="/img/studio.jpg" alt="" class="mt-6 h-44 w-full rounded-xl object-cover" />
+        <img src="/designs/marble-cream.svg" alt="" class="mt-6 h-44 w-full rounded-xl object-cover" />
       </div>
 
     </div>
@@ -195,13 +201,15 @@ const paths = {
         </div>
       </div>
       <ul class="mt-6 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6">
-        {designs.map((d, i) => (
-          <li class="pat relative overflow-hidden rounded-xl bg-white ring-1 ring-stone-200">
-            <img src={`/img/design-${i + 1}.jpg`} alt="" class="aspect-square w-full object-cover" />
+        {designs.map((d) => (
+          <li class="relative overflow-hidden rounded-xl bg-white ring-1 ring-stone-200">
+            <a href={`/store/design/${d.code}/`}>
+            <img src={d.img} alt="" class="aspect-square w-full object-cover" />
             <div class="px-3 py-2">
               <p class="text-[12px] font-bold text-forest-950">{d.t}</p>
               <p class="text-[10px] text-stone-500" dir="ltr">{d.code}</p>
             </div>
+            </a>
           </li>
         ))}
       </ul>
@@ -211,7 +219,7 @@ const paths = {
 
   <!-- bottom cta -->
   <section class="relative overflow-hidden bg-forest-900">
-    <img src="/img/cta.jpg" alt="" class="absolute inset-0 h-full w-full object-cover opacity-70" />
+    <img src="/designs/arabesque.svg" alt="" class="absolute inset-0 h-full w-full object-cover opacity-30" /><div class="absolute inset-0 bg-forest-950/45"></div>
     <div class="relative mx-auto flex max-w-[1360px] flex-col items-center gap-4 px-5 py-10 text-center md:flex-row md:justify-between md:text-right">
       <div>
         <h2 class="text-xl font-extrabold text-white md:text-2xl">جاهز لتجديد مساحتك؟</h2>

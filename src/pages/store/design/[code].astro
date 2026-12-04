@@ -1,0 +1,86 @@
+---
+import Store from '../../../layouts/Store.astro';
+import catalog from '../../../data/catalog.json';
+export function getStaticPaths() {
+  return catalog.map((d) => ({ params: { code: d.code }, props: { d } }));
+}
+const { d } = Astro.props;
+const related = catalog.filter((x) => x.code !== d.code).slice(0, 4);
+const WA = `https://wa.me/201126734920?text=${encodeURIComponent('مهتم بالتصميم ' + d.code + ' - ' + d.title)}`;
+---
+<Store title={`${d.title} (${d.code}) - نيو سكين`}>
+  <section class="bg-ivory-50 py-10">
+    <div class="mx-auto max-w-[1360px] px-5">
+      <nav class="text-[12px] text-stone-500">
+        <a href="/store/">الرئيسية</a> / <a href="/store/category/">مكتبة التصميمات</a> / {d.title}
+      </nav>
+
+      <div class="mt-5 grid gap-8 lg:grid-cols-[1.15fr_1fr]">
+        <div>
+          <img src={d.img} alt={d.title} data-pagefind-meta="image[src]" class="w-full rounded-2xl ring-1 ring-stone-200" />
+          <div class="mt-3 grid grid-cols-3 gap-3">
+            {['معاينة على الحائط','معاينة على المطبخ','معاينة على الجهاز'].map((t) => (
+              <div class="overflow-hidden rounded-lg ring-1 ring-stone-200">
+                <img src={d.img} alt="" class="aspect-[4/3] w-full object-cover opacity-90" />
+                <p class="bg-white px-2 py-1 text-center text-[10px] text-stone-500">{t}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div>
+          <span class="inline-block rounded-full bg-forest-900 px-3 py-1 text-[11px] font-bold text-gold-300" dir="ltr">{d.code}</span>
+          <h1 class="mt-3 text-2xl font-extrabold text-forest-950 md:text-3xl">{d.title}</h1>
+          <p class="mt-2 text-sm text-stone-600">{d.use} · {d.style}</p>
+
+          <dl class="mt-5 divide-y divide-stone-200 rounded-xl bg-white p-4 ring-1 ring-stone-200 text-sm">
+            <div class="flex items-center justify-between py-2">
+              <dt class="text-stone-500">المقاسات</dt>
+              <dd class="font-semibold text-forest-950">{d.sizes.join(' · ')}</dd>
+            </div>
+            <div class="flex items-center justify-between py-2">
+              <dt class="text-stone-500">الخامات المتاحة</dt>
+              <dd class="font-semibold text-forest-950 text-left">{d.materials.join(' · ')}</dd>
+            </div>
+            <div class="flex items-center justify-between py-2">
+              <dt class="text-stone-500">وقت التنفيذ</dt>
+              <dd class="text-stone-400">بيتحدد بعد المقاسات</dd>
+            </div>
+          </dl>
+
+          <div class="mt-4 rounded-xl border border-dashed border-gold-500 bg-ivory-100 p-4">
+            <p class="text-[12px] font-bold text-forest-900">السعر</p>
+            <p class="mt-1 text-2xl font-extrabold text-forest-950">— <span class="text-sm font-semibold text-stone-500">جنيه / م²</span></p>
+            <p class="mt-1 text-[11px] leading-5 text-stone-600">السعر بيتحدد بعد المقاسات ونوع الخامة، وبيتبعتلك على واتساب قبل أي تنفيذ. مفيش سعر ثابت على الموقع.</p>
+          </div>
+
+          <div class="mt-4 flex flex-wrap gap-3">
+            <a href={WA} class="rounded-full bg-forest-900 px-6 py-3 text-sm font-bold text-white">اطلب التصميم على واتساب</a>
+            <a href="/store/custom/" class="rounded-full border border-forest-900/25 px-6 py-3 text-sm font-bold text-forest-900">صمّم نسخة مخصصة</a>
+          </div>
+
+          <ul class="mt-5 space-y-2 text-[12px] text-stone-600">
+            <li>· التصميم بيتظبط على مقاس المكان أو الجهاز.</li>
+            <li>· بنبعتلك معاينة قبل التنفيذ.</li>
+            <li>· التركيب متاح حسب المكان.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2 class="mt-12 text-xl font-extrabold text-forest-950">تصميمات قريبة</h2>
+      <ul class="mt-4 grid grid-cols-2 gap-4 md:grid-cols-4">
+        {related.map((x) => (
+          <li>
+            <a href={`/store/design/${x.code}/`} class="block overflow-hidden rounded-xl bg-white ring-1 ring-stone-200">
+              <img src={x.img} alt={x.title} class="aspect-square w-full object-cover" loading="lazy" />
+              <div class="px-3 py-2">
+                <p class="text-[12px] font-bold text-forest-950">{x.title}</p>
+                <p class="text-[10px] text-stone-400" dir="ltr">{x.code}</p>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Store>

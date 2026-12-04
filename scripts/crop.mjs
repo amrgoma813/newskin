@@ -1,0 +1,14 @@
+import { chromium } from 'playwright';
+const base='http://127.0.0.1:8811';
+const b=await chromium.launch();
+const p=await b.newPage({viewport:{width:1280,height:900},deviceScaleFactor:2});
+await p.goto(base+'/store/',{waitUntil:'networkidle'});
+const ul=p.locator('ul.grid').first();
+await ul.scrollIntoViewIfNeeded(); await p.waitForTimeout(400);
+await ul.screenshot({path:'/downloads/newskin/previews/tiles.png'});
+console.log('tiles labels:', await ul.locator('span.text-xs').allTextContents());
+await p.goto(base+'/store/design/NS-MRB-0001/',{waitUntil:'networkidle'});
+const dl=p.locator('dl').first(); await p.waitForTimeout(300);
+await dl.screenshot({path:'/downloads/newskin/previews/detail-specs.png'});
+console.log('specs:', (await dl.innerText()).replace(/\n/g,' | '));
+await b.close();

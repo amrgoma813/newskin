@@ -7,15 +7,18 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "npm run css && astro build",
+    "build": "npm run css && astro build && pagefind --site dist",
     "preview": "astro preview",
     "astro": "astro",
     "css": "tailwindcss -i ./src/styles.css -o ./public/styles.css --minify",
-    "shots": "node scripts/preview.mjs"
+    "shots": "node scripts/preview-store.mjs"
   },
   "dependencies": {
     "@tailwindcss/cli": "^4.3.5",
     "astro": "^7.4.14",
+    "fuse.js": "^7.5.0",
+    "minisearch": "^7.2.0",
+    "pagefind": "^1.6.0",
     "playwright": "^1.65.2",
     "tailwindcss": "^4.3.5"
   }
