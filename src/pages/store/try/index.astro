@@ -52,6 +52,7 @@ const samples = [
             <button id="m-corners" class="rounded-full bg-forest-900 px-4 py-2.5 text-[12px] font-bold text-white">زوايا الحيطة</button>
             <button id="m-erase" class="rounded-full bg-white px-4 py-2.5 text-[12px] font-bold text-forest-900 ring-1 ring-stone-300">مسح</button>
             <button id="m-compare" class="rounded-full bg-white px-4 py-2.5 text-[12px] font-bold text-forest-900 ring-1 ring-stone-300">قبل / بعد</button>
+            <button id="m-full" class="rounded-full bg-white px-4 py-2.5 text-[12px] font-bold text-forest-900 ring-1 ring-stone-300">الحيطة كلها</button>
             <button id="reset" class="rounded-full bg-white px-4 py-2.5 text-[12px] font-bold text-forest-900 ring-1 ring-stone-300">إعادة ضبط</button>
             <span id="hint" class="text-[11px] text-stone-500">اسحب الزوايا على أركان الحيطة.</span>
           </div>
@@ -64,8 +65,8 @@ const samples = [
               <label class="text-[12px] font-bold text-forest-900">مقاس وحدة التصميم (سم)
                 <input id="repeat" type="number" value="60" min="10" max="500" step="5" class="mt-1 w-full rounded-lg border border-stone-300 px-3 py-2 text-sm" />
               </label>
-              <label class="text-[12px] font-bold text-forest-900">قوة الإضاءة والظل <span id="lightv" class="text-stone-500">65%</span>
-                <input id="light" type="range" min="0" max="100" value="65" class="mt-2 w-full accent-forest-900" />
+              <label class="text-[12px] font-bold text-forest-900">إضاءة وظل المكان على التصميم <span id="lightv" class="text-stone-500">100%</span>
+                <input id="light" type="range" min="0" max="100" value="100" class="mt-2 w-full accent-forest-900" />
               </label>
               <label class="text-[12px] font-bold text-forest-900">شفافية التصميم <span id="opv" class="text-stone-500">100%</span>
                 <input id="opacity" type="range" min="10" max="100" value="100" class="mt-2 w-full accent-forest-900" />
@@ -117,6 +118,7 @@ const samples = [
     let quad = [];             // 4 points in canvas px
     let eraseCv = null;        // mask: painted = erased
     let divider = 0.5;         // 0..1 of canvas width
+    let lumCv = null;
     let drag = null;
     let showBefore = false;
     const MESH = 12;
@@ -160,6 +162,7 @@ const samples = [
       cv.width = w; cv.height = h;
       eraseCv = document.createElement('canvas');
       eraseCv.width = w; eraseCv.height = h;
+      buildLum();
       quad = [
         { x: w * 0.18, y: h * 0.22 }, { x: w * 0.82, y: h * 0.22 },
         { x: w * 0.82, y: h * 0.72 }, { x: w * 0.18, y: h * 0.72 },
@@ -178,6 +181,28 @@ const samples = [
     document.querySelectorAll('[data-sample]').forEach((b) => {
       b.addEventListener('click', () => loadPhoto(b.dataset.sample));
     });
+
+    // ---------- the room's own light and shadow, as a grey map ----------
+    function buildLum() {
+      lumCv = document.createElement('canvas');
+      lumCv.width = cv.width; lumCv.height = cv.height;
+      const g = lumCv.getContext('2d');
+      // a little blur keeps the room's light falloff but drops tile grout and seams,
+      // so the design reads as a printed surface instead of a ghost over the old wall
+      g.fillStyle = '#fff';
+      g.fillRect(0, 0, lumCv.width, lumCv.height);
+      g.filter = `blur(${Math.max(5, Math.round(cv.width / 110))}px)`;
+      g.drawImage(photoCv, 0, 0);
+      g.filter = 'none';
+      const d = g.getImageData(0, 0, lumCv.width, lumCv.height);
+      const a = d.data;
+      for (let i = 0; i < a.length; i += 4) {
+        const l = Math.min(255, (0.2126 * a[i] + 0.7152 * a[i + 1] + 0.0722 * a[i + 2]) * 1.12);
+        a[i] = a[i + 1] = a[i + 2] = l;
+        a[i + 3] = 255;
+      }
+      g.putImageData(d, 0, 0);
+    }
 
     // ---------- tiled pattern at the real repeat size ----------
     function buildTile() {
@@ -244,24 +269,45 @@ const samples = [
       return layer;
     }
 
+    let outCv = null, shadeCv = null;
+    function scratch(ref, w, h) {
+      let c = ref;
+      if (!c) c = document.createElement('canvas');
+      if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
+      return c;
+    }
+
     function compose(includeUI = false) {
-      const out = document.createElement('canvas');
-      out.width = cv.width; out.height = cv.height;
+      const out = scratch(outCv, cv.width, cv.height); outCv = out;
       const g = out.getContext('2d');
+      g.setTransform(1, 0, 0, 1, 0, 0);
+      g.globalCompositeOperation = 'source-over';
+      g.globalAlpha = 1;
+      g.clearRect(0, 0, out.width, out.height);
       g.drawImage(photoCv, 0, 0);
       const layer = warpLayer();
       const light = (+lightIn.value) / 100;
       const op = (+opIn.value) / 100;
-      if (designImg) {
-        g.globalAlpha = light;
-        g.globalCompositeOperation = 'multiply';
+      if (designImg && lumCv) {
+        // 1. the design itself, printed at full opacity
         g.drawImage(layer, 0, 0);
+        // 2. the room's light and shadow, multiplied onto the design only
+        const shade = scratch(shadeCv, cv.width, cv.height); shadeCv = shade;
+        const sg = shade.getContext('2d');
+        sg.setTransform(1, 0, 0, 1, 0, 0);
+        sg.globalCompositeOperation = 'source-over';
+        sg.clearRect(0, 0, shade.width, shade.height);
+        sg.drawImage(lumCv, 0, 0);
+        sg.globalCompositeOperation = 'destination-in';
+        sg.drawImage(layer, 0, 0);
+        sg.globalCompositeOperation = 'source-over';
+        g.globalCompositeOperation = 'multiply';
+        g.globalAlpha = light;
+        g.drawImage(shade, 0, 0);
         g.globalCompositeOperation = 'source-over';
         g.globalAlpha = 1;
         // opacity: fade the whole effect back toward the original photo
-        g.globalAlpha = 1 - op;
-        g.drawImage(photoCv, 0, 0);
-        g.globalAlpha = 1;
+        if (op < 1) { g.globalAlpha = 1 - op; g.drawImage(photoCv, 0, 0); g.globalAlpha = 1; }
       }
       return { canvas: out, layer };
     }
@@ -354,6 +400,13 @@ const samples = [
     btnCorners.addEventListener('click', () => setMode('corners'));
     btnErase.addEventListener('click', () => setMode('erase'));
     btnCompare.addEventListener('click', () => setMode('compare'));
+    document.getElementById('m-full').addEventListener('click', () => {
+      if (!photo) return;
+      const ix = cv.width * 0.02, iy = cv.height * 0.02;
+      quad = [{ x: ix, y: iy }, { x: cv.width - ix, y: iy },
+              { x: cv.width - ix, y: cv.height - iy }, { x: ix, y: cv.height - iy }];
+      setMode('corners');
+    });
     document.getElementById('reset').addEventListener('click', () => {
       if (!photo) return;
       quad = [{ x: cv.width * 0.18, y: cv.height * 0.22 }, { x: cv.width * 0.82, y: cv.height * 0.22 },
