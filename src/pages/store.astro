@@ -5,7 +5,6 @@ const WA = 'https://wa.me/201126734920';
 const nav = [
   { t: 'الرئيسية', href: '/store/', active: true },
   { t: 'مكتبة التصميمات', href: '/store/category/' },
-  { t: 'قبل وبعد', href: '/store/gallery/' },
   { t: 'صمّم بنفسك', href: '/store/custom/' },
 ];
 const places = [
@@ -145,23 +144,15 @@ const paths = {
     </div>
   </section>
 
-  <!-- studio + before/after -->
+  <!-- studio -->
   <section class="bg-ivory-50 pb-14">
-    <div class="mx-auto grid max-w-[1360px] gap-6 px-5 lg:grid-cols-2">
-      <div class="overflow-hidden rounded-2xl border border-gold-300 bg-forest-950 p-4">
-        <div class="flex items-center justify-between">
-          <h2 class="text-lg font-extrabold text-gold-300">قبل وبعد .. الفرق واضح</h2>
-          <span class="text-[10px] font-semibold text-stone-300">اسحب الفاصل</span>
+    <div class="mx-auto grid max-w-[1360px] gap-6 px-5 lg:grid-cols-[1fr_0.85fr]">
+      <div class="relative overflow-hidden rounded-2xl border border-gold-300">
+        <img src="/img/kitchen-work.jpg" alt="مطبخ أبيض بجزيرة رخام وإضاءة معلقة" class="h-full min-h-[320px] w-full object-cover" />
+        <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-forest-950/90 to-transparent p-5">
+          <p class="text-sm font-bold text-ivory-50">شغل على المطابخ والدواليب والأجهزة والأثاث</p>
+          <p class="mt-1 text-[11px] leading-5 text-ivory-100/80">تصميم على المقاس، وخامة تتشال من غير تكسير.</p>
         </div>
-        <div class="ba relative mt-3 overflow-hidden rounded-xl" id="ba">
-          <img src="/img/ba-after.jpg" alt="" class="ba-after h-[320px] w-full object-cover" />
-          <img src="/img/ba-before.jpg" alt="" class="ba-before absolute inset-0 h-full w-full object-cover" />
-          <span class="absolute right-3 top-3 rounded-full bg-forest-950/80 px-3 py-1 text-[11px] font-bold text-gold-300">قبل</span>
-          <span class="absolute left-3 top-3 rounded-full bg-forest-950/80 px-3 py-1 text-[11px] font-bold text-gold-300">بعد</span>
-          <span class="ba-line pointer-events-none absolute inset-y-0 w-[2px] bg-gold-400"></span>
-          <input type="range" min="0" max="100" value="50" class="ba-range absolute inset-0 h-full w-full cursor-ew-resize opacity-0" aria-label="مقارنة قبل وبعد" />
-        </div>
-        <p class="mt-3 text-[11px] leading-6 text-stone-300">نفس الفكرة بتتنفذ على المطابخ والدواليب والأجهزة والأثاث.</p>
       </div>
       <div id="studio" class="overflow-hidden rounded-2xl border border-gold-300 bg-ivory-100 p-6 md:p-8">
         <h2 class="text-xl font-extrabold text-forest-950 md:text-2xl">استوديو التصميم المخصص</h2>
@@ -275,12 +266,4 @@ const paths = {
       </div>
     </div>
   </footer>
-
-  <script>
-    const box = document.getElementById('ba');
-    const range = box?.querySelector('input[type=range]');
-    range?.addEventListener('input', (e) => {
-      box.style.setProperty('--pos', e.target.value + '%');
-    });
-  </script>
 </Base>

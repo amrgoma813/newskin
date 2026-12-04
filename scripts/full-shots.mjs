@@ -1,6 +1,6 @@
 import { chromium } from 'playwright';
 const base = process.env.BASE || 'http://127.0.0.1:8811';
-const pages = [['store','/store/'],['category','/store/category/'],['gallery','/store/gallery/'],['detail','/store/design/NS-MRB-0002/']];
+const pages = [['store','/store/'],['category','/store/category/'],['detail','/store/design/NS-MRB-0002/']];
 const b = await chromium.launch();
 for (const [name, path] of pages) {
   for (const [w, tag] of [[1280,'1280'],[390,'390']]) {

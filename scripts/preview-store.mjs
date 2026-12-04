@@ -18,5 +18,4 @@ await shot('category-1280', '/store/category/', 1280, 900);
 await shot('category-390', '/store/category/', 390, 844);
 await shot('detail-1280', '/store/design/NS-MRB-0001/', 1280, 900);
 await shot('custom-1280', '/store/custom/', 1280, 900);
-await shot('gallery-1280', '/store/gallery/', 1280, 900);
 await b.close();
