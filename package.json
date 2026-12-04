@@ -1,0 +1,22 @@
+{
+  "name": "ns2",
+  "type": "module",
+  "version": "0.0.1",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "npm run css && astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "css": "tailwindcss -i ./src/styles.css -o ./public/styles.css --minify",
+    "shots": "node scripts/preview.mjs"
+  },
+  "dependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "astro": "^7.4.14",
+    "playwright": "^1.65.2",
+    "tailwindcss": "^4.3.5"
+  }
+}

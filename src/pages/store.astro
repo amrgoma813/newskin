@@ -1,0 +1,237 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+const WA = 'https://wa.me/201126734920';
+const nav = [
+  { t: 'الرئيسية', active: true },
+  { t: 'مكتبة التصميمات' },
+  { t: 'عن الشركة' },
+  { t: 'مدونة' },
+  { t: 'تواصل معنا' },
+];
+const places = ['المطابخ', 'الصالونات', 'غرف النوم', 'الأثاث', 'الجدران', 'الأجهزة'];
+const trust = [
+  { t: 'جودة مضمونة', i: 'shield' },
+  { t: 'تصميمات متنوعة', i: 'grid' },
+  { t: 'دعم فني متواصل', i: 'headset' },
+  { t: 'أسعار مناسبة', i: 'tag' },
+  { t: 'توصيل لجميع المحافظات', i: 'truck' },
+];
+const designs = [
+  { code: 'NS-FLR-0001', t: 'زهور كلاسيك' },
+  { code: 'NS-GEO-0001', t: 'هندسي أخضر' },
+  { code: 'NS-MRB-0001', t: 'رخام فاتح' },
+  { code: 'NS-NAT-0001', t: 'أوراق طبيعية' },
+  { code: 'NS-FLR-0002', t: 'زهور بيج' },
+  { code: 'NS-ARB-0001', t: 'أرابيسك داكن' },
+];
+const paths = {
+  search: 'M21 21l-4.3-4.3M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14z',
+  cart: 'M6 6h15l-1.5 9h-12zM6 6L5 3H2m4 15a1 1 0 1 0 2 0 1 1 0 0 0-2 0m9 0a1 1 0 1 0 2 0 1 1 0 0 0-2 0',
+  heart: 'M12 20s-7-4.4-7-9.2A4 4 0 0 1 12 8a4 4 0 0 1 7 2.8C19 15.6 12 20 12 20z',
+  user: 'M20 21a8 8 0 1 0-16 0M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z',
+  arrowLeft: 'M19 12H5m6-7-7 7 7 7',
+  shield: 'M12 3l7 3v6c0 5-3.5 8-7 9-3.5-1-7-4-7-9V6z',
+  grid: 'M4 4h7v7H4zm9 0h7v7h-7zM4 13h7v7H4zm9 0h7v7h-7z',
+  headset: 'M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v5H5a1 1 0 0 1-1-1zM20 14h-3v5h2a1 1 0 0 0 1-1zM17 19v1a2 2 0 0 1-2 2h-3',
+  tag: 'M20 12l-8 8-8-8V4h8zM8 8h.01',
+  truck: 'M3 7h11v8H3zM14 10h3l3 3v2h-6M6 19h.01M17 19h.01',
+  upload: 'M12 16V4m-5 5 5-5 5 5M4 17v3h16v-3',
+  sizes: 'M4 9h16M4 15h16M9 4v16M15 4v16',
+  eye: 'M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12zm10 2.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
+  sparkle: 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z',
+  whatsapp: 'M20 12a8 8 0 0 1-11.8 7L4 20l1-4.2A8 8 0 1 1 20 12z',
+};
+---
+<Base title="نيو سكين - تجربة تصميم المتجر" note={true}>
+  <!-- header -->
+  <header class="bg-forest-950 text-white">
+    <div class="mx-auto flex max-w-[1360px] flex-wrap items-center justify-between gap-4 px-5 py-4">
+      <a href="/store/" class="flex items-center gap-3">
+        <span class="grid h-11 w-11 place-items-center rounded-md border border-gold-500/70 text-xl font-extrabold text-gold-400">N</span>
+        <span class="leading-tight">
+          <span class="block text-lg font-extrabold tracking-wide">NEW SKIN</span>
+          <span class="block text-[9px] font-semibold tracking-[0.18em] text-gold-300/80">CUSTOM SURFACE DESIGN &amp; DECOR</span>
+        </span>
+      </a>
+      <nav class="order-3 hidden w-full md:order-none md:block md:w-auto">
+        <ul class="flex items-center justify-start gap-5 overflow-x-auto whitespace-nowrap pb-1 text-[13px] font-semibold md:justify-center md:gap-6 md:overflow-visible md:pb-0">
+          {nav.map((n) => (
+            <li class={n.active ? 'relative pb-1 text-gold-400' : 'text-stone-200/90'}>
+              <a href="#">{n.t}</a>
+              {n.active && <span class="absolute inset-x-0 -bottom-1 h-[2px] bg-gold-500"></span>}
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <div class="flex items-center gap-3">
+        <button class="grid h-9 w-9 place-items-center rounded-md ring-1 ring-white/20 md:hidden" aria-label="القائمة">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+        </button>
+        <div class="hidden items-center gap-2 rounded-full bg-white/5 px-4 py-2 ring-1 ring-white/10 sm:flex">
+          <Icon d={paths.search} cls="h-4 w-4 text-stone-300" />
+          <span class="text-[12px] text-stone-300">ابحث عن تصميم أو خدمة</span>
+        </div>
+        <div class="flex items-center gap-3 text-stone-200">
+          <span class="relative"><Icon d={paths.cart} cls="h-5 w-5" /><span class="absolute -top-2 -right-2 grid h-4 w-4 place-items-center rounded-full bg-gold-500 text-[9px] font-bold text-forest-950">0</span></span>
+          <Icon d={paths.heart} cls="h-5 w-5" />
+          <Icon d={paths.user} cls="h-5 w-5" />
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- hero -->
+  <section class="relative isolate overflow-hidden bg-forest-950">
+    <img src="/img/hero.jpg" alt="صورة توضيحية مؤقتة" class="absolute inset-0 h-full w-full object-cover opacity-80" />
+    <div class="absolute inset-0 bg-gradient-to-l from-forest-950 via-forest-950/85 to-forest-950/20"></div>
+    <div class="relative mx-auto grid max-w-[1360px] gap-8 px-5 py-16 md:py-24 lg:grid-cols-[1.1fr_1fr]">
+      <div class="order-2 flex items-end lg:order-none">
+        <div class="rounded-2xl border border-white/15 bg-forest-950/50 p-4 text-[11px] leading-6 text-stone-200 backdrop-blur-sm">
+          <p class="font-bold text-gold-300">ملاحظة على النسخة التجريبية</p>
+          <p>الخلفيات هنا أشكال مؤقتة من إنتاجي، مش صور شغلك. مكانها صور حقيقية من أعمالك، وبتتحط بعد ما تختارها.</p>
+        </div>
+      </div>
+      <div class="text-right">
+        <h1 class="text-4xl font-extrabold leading-[1.25] text-white md:text-5xl">صمّم مساحتك بطريقتك</h1>
+        <p class="mt-2 text-4xl font-extrabold leading-[1.2] text-gold-400 md:text-5xl">مع NEW SKIN</p>
+        <p class="mt-5 text-sm leading-8 text-stone-200 md:text-base">تصميمات عصرية .. جودة عالية .. لمسة فريدة</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="#designs" class="flex items-center gap-2 rounded-full border border-gold-500 px-6 py-3 text-sm font-bold text-gold-300">
+            <Icon d={paths.sparkle} cls="h-4 w-4" /> اكتشف التصميمات
+            <Icon d={paths.arrowLeft} cls="h-4 w-4" />
+          </a>
+          <a href="#studio" class="flex items-center gap-2 rounded-full bg-forest-800 px-6 py-3 text-sm font-bold text-white ring-1 ring-white/15">
+            صمّم بنفسك <Icon d={paths.upload} cls="h-4 w-4" />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- discover by place -->
+  <section class="bg-ivory-50 py-12">
+    <div class="mx-auto max-w-[1360px] px-5">
+      <div class="flex items-center justify-between gap-4">
+        <h2 class="relative pb-2 text-xl font-extrabold text-forest-950 md:text-2xl">
+          اكتشف حسب المكان
+          <span class="absolute bottom-0 right-0 h-[2px] w-16 bg-gold-500"></span>
+        </h2>
+        <div class="hidden gap-2 text-forest-900 md:flex">
+          <span class="grid h-9 w-9 place-items-center rounded-full ring-1 ring-forest-900/20"><Icon d={paths.arrowLeft} cls="h-4 w-4" /></span>
+          <span class="grid h-9 w-9 place-items-center rounded-full ring-1 ring-forest-900/20"><Icon d={paths.arrowLeft} cls="h-4 w-4 rotate-180" /></span>
+        </div>
+      </div>
+      <ul class="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+        {places.map((p, i) => (
+          <li class="group relative overflow-hidden rounded-xl">
+            <img src={`/img/cat-${i + 1}.jpg`} alt="" class="h-32 w-full object-cover transition group-hover:scale-105" />
+            <div class="absolute inset-x-0 bottom-0 flex items-center justify-between bg-forest-950/85 px-3 py-2">
+              <span class="text-xs font-bold text-gold-200">{p}</span>
+              <span class="grid h-6 w-6 place-items-center rounded-full bg-gold-500/20 text-gold-300"><Icon d={paths.arrowLeft} cls="h-3 w-3" /></span>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- studio + before/after -->
+  <section class="bg-ivory-50 pb-14">
+    <div class="mx-auto grid max-w-[1360px] gap-6 px-5 lg:grid-cols-2">
+      <div class="overflow-hidden rounded-2xl border border-gold-300 bg-forest-950 p-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-lg font-extrabold text-gold-300">قبل وبعد .. الفرق واضح</h2>
+          <span class="text-[10px] font-semibold text-stone-300">اسحب الفاصل</span>
+        </div>
+        <div class="ba relative mt-3 overflow-hidden rounded-xl" id="ba">
+          <img src="/img/after.jpg" alt="" class="ba-after h-[320px] w-full object-cover" />
+          <img src="/img/before.jpg" alt="" class="ba-before absolute inset-0 h-full w-full object-cover" />
+          <span class="absolute right-3 top-3 rounded-full bg-forest-950/80 px-3 py-1 text-[11px] font-bold text-gold-300">قبل</span>
+          <span class="absolute left-3 top-3 rounded-full bg-forest-950/80 px-3 py-1 text-[11px] font-bold text-gold-300">بعد</span>
+          <span class="ba-line pointer-events-none absolute inset-y-0 w-[2px] bg-gold-400"></span>
+          <input type="range" min="0" max="100" value="50" class="ba-range absolute inset-0 h-full w-full cursor-ew-resize opacity-0" aria-label="مقارنة قبل وبعد" />
+        </div>
+        <p class="mt-3 text-[11px] leading-6 text-stone-300">الصورتين تجريبيتين لتوضيح الفكرة. بعد ما تبعت صور قبل وبعد من شغلك، بتتحط مكانهم.</p>
+      </div>
+      <div id="studio" class="overflow-hidden rounded-2xl border border-gold-300 bg-ivory-100 p-6 md:p-8">
+        <h2 class="text-xl font-extrabold text-forest-950 md:text-2xl">استوديو التصميم المخصص</h2>
+        <p class="mt-3 text-sm leading-7 text-forest-900/80">ارفع صورتك أو اختار تصميم .. ودعنا نضيف لمسة الخامة.</p>
+        <ul class="mt-5 space-y-3 text-sm font-semibold text-forest-900">
+          <li class="flex items-center gap-3"><Icon d={paths.upload} cls="h-5 w-5 text-gold-500" /> ارفع صورتك</li>
+          <li class="flex items-center gap-3"><Icon d={paths.sizes} cls="h-5 w-5 text-gold-500" /> حدّد المقاسات</li>
+          <li class="flex items-center gap-3"><Icon d={paths.eye} cls="h-5 w-5 text-gold-500" /> شاهد المعاينة</li>
+        </ul>
+        <a href={WA} class="mt-6 inline-flex items-center gap-2 rounded-full bg-forest-900 px-6 py-3 text-sm font-bold text-ivory-50">ابدأ الآن <Icon d={paths.sparkle} cls="h-4 w-4 text-gold-400" /></a>
+        <img src="/img/studio.jpg" alt="" class="mt-6 h-44 w-full rounded-xl object-cover" />
+      </div>
+
+    </div>
+  </section>
+
+  <!-- trust strip -->
+  <section class="border-y border-gold-300/60 bg-ivory-100">
+    <div class="mx-auto grid max-w-[1360px] grid-cols-2 gap-y-4 px-5 py-5 text-center sm:grid-cols-3 lg:grid-cols-5">
+      {trust.map((t) => (
+        <div class="flex items-center justify-center gap-2 border-stone-300/60 lg:border-l lg:last:border-l-0">
+          <Icon d={paths[t.i]} cls="h-5 w-5 text-gold-500" />
+          <span class="text-xs font-bold text-forest-900">{t.t}</span>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- latest designs -->
+  <section id="designs" class="bg-ivory-50 py-12">
+    <div class="mx-auto max-w-[1360px] px-5">
+      <div class="flex items-center justify-between gap-4">
+        <h2 class="relative pb-2 text-xl font-extrabold text-forest-950 md:text-2xl">
+          أحدث التصميمات
+          <span class="absolute bottom-0 right-0 h-[2px] w-16 bg-gold-500"></span>
+        </h2>
+        <div class="hidden gap-2 text-forest-900 md:flex">
+          <span class="grid h-9 w-9 place-items-center rounded-full ring-1 ring-forest-900/20"><Icon d={paths.arrowLeft} cls="h-4 w-4" /></span>
+          <span class="grid h-9 w-9 place-items-center rounded-full ring-1 ring-forest-900/20"><Icon d={paths.arrowLeft} cls="h-4 w-4 rotate-180" /></span>
+        </div>
+      </div>
+      <ul class="mt-6 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6">
+        {designs.map((d, i) => (
+          <li class="pat relative overflow-hidden rounded-xl bg-white ring-1 ring-stone-200">
+            <img src={`/img/design-${i + 1}.jpg`} alt="" class="aspect-square w-full object-cover" />
+            <div class="px-3 py-2">
+              <p class="text-[12px] font-bold text-forest-950">{d.t}</p>
+              <p class="text-[10px] text-stone-500" dir="ltr">{d.code}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-4 text-center text-[11px] text-stone-500">الخامات والأسعار بتظهر بعد اختيار التصميم والمقاس، وبتتعتمد من صاحب المشروع قبل النشر.</p>
+    </div>
+  </section>
+
+  <!-- bottom cta -->
+  <section class="relative overflow-hidden bg-forest-900">
+    <img src="/img/cta.jpg" alt="" class="absolute inset-0 h-full w-full object-cover opacity-70" />
+    <div class="relative mx-auto flex max-w-[1360px] flex-col items-center gap-4 px-5 py-10 text-center md:flex-row md:justify-between md:text-right">
+      <div>
+        <h2 class="text-xl font-extrabold text-white md:text-2xl">جاهز لتجديد مساحتك؟</h2>
+        <p class="mt-1 text-sm text-stone-200">تواصل معنا الآن واحصل على استشارة مجانية</p>
+      </div>
+      <a href={WA} class="flex items-center gap-3 rounded-full bg-gold-400 px-6 py-3 text-sm font-extrabold text-forest-950">
+        <Icon d={paths.whatsapp} cls="h-5 w-5" /> <span dir="ltr">01126734920</span>
+      </a>
+    </div>
+  </section>
+
+  <footer class="bg-forest-950 py-6 text-center text-[11px] text-stone-400">
+    <p>نيو سكين · دمياط · نسخة تجريبية للمراجعة، مش منشورة</p>
+  </footer>
+
+  <script>
+    const box = document.getElementById('ba');
+    const range = box?.querySelector('input[type=range]');
+    range?.addEventListener('input', (e) => {
+      box.style.setProperty('--pos', e.target.value + '%');
+    });
+  </script>
+</Base>

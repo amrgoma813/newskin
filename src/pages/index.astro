@@ -1,0 +1,154 @@
+---
+import Base from '../layouts/Base.astro';
+const WA = 'https://wa.me/201126734920';
+const services = [
+  { t: 'مطابخ', d: 'تجديد المطبخ من غير تكسير: ألوان جديدة وشكل جديد بنفس الدواليب.' },
+  { t: 'أجهزة منزلية', d: 'تلاجة، غسالة، تكييف: خامة مخصوصة وأشكال ديكورية تغيّر شكل الجهاز.' },
+  { t: 'غرف أطفال', d: 'ورق حائط وتصميمات على مقاس أوضة الطفل.' },
+  { t: 'تصميمات طبيعية', d: 'خشب، رخام، نباتات: أشكال طبيعية على أي سطح.' },
+  { t: 'تصميم حسب الطلب', d: 'عندك فكرة أو صورة مرجع؟ بنحوّلها لتصميم ينفّذ.' },
+  { t: 'خامات متعددة', d: 'أكتر من مستوى خامة حسب المكان والاستخدام.' },
+];
+const steps = [
+  { n: '1', t: 'اختار أو ابعت', d: 'تشوف تصميم جاهز، أو تبعت صورة أو فكرة.' },
+  { n: '2', t: 'مقاسات وصور', d: 'مقاس المكان أو الجهاز، وصورة للي عايز تغيّره.' },
+  { n: '3', t: 'اعتماد', d: 'نعتمد التصميم والخامة والسعر قبل أي تنفيذ.' },
+  { n: '4', t: 'تنفيذ وتركيب', d: 'بننفّذ ونركّب، وبعدها تقيّم الشغل.' },
+];
+const faqs = [
+  ['السعر بيتحدد إزاي؟', 'بعد المقاسات ونوع الخامة والتصميم. السعر بيتبعتلك على واتساب قبل أي تنفيذ، ومفيش سعر ثابت من غير مقاسات.'],
+  ['بتشتغلوا فين؟', 'دمياط والمناطق اللي حواليها. لو مكان تاني، ابعتلنا العنوان على واتساب.'],
+  ['ينفع على التلاجة والغسالة؟', 'أيوه، فيه خامة مخصوصة للأجهزة، وأشكال ديكورية تغيّر شكل الجهاز من غير ما تغيّره.'],
+  ['أقدر أجيب تصميمي؟', 'أيوه. ابعت صورة أو مرجع، وبنعمله تصميم يناسب المقاس والخامة.'],
+];
+---
+<Base title="نيو سكين - تجديد الأسطح بدون تكسير" note={true}>
+  <header class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-5">
+    <div class="flex items-center gap-3">
+      <div class="grid h-10 w-10 place-items-center rounded-xl bg-brand-700 text-lg font-extrabold text-white">ن</div>
+      <div>
+        <p class="text-lg font-extrabold leading-tight">نيو سكين</p>
+        <p class="text-[11px] font-semibold text-stone-500">تجديد الأسطح والتصميم</p>
+      </div>
+    </div>
+    <nav class="hidden gap-6 text-sm font-semibold text-stone-600 md:flex">
+      <a href="#services">الخدمات</a>
+      <a href="#how">إزاي بنشتغل</a>
+      <a href="#work">التصميمات</a>
+      <a href="#faq">أسئلة</a>
+    </nav>
+    <a href={WA} class="rounded-full bg-brand-700 px-5 py-2.5 text-sm font-bold text-white">اطلب على واتساب</a>
+  </header>
+
+  <section class="mx-auto max-w-6xl px-5 pb-10 pt-6 md:pb-16 md:pt-12">
+    <div class="grid items-center gap-10 md:grid-cols-2">
+      <div>
+        <span class="inline-block rounded-full bg-brand-100 px-3 py-1 text-xs font-bold text-brand-900">تصميم + تنفيذ + تركيب</span>
+        <h1 class="mt-4 text-4xl font-extrabold leading-[1.25] md:text-5xl">نجدد شكل بيتك<br><span class="text-brand-700">من غير تكسير</span></h1>
+        <p class="mt-5 text-base leading-8 text-stone-600 md:text-lg">
+          مطابخ، تلاجات وغسالات وتكييفات، ورق حائط لغرف الأطفال، وتصميمات طبيعية أو أي تصميم تحبه.
+          بنغيّر شكل المكان بدل ما تغيّر المكان.
+        </p>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <a href={WA} class="rounded-xl bg-stone-900 px-6 py-3.5 text-sm font-bold text-white">كلمنا على واتساب</a>
+          <a href="#work" class="rounded-xl border border-stone-300 px-6 py-3.5 text-sm font-bold text-stone-800">شوف الشغل</a>
+        </div>
+        <p class="mt-6 text-xs font-semibold text-stone-500">دمياط · خبرة 8 سنين في الفنيل واليفط والتركيب · التصميم من عندنا</p>
+      </div>
+      <div class="placeholder-art aspect-[4/3] rounded-3xl border border-stone-200"></div>
+    </div>
+  </section>
+
+  <section id="services" class="border-y border-stone-200 bg-white py-12 md:py-16">
+    <div class="mx-auto max-w-6xl px-5">
+      <h2 class="text-2xl font-extrabold md:text-3xl">الخدمات</h2>
+      <p class="mt-2 text-sm text-stone-600">ستة أنواع شغل، وكلها بنفس الفكرة: تجديد بدون تكسير.</p>
+      <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {services.map((s) => (
+          <li class="rounded-2xl border border-stone-200 p-5">
+            <h3 class="font-extrabold">{s.t}</h3>
+            <p class="mt-2 text-sm leading-7 text-stone-600">{s.d}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section id="how" class="mx-auto max-w-6xl px-5 py-12 md:py-16">
+    <h2 class="text-2xl font-extrabold md:text-3xl">إزاي بنشتغل</h2>
+    <ol class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {steps.map((s) => (
+        <li class="rounded-2xl bg-white p-5 ring-1 ring-stone-200">
+          <span class="grid h-9 w-9 place-items-center rounded-full bg-brand-700 text-sm font-extrabold text-white">{s.n}</span>
+          <h3 class="mt-3 font-extrabold">{s.t}</h3>
+          <p class="mt-1 text-sm leading-7 text-stone-600">{s.d}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section id="work" class="border-y border-stone-200 bg-white py-12 md:py-16">
+    <div class="mx-auto max-w-6xl px-5">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h2 class="text-2xl font-extrabold md:text-3xl">التصميمات</h2>
+          <p class="mt-2 text-sm text-stone-600">أماكن صور الشغل الحقيقي، بتتحط بعد ما تختار الصور.</p>
+        </div>
+        <a href={WA} class="text-sm font-bold text-brand-700">عايز تصميم زي ده؟ كلمنا</a>
+      </div>
+      <ul class="mt-8 grid gap-4 sm:grid-cols-3">
+        {['مطبخ', 'غرفة أطفال', 'تلاجة'].map((t) => (
+          <li>
+            <div class="placeholder-art aspect-square rounded-2xl border border-stone-200"></div>
+            <p class="mt-3 text-sm font-bold">{t}</p>
+            <p class="text-xs text-stone-500">مكان صورة حقيقية</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-5 py-12 md:py-16">
+    <div class="grid gap-4 md:grid-cols-3">
+      {[
+        ['تصميم من عندنا', 'مش بس تنفيذ: بنصمم ونظبط المقاسات والتفاصيل.'],
+        ['اعتماد قبل التنفيذ', 'مفيش تصنيع ولا تركيب قبل ما توافق على التصميم والخامة والسعر.'],
+        ['خامات متعددة', 'تختار مستوى الخامة اللي يناسب المكان والميزانية.'],
+      ].map(([t, d]) => (
+        <div class="rounded-2xl bg-white p-5 ring-1 ring-stone-200">
+          <h3 class="font-extrabold">{t}</h3>
+          <p class="mt-2 text-sm leading-7 text-stone-600">{d}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section id="faq" class="border-t border-stone-200 bg-white py-12 md:py-16">
+    <div class="mx-auto max-w-3xl px-5">
+      <h2 class="text-2xl font-extrabold md:text-3xl">أسئلة متكررة</h2>
+      <div class="mt-6 divide-y divide-stone-200">
+        {faqs.map(([q, a]) => (
+          <details class="group py-4">
+            <summary class="cursor-pointer list-none font-bold marker:hidden">{q}</summary>
+            <p class="mt-2 text-sm leading-7 text-stone-600">{a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-5 py-12 md:py-16">
+    <div class="rounded-3xl bg-brand-900 px-6 py-10 text-center text-white md:px-12">
+      <h2 class="text-2xl font-extrabold md:text-3xl">ابعت مقاساتك وصورة المكان على واتساب</h2>
+      <p class="mx-auto mt-3 max-w-xl text-sm leading-7 text-brand-100">هنرد عليك بالتصميم والسعر قبل أي تنفيذ.</p>
+      <a href={WA} class="mt-6 inline-block rounded-xl bg-white px-7 py-3.5 text-sm font-extrabold text-brand-900">كلمنا على واتساب</a>
+    </div>
+  </section>
+
+  <footer class="border-t border-stone-200 py-8">
+    <div class="mx-auto flex max-w-6xl flex-col gap-2 px-5 text-sm text-stone-500 md:flex-row md:items-center md:justify-between">
+      <p class="font-bold text-stone-700">نيو سكين · دمياط</p>
+      <p>واتساب 01126734920</p>
+    </div>
+  </footer>
+</Base>
