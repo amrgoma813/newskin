@@ -310,6 +310,8 @@ const jobs = [
   ['marble-gold-green', () => marbleGold(['#12472f', '#0d3522', '#082318'], ['#cfe3d4', '#a9c7b3', '#eaf3e8'], [C.goldLt, C.gold, C.goldDk], 17)],
   ['terrazzo-rich', terrazzoRich],
   ['walnut-rich', walnutRich],
+  ['marble-terracotta', () => marbleGold(['#f7e8d8', '#e9cdb3', '#dab393'], ['#b4643f', '#8d4a2c', '#e2a882'], ['#d9a441', '#b8842c', '#f0d39a'], 23)],
+  ['peony-blush', () => peony('#fdf4f2', '#f7e0dd', '#eec9c4', '#fbeae7', C.gold, 41, 0.47)],
 ];
 
 const browser = await chromium.launch();

@@ -76,6 +76,8 @@ def main():
     catalog = json.load(open(os.path.join(ROOT, 'src/data/catalog.json'), encoding='utf-8'))
     made = 0
     for item in catalog:
+        if item.get('tall'):
+            continue  # murals have their own wall-scale mockups
         code = item['code']
         src = os.path.join(ROOT, 'public' + item['img'])
         design = Image.open(src).convert('RGB')
