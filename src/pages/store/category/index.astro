@@ -21,9 +21,9 @@ const chips = ['الكل', ...Array.from(new Set(groups))];
       <h1 class="mt-3 text-2xl font-extrabold text-forest-950 md:text-3xl">مكتبة التصميمات</h1>
       <p class="mt-2 text-sm text-stone-600">{designs.length} تصميم في {categories.length} أقسام، وكل قسم مقسم لمجموعات.</p>
 
-      <ul class="mt-6 flex flex-wrap gap-4">
+      <ul class="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-5">
         {categories.map((c) => (
-          <li class="w-[calc(50%-0.5rem)] sm:w-64">
+          <li>
             <a href={`/store/category/${c.slug}/`} class="flex h-full flex-col justify-between rounded-xl bg-white p-4 ring-1 ring-stone-200">
               <div>
                 <p class="text-base font-extrabold text-forest-950">{c.name}</p>

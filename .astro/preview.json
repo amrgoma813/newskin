@@ -1,0 +1,14 @@
+{
+	"pid": 1795,
+	"port": 8811,
+	"url": "http://localhost:8811",
+	"urls": {
+		"local": [
+			"http://localhost:8811/"
+		],
+		"network": [],
+		"networkInterfaceNames": []
+	},
+	"background": false,
+	"startedAt": "2026-12-05T02:32:05.826Z"
+}

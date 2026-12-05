@@ -1,4 +1,5 @@
 ---
+import fs from 'node:fs';
 import Store from '../../../layouts/Store.astro';
 import catalog from '../../../data/catalog.json';
 export function getStaticPaths() {
@@ -38,6 +39,18 @@ const orderLink = (size) => {
   return 'https://wa.me/201126734920?text=' + encodeURIComponent(lines.join('\n'));
 };
 const WA = orderLink(isPiece ? d.pieceSizes[0].label : 'حسب المقاس المطلوب');
+// Only previews that really exist get shown. A mural is one scene on one wall,
+// so it gets a single wall-scale mockup instead of repeat previews.
+const hasMock = (k) => fs.existsSync(`public/img/mockups/${d.code}-${k}.jpg`);
+const wanted = d.tall
+  ? [['wall', 'على حائط غرفة']]
+  : d.kind === 'piece'
+    ? [['stove', 'خلف البوتاجاز'], ['wall', 'معاينة على الحائط'], ['kitchen', 'معاينة على المطبخ']]
+    : [['wall', 'معاينة على الحائط'], ['kitchen', 'معاينة على المطبخ'], ['appliance', 'معاينة على الجهاز']];
+let thumbs = wanted.filter(([k]) => hasMock(k));
+if (!d.tall && thumbs.length < 2) {
+  thumbs = [['wall', 'معاينة على الحائط'], ['kitchen', 'معاينة على المطبخ'], ['appliance', 'معاينة على الجهاز']].filter(([k]) => hasMock(k));
+}
 ---
 <Store title={`${d.title} (${d.code}) - نيو سكين`}>
   <section data-reveal class="bg-ivory-50 py-10">
@@ -49,17 +62,21 @@ const WA = orderLink(isPiece ? d.pieceSizes[0].label : 'حسب المقاس ال
       <div class="mt-5 grid gap-8 lg:grid-cols-[1.15fr_1fr]">
         <div>
           <img src={d.img.replace(/\.jpg$/, '-1500.webp')} alt={d.title} width={d.tall ? '1000' : '1500'} height="1500" fetchpriority="high" data-pagefind-meta="image[src]" class="w-full rounded-2xl ring-1 ring-stone-200" />
-          <div class="mt-3 grid grid-cols-3 gap-3">
-            {(d.tall
-              ? [['wall','على الحائط'],['furniture','على حيطة فاضية'],['kids','في أوضة أطفال']]
-              : [['wall','معاينة على الحائط'],['kitchen','معاينة على المطبخ'],['appliance','معاينة على الجهاز']]
-            ).map(([k,t]) => (
-              <div class="overflow-hidden rounded-lg ring-1 ring-stone-200">
-                <img src={`/img/mockups/${d.code}-${k}.webp`} alt={`${d.title} — ${t}`} loading="lazy" class="aspect-[4/3] w-full object-cover" />
-                <p class="bg-white px-2 py-1 text-center text-[10px] text-stone-600">{t}</p>
-              </div>
-            ))}
-          </div>
+          {d.tall ? (
+            <figure class="mt-3 overflow-hidden rounded-lg ring-1 ring-stone-200">
+              <img src={`/img/mockups/${d.code}-wall.webp`} alt={`${d.title} — على حائط غرفة`} loading="lazy" width="1024" height="1536" class="w-full" />
+              <figcaption class="bg-white px-2 py-1.5 text-center text-[11px] text-stone-600">المشهد كامل على حائط غرفة حقيقية</figcaption>
+            </figure>
+          ) : (
+            <div class={`mt-3 grid gap-3 ${thumbs.length === 2 ? 'grid-cols-2' : 'grid-cols-3'}`}>
+              {thumbs.map(([k, t]) => (
+                <div class="overflow-hidden rounded-lg ring-1 ring-stone-200">
+                  <img src={`/img/mockups/${d.code}-${k}.webp`} alt={`${d.title} — ${t}`} loading="lazy" class="aspect-[4/3] w-full object-cover" />
+                  <p class="bg-white px-2 py-1 text-center text-[10px] text-stone-600">{t}</p>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
 
         <div>
