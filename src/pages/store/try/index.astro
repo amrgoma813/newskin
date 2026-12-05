@@ -9,9 +9,10 @@ const items = catalog.map((d) => ({
   size: d.kind === 'piece' ? '80×50 سم' : 'حسب المقاس',
 }));
 const samples = [
-  { img: '/img/places/kitchens.jpg', label: 'مطبخ خشب' },
-  { img: '/img/kitchen-work.jpg', label: 'مطبخ أبيض' },
-  { img: '/img/places/living.jpg', label: 'صالون' },
+  { img: '/img/places/furniture.jpg', label: 'حيطة فاضية', quad: [0.42, 0.02, 0.80, 0.02, 0.80, 0.83, 0.42, 0.83] },
+  { img: '/img/places/kitchens.jpg', label: 'مطبخ خشب', quad: [0.06, 0.40, 0.52, 0.40, 0.52, 0.62, 0.06, 0.62] },
+  { img: '/img/kitchen-work.jpg', label: 'مطبخ أبيض', quad: [0.20, 0.14, 0.72, 0.14, 0.72, 0.52, 0.20, 0.52] },
+  { img: '/img/places/living.jpg', label: 'صالون', quad: [0.03, 0.06, 0.34, 0.06, 0.34, 0.62, 0.03, 0.62] },
 ];
 ---
 
@@ -38,7 +39,7 @@ const samples = [
                 <p class="mt-3 text-[11px] text-stone-500">أو جرّب على صورة جاهزة:</p>
                 <div class="mt-2 flex flex-wrap justify-center gap-2">
                   {samples.map((s) => (
-                    <button data-sample={s.img} class="overflow-hidden rounded-lg ring-1 ring-stone-300">
+                    <button data-sample={s.img} data-quad={s.quad ? s.quad.join(',') : ''} class="overflow-hidden rounded-lg ring-1 ring-stone-300">
                       <img src={s.img} alt={s.label} class="h-14 w-20 object-cover" />
                     </button>
                   ))}
@@ -68,7 +69,7 @@ const samples = [
               <label class="text-[12px] font-bold text-forest-900">إضاءة وظل المكان على التصميم <span id="lightv" class="text-stone-500">100%</span>
                 <input id="light" type="range" min="0" max="100" value="100" class="mt-2 w-full accent-forest-900" />
               </label>
-              <label class="text-[12px] font-bold text-forest-900">شفافية التصميم <span id="opv" class="text-stone-500">100%</span>
+              <label class="text-[12px] font-bold text-forest-900">قوة التصميم <span id="opv" class="text-stone-500">100%</span>
                 <input id="opacity" type="range" min="10" max="100" value="100" class="mt-2 w-full accent-forest-900" />
               </label>
               <label class="text-[12px] font-bold text-forest-900">حجم الفرشاة <span id="brushv" class="text-stone-500">40</span>
@@ -144,7 +145,7 @@ const samples = [
     });
 
     // ---------- photo intake: EXIF-aware, downscaled to 1600 long edge ----------
-    async function loadPhoto(src) {
+    async function loadPhoto(src, quadStr) {
       let bmp;
       if (src instanceof File || src instanceof Blob) {
         bmp = await createImageBitmap(src, { imageOrientation: 'from-image' });
@@ -163,10 +164,13 @@ const samples = [
       eraseCv = document.createElement('canvas');
       eraseCv.width = w; eraseCv.height = h;
       buildLum();
-      quad = [
-        { x: w * 0.18, y: h * 0.22 }, { x: w * 0.82, y: h * 0.22 },
-        { x: w * 0.82, y: h * 0.72 }, { x: w * 0.18, y: h * 0.72 },
-      ];
+      const q = quadStr ? quadStr.split(',').map(Number) : null;
+      quad = q && q.length === 8
+        ? [{ x: w * q[0], y: h * q[1] }, { x: w * q[2], y: h * q[3] }, { x: w * q[4], y: h * q[5] }, { x: w * q[6], y: h * q[7] }]
+        : [
+          { x: w * 0.18, y: h * 0.22 }, { x: w * 0.82, y: h * 0.22 },
+          { x: w * 0.82, y: h * 0.72 }, { x: w * 0.18, y: h * 0.72 },
+        ];
       empty.classList.add('hidden');
       tools.classList.remove('hidden'); tools.classList.add('flex');
       sliders.classList.remove('hidden');
@@ -179,7 +183,7 @@ const samples = [
       if (f) loadPhoto(f);
     });
     document.querySelectorAll('[data-sample]').forEach((b) => {
-      b.addEventListener('click', () => loadPhoto(b.dataset.sample));
+      b.addEventListener('click', () => loadPhoto(b.dataset.sample, b.dataset.quad));
     });
 
     // ---------- the room's own light and shadow, as a grey map ----------
@@ -191,13 +195,15 @@ const samples = [
       // so the design reads as a printed surface instead of a ghost over the old wall
       g.fillStyle = '#fff';
       g.fillRect(0, 0, lumCv.width, lumCv.height);
-      g.filter = `blur(${Math.max(5, Math.round(cv.width / 110))}px)`;
+      g.filter = `blur(${Math.max(28, Math.round(cv.width / 22))}px)`;
       g.drawImage(photoCv, 0, 0);
       g.filter = 'none';
       const d = g.getImageData(0, 0, lumCv.width, lumCv.height);
       const a = d.data;
       for (let i = 0; i < a.length; i += 4) {
-        const l = Math.min(255, (0.2126 * a[i] + 0.7152 * a[i + 1] + 0.0722 * a[i + 2]) * 1.12);
+        // compress to a gentle shading range, so the room's own shapes never show through the design
+        const raw = 0.2126 * a[i] + 0.7152 * a[i + 1] + 0.0722 * a[i + 2];
+        const l = 0.87 * 255 + 0.13 * Math.min(255, raw * 1.1);
         a[i] = a[i + 1] = a[i + 2] = l;
         a[i + 3] = 255;
       }
@@ -207,16 +213,20 @@ const samples = [
     // ---------- tiled pattern at the real repeat size ----------
     function buildTile() {
       if (!designImg) return;
-      const wallCm = Math.max(40, +wallIn.value || 300);
-      const repCm = Math.max(10, +repeatIn.value || 60);
-      const repeats = Math.min(12, Math.max(1, wallCm / repCm));
-      const px = Math.min(1024, Math.round(designImg.width * Math.min(1, 512 / designImg.width)));
-      const n = Math.ceil(repeats);
+      // one seamless block = the design plus a mirrored copy on each axis,
+      // so the repeat has no seam and no stagger
+      const w = Math.min(560, Math.max(220, Math.round(designImg.width)));
+      const h = Math.max(1, Math.round(w * designImg.height / designImg.width));
       const t = document.createElement('canvas');
-      t.width = px * n; t.height = px * Math.ceil(n / 1);
+      t.width = w * 2; t.height = h * 2;
       const c = t.getContext('2d');
-      for (let y = 0; y < t.height; y += px) for (let x = 0; x < t.width; x += px) c.drawImage(designImg, x, y, px, px);
+      c.drawImage(designImg, 0, 0, w, h);
+      c.save(); c.translate(2 * w, 0); c.scale(-1, 1); c.drawImage(designImg, 0, 0, w, h); c.restore();
+      c.save(); c.translate(0, 2 * h); c.scale(1, -1); c.drawImage(designImg, 0, 0, w, h); c.restore();
+      c.save(); c.translate(2 * w, 2 * h); c.scale(-1, -1); c.drawImage(designImg, 0, 0, w, h); c.restore();
       tileCv = t;
+      tileCv.unitW = w;
+      tileCv.unitH = h;
     }
 
     // ---------- mesh warp: 12x12 cells, two affine triangles each ----------
@@ -238,6 +248,33 @@ const samples = [
       target.restore();
     }
 
+    // same affine map, but filled with a repeating pattern so the design keeps its real size
+    function fillTrianglePattern(pat, s0, s1, s2, d0, d1, d2, target) {
+      const den = s0.x * (s1.y - s2.y) + s1.x * (s2.y - s0.y) + s2.x * (s0.y - s1.y);
+      if (!den) return;
+      const a = (d0.x * (s1.y - s2.y) + d1.x * (s2.y - s0.y) + d2.x * (s0.y - s1.y)) / den;
+      const b = (d0.y * (s1.y - s2.y) + d1.y * (s2.y - s0.y) + d2.y * (s0.y - s1.y)) / den;
+      const c = (d0.x * (s2.x - s1.x) + d1.x * (s0.x - s2.x) + d2.x * (s1.x - s0.x)) / den;
+      const d = (d0.y * (s2.x - s1.x) + d1.y * (s0.x - s2.x) + d2.y * (s1.x - s0.x)) / den;
+      const e = (d0.x * (s1.x * s2.y - s2.x * s1.y) + d1.x * (s2.x * s0.y - s0.x * s2.y) + d2.x * (s0.x * s1.y - s1.x * s0.y)) / den;
+      const f = (d0.y * (s1.x * s2.y - s2.x * s1.y) + d1.y * (s2.x * s0.y - s0.x * s2.y) + d2.y * (s0.x * s1.y - s1.x * s0.y)) / den;
+      // grow each cell a hair so neighbours leave no hairline seam
+      const cx = (d0.x + d1.x + d2.x) / 3, cy = (d0.y + d1.y + d2.y) / 3;
+      const p = [d0, d1, d2].map((q) => ({ x: cx + (q.x - cx) * 1.03, y: cy + (q.y - cy) * 1.03 }));
+      target.save();
+      target.beginPath();
+      target.moveTo(p[0].x, p[0].y);
+      target.lineTo(p[1].x, p[1].y);
+      target.lineTo(p[2].x, p[2].y);
+      target.closePath();
+      target.clip();
+      target.setTransform(a, b, c, d, e, f);
+      target.fillStyle = pat;
+      const x0 = Math.min(s0.x, s1.x, s2.x) - 2, y0 = Math.min(s0.y, s1.y, s2.y) - 2;
+      target.fillRect(x0, y0, Math.max(s0.x, s1.x, s2.x) - x0 + 2, Math.max(s0.y, s1.y, s2.y) - y0 + 2);
+      target.restore();
+    }
+
     // bilinear point inside the quad for (u,v)
     function quadPoint(u, v) {
       const [p0, p1, p2, p3] = quad;
@@ -251,17 +288,31 @@ const samples = [
       layer.width = cv.width; layer.height = cv.height;
       const g = layer.getContext('2d');
       if (!tileCv || quad.length !== 4) return layer;
-      const tw = tileCv.width, th = tileCv.height;
+      const unitW = tileCv.unitW || tileCv.width / 2;
+      const unitH = tileCv.unitH || tileCv.height / 2;
+      const wallCm = Math.max(40, +wallIn.value || 300);
+      const repCm = Math.max(10, +repeatIn.value || 60);
+      const [p0, p1, p2, p3] = quad;
+      const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+      const avgW = Math.max(1, (dist(p0, p1) + dist(p3, p2)) / 2);
+      const avgH = (dist(p0, p3) + dist(p1, p2)) / 2;
+      // the quad's real height follows the wall size the user typed
+      const wallHCm = wallCm * (avgH / avgW);
+      const repsX = Math.max(0.5, wallCm / repCm);
+      const repsY = Math.max(0.5, wallHCm / repCm);
+      const srcW = repsX * unitW, srcH = repsY * unitH;
+      const pat = g.createPattern(tileCv, 'repeat');
       for (let i = 0; i < MESH; i++) {
         for (let j = 0; j < MESH; j++) {
           const u0 = i / MESH, u1 = (i + 1) / MESH, v0 = j / MESH, v1 = (j + 1) / MESH;
           const d00 = quadPoint(u0, v0), d10 = quadPoint(u1, v0), d11 = quadPoint(u1, v1), d01 = quadPoint(u0, v1);
-          const s00 = { x: u0 * tw, y: v0 * th }, s10 = { x: u1 * tw, y: v0 * th };
-          const s11 = { x: u1 * tw, y: v1 * th }, s01 = { x: u0 * tw, y: v1 * th };
-          drawTriangleAffine(tileCv, s00, s10, s11, d00, d10, d11, g);
-          drawTriangleAffine(tileCv, s00, s11, s01, d00, d11, d01, g);
+          const s00 = { x: u0 * srcW, y: v0 * srcH }, s10 = { x: u1 * srcW, y: v0 * srcH };
+          const s11 = { x: u1 * srcW, y: v1 * srcH }, s01 = { x: u0 * srcW, y: v1 * srcH };
+          fillTrianglePattern(pat, s00, s10, s11, d00, d10, d11, g);
+          fillTrianglePattern(pat, s00, s11, s01, d00, d11, d01, g);
         }
       }
+      g.setTransform(1, 0, 0, 1, 0, 0);
       // erase brush: painted areas drop out
       g.globalCompositeOperation = 'destination-out';
       g.drawImage(eraseCv, 0, 0);
