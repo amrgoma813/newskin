@@ -27,25 +27,17 @@ const p = {
           <span class="block text-[9px] font-semibold tracking-[0.18em] text-gold-300/80">CUSTOM SURFACE DESIGN &amp; DECOR</span>
         </span>
       </a>
-      <nav class="order-3 hidden w-full md:order-none md:block md:w-auto">
-        <ul class="flex items-center justify-center gap-6 text-[13px] font-semibold">
+      <nav class="order-3 w-full md:order-none md:w-auto">
+        <ul class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[12px] font-semibold md:gap-6 md:text-[13px]">
           {nav.map((n) => (
             <li class="text-stone-200/90 hover:text-gold-300"><a href={n.href}>{n.t}</a></li>
           ))}
         </ul>
       </nav>
       <div class="flex items-center gap-3">
-        <button class="grid h-9 w-9 place-items-center rounded-md ring-1 ring-white/20 md:hidden" aria-label="القائمة">
-          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
-        </button>
         <div class="hidden items-center gap-2 rounded-full bg-white/5 px-4 py-2 ring-1 ring-white/10 sm:flex">
           <Icon d={p.search} cls="h-4 w-4 text-stone-300" />
           <span class="text-[12px] text-stone-300">ابحث عن تصميم أو خدمة</span>
-        </div>
-        <div class="flex items-center gap-3 text-stone-200">
-          <span class="relative"><Icon d={p.cart} cls="h-5 w-5" /><span class="absolute -top-2 -right-2 grid h-4 w-4 place-items-center rounded-full bg-gold-500 text-[9px] font-bold text-forest-950">0</span></span>
-          <Icon d={p.heart} cls="h-5 w-5" />
-          <Icon d={p.user} cls="h-5 w-5" />
         </div>
       </div>
     </div>
@@ -56,7 +48,7 @@ const p = {
   </main>
 
   <section class="relative overflow-hidden bg-forest-900">
-    <img src="/img/designs/arabesque-card.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover opacity-30" /><div class="absolute inset-0 bg-forest-950/50"></div>
+    <img src="/img/designs/arabesque-card-400.webp" srcset="/img/designs/arabesque-card-400.webp 400w, /img/designs/arabesque-card.webp 800w" sizes="100vw" alt="" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover opacity-30" /><div class="absolute inset-0 bg-forest-950/50"></div>
     <div class="relative mx-auto flex max-w-[1360px] flex-col items-center gap-4 px-5 py-10 text-center md:flex-row md:justify-between md:text-right">
       <div>
         <h2 class="text-xl font-extrabold text-white md:text-2xl">جاهز لتجديد مساحتك؟</h2>
