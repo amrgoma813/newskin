@@ -1,5 +1,7 @@
 import re
-base_youth = open('/tmp/youth.css', encoding='utf-8').read()
+import os
+src_css = 'design/youth.css' if os.path.exists('design/youth.css') else '/tmp/youth.css'
+base_youth = open(src_css, encoding='utf-8').read()
 amiri = '@font-face{font-family:\'Amiri\';font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/amiri-700-arabic.woff2)format("woff2")}\n'
 i = base_youth.index('body{font-family:Tajawal')
 s = base_youth[:i] + amiri + base_youth[i:]
