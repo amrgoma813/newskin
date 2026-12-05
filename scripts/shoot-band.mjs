@@ -4,9 +4,9 @@ const b = await chromium.launch();
 const p = await b.newPage({ viewport: { width: 1360, height: 1000 }, deviceScaleFactor: 2 });
 await p.goto('http://localhost:8811/store/try/', { waitUntil: 'networkidle' });
 await p.waitForTimeout(800);
-await p.locator('img[src*="places/furniture"]').first().click({ force: true });
+await p.locator('img[src*="places/wall-plain"]').first().click({ force: true });
 await p.waitForTimeout(2200);
-await p.locator('img[src*="designs/marble-cream"]').first().click({ force: true });
+await p.locator('img[src*="designs/emerald-damask"]').first().click({ force: true });
 await p.waitForTimeout(1800);
 await p.evaluate(() => {
   const set = (id, v) => {
@@ -14,7 +14,7 @@ await p.evaluate(() => {
     el.value = v;
     el.dispatchEvent(new Event('input', { bubbles: true }));
   };
-  set('wall', 160);
+  set('wall', 150);
   set('repeat', 60);
 });
 await p.waitForTimeout(1200);

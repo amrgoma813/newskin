@@ -6,11 +6,11 @@ async function shoot(w, h, dsf, out) {
   const p = await b.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: dsf });
   await p.goto('http://localhost:8811/store/try/', { waitUntil: 'networkidle' });
   await p.waitForTimeout(800);
-  const sample = p.locator('img[src*="places/furniture"]').first();
+  const sample = p.locator('img[src*="places/wall-plain"]').first();
   console.log(out, 'sample', await sample.count());
   await sample.click({ force: true });
   await p.waitForTimeout(2200);
-  const d = p.locator('img[src*="designs/marble-cream"]').first();
+  const d = p.locator('img[src*="designs/emerald-damask"]').first();
   console.log(out, 'design', await d.count());
   await d.click({ force: true });
   await p.waitForTimeout(1800);
@@ -20,7 +20,7 @@ async function shoot(w, h, dsf, out) {
       el.value = v;
       el.dispatchEvent(new Event('input', { bubbles: true }));
     };
-    set('wall', 160);
+    set('wall', 150);
     set('repeat', 60);
   });
   await p.waitForTimeout(1200);
