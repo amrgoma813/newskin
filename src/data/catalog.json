@@ -154,7 +154,7 @@
   {
     "code": "NS-TRZ-0001",
     "title": "تيرازو فاتح",
-    "use": "أجهزة",
+    "use": "مطابخ",
     "style": "مودرن",
     "img": "/img/designs/terrazzo.jpg",
     "sizes": [
@@ -170,7 +170,7 @@
   {
     "code": "NS-TRZ-0002",
     "title": "تيرازو دافئ",
-    "use": "أجهزة",
+    "use": "مطابخ",
     "style": "مودرن",
     "img": "/img/designs/terrazzo-warm.jpg",
     "sizes": [
@@ -190,7 +190,7 @@
     "style": "هادئ",
     "img": "/img/designs/floral-ivory.jpg",
     "sizes": [
-      "53×1000 سم رول",
+      "رول 53 سم × 1000 سم",
       "بالمقاس"
     ],
     "materials": [
@@ -206,7 +206,7 @@
     "style": "طبيعي",
     "img": "/img/designs/floral-green.jpg",
     "sizes": [
-      "53×1000 سم رول",
+      "رول 53 سم × 1000 سم",
       "بالمقاس"
     ],
     "materials": [

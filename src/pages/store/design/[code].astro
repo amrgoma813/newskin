@@ -70,17 +70,17 @@ if (!d.tall && !hasMock('elevation') && thumbs.length < 2) {
 
           {!d.tall && !isPiece && hasMock('elevation') && (
             <figure class="overflow-hidden rounded-lg ring-1 ring-stone-200">
-              <img src={`/img/mockups/${d.code}-elevation.webp`} alt={`${d.title} — على حائط غرفة`} width="1024" height="1536" fetchpriority="high" class="w-full" />
+              <img src={`/img/mockups/${d.code}-elevation.webp`} alt={`${d.title} — على حائط غرفة`} width="1024" height="1536" fetchpriority="high" style="max-height:620px;object-fit:contain;margin-inline:auto" class="w-full" />
               <figcaption class="bg-white px-2 py-1.5 text-center text-[11px] text-stone-600">النقشة كاملة على حائط، من السقف لحد الحجر</figcaption>
             </figure>
           )}
           {isPiece && hasMock('stove') && (
             <figure class="overflow-hidden rounded-lg ring-1 ring-stone-200">
-              <img src={`/img/mockups/${d.code}-stove.webp`} alt={`${d.title} — خلف البوتاجاز`} width="1536" height="1024" fetchpriority="high" class="w-full" />
+              <img src={`/img/mockups/${d.code}-stove.webp`} alt={`${d.title} — خلف البوتاجاز`} width="1536" height="1024" fetchpriority="high" class="w-full object-contain" />
               <figcaption class="bg-white px-2 py-1.5 text-center text-[11px] text-stone-600">مركّبة على الحائط خلف البوتاجاز</figcaption>
             </figure>
           )}
-          <img src={d.img.replace(/\.jpg$/, '-1500.webp')} alt={d.title} width={d.tall ? '1000' : '1500'} height="1500" data-pagefind-meta="image[src]" class={`w-full rounded-2xl ring-1 ring-stone-200${d.tall || isPiece || hasMock('elevation') ? ' mt-3' : ''}`} />
+          <img src={d.img.replace(/\.jpg$/, '-1500.webp')} alt={d.title} width={d.tall ? '1000' : '1500'} height="1500" data-pagefind-meta="image[src]" class={`w-full rounded-2xl ring-1 ring-stone-200${d.tall || isPiece || hasMock('elevation') ? ' mt-3' : ''}${!d.tall && (isPiece || hasMock('elevation')) ? '' : ''}`} style={!d.tall && (isPiece || hasMock('elevation')) ? `max-height:${isPiece ? 440 : 320}px;object-fit:contain;margin-inline:auto` : undefined} />
           {!d.tall && !isPiece && (
             <div class={`mt-3 grid gap-3 ${thumbs.length === 2 ? 'grid-cols-2' : 'grid-cols-3'}`}>
               {thumbs.map(([k, t]) => (
@@ -96,7 +96,7 @@ if (!d.tall && !hasMock('elevation') && thumbs.length < 2) {
         <div>
           <span class="inline-block rounded-full bg-forest-900 px-3 py-1 text-[11px] font-bold text-gold-300" dir="ltr">{d.code}</span>
           <h1 class="mt-3 text-2xl font-extrabold text-forest-950 md:text-3xl">{d.title}</h1>
-          <p class="mt-2 text-sm text-stone-600"><a href={`/store/category/`} class="underline-offset-4 hover:underline">{d.use}</a> · {d.group} · {d.style}</p>
+          <p class="mt-2 text-sm text-stone-600"><a href={`/store/category/`} class="underline-offset-4 hover:underline">{d.use}</a> · {d.group}</p>
 
           <dl class="mt-5 divide-y divide-stone-200 rounded-xl bg-white p-4 ring-1 ring-stone-200 text-sm">
             <div class="flex items-center justify-between py-2">
@@ -148,6 +148,15 @@ if (!d.tall && !hasMock('elevation') && thumbs.length < 2) {
             <li>· بنبعتلك معاينة قبل التنفيذ.</li>
             <li>· التركيب متاح حسب المكان.</li>
           </ul>
+
+          <div class="mt-5 rounded-xl bg-white p-4 ring-1 ring-stone-200">
+            <p class="text-[12px] font-extrabold text-forest-950">خطوات الطلب</p>
+            <ol class="mt-2 space-y-2 text-[12px] leading-6 text-stone-700">
+              <li><span class="font-bold text-forest-900">1.</span> تبعت المقاس على واتساب مع كود التصميم.</li>
+              <li><span class="font-bold text-forest-900">2.</span> بنبعتلك معاينة والسعر على نفس المقاس والخامة.</li>
+              <li><span class="font-bold text-forest-900">3.</span> توافق على الخامة والسعر، وبعدها التنفيذ والتركيب.</li>
+            </ol>
+          </div>
         </div>
       </div>
 

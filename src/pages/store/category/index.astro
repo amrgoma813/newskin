@@ -4,11 +4,14 @@ import catalog from '../../../data/catalog.json';
 import library from '../../../data/library.json';
 
 const designs = catalog;
+const cnt = (n, one, two, few, many) => (n === 1 ? one : n === 2 ? two : n <= 10 ? `${n} ${few}` : `${n} ${many}`);
+const nDesigns = (n) => cnt(n, 'تصميم واحد', 'تصميمين', 'تصميمات', 'تصميم');
+const nGroups = (n) => cnt(n, 'مجموعة واحدة', 'مجموعتين', 'مجموعات', 'مجموعة');
 const categories = library.categories.map((c) => {
   const items = designs.filter((d) => d.use === c.name);
   const groups = c.groups.filter((g) => items.some((d) => d.group === g.name));
   return { ...c, count: items.length, groupNames: groups.map((g) => g.name) };
-});
+}).filter((c) => c.count > 0);
 // Filter chips are the sub-groups, not the categories.
 const groups = categories.flatMap((c) => c.groupNames);
 const chips = ['الكل', ...Array.from(new Set(groups))];
@@ -19,7 +22,7 @@ const chips = ['الكل', ...Array.from(new Set(groups))];
     <div class="mx-auto max-w-[1360px] px-5">
       <nav class="text-[12px] text-stone-600"><a href="/store/">الرئيسية</a> / مكتبة التصميمات</nav>
       <h1 class="mt-3 text-2xl font-extrabold text-forest-950 md:text-3xl">مكتبة التصميمات</h1>
-      <p class="mt-2 text-sm text-stone-600">{designs.length} تصميم في {categories.length} أقسام، وكل قسم مقسم لمجموعات.</p>
+      <p class="mt-2 text-sm text-stone-600">{nDesigns(designs.length)} في {categories.length} أقسام، وكل قسم مقسم لمجموعات.</p>
 
       <ul class="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-5">
         {categories.map((c) => (
@@ -29,7 +32,7 @@ const chips = ['الكل', ...Array.from(new Set(groups))];
                 <p class="text-base font-extrabold text-forest-950">{c.name}</p>
                 <p class="mt-1 text-[11px] leading-5 text-stone-600">{c.groupNames.join(' · ')}</p>
               </div>
-              <p class="mt-3 text-[11px] font-bold text-forest-900">{c.count} تصميم</p>
+              <p class="mt-3 text-[11px] font-bold text-forest-900">{nDesigns(c.count)}</p>
             </a>
           </li>
         ))}
@@ -62,7 +65,7 @@ const chips = ['الكل', ...Array.from(new Set(groups))];
           </li>
         ))}
       </ul>
-      <p class="mt-5 text-center text-[11px] text-stone-600">الأسعار استرشادية من السوق المصري، والخامات والسعر النهائي بيتعتمدوا معاك قبل النشر.</p>
+      <p class="mt-5 text-center text-[11px] text-stone-600">السعر بيتحدد على المقاس والخامة، وبيتبعتلك على واتساب قبل أي تنفيذ.</p>
     </div>
   </section>
   <script>
