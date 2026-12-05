@@ -1,3 +1,6 @@
 node_modules/
 dist/
 previews/
+
+# deploy artifacts: the zip is a build output, keep it out of git
+deploy/*.zip
