@@ -7,21 +7,9 @@ export function getStaticPaths() {
 }
 const { d } = Astro.props;
 const related = catalog.filter((x) => x.code !== d.code).slice(0, 4);
-// Indicative Egyptian market ranges per m² for the three vinyl grades.
 // Prices are quoted on WhatsApp per size and material; the site shows none.
-const TIERS = {
-  'فينيل قياسي': [70, 150],
-  'فينيل سميك': [150, 300],
-  'فينيل مقاوم للماء': [250, 450],
-};
-const bands = d.materials.map((m) => TIERS[m]).filter(Boolean);
-const lo = Math.min(...bands.map((b) => b[0]));
-const hi = Math.max(...bands.map((b) => b[1]));
-// Kitchen decor pieces are sold per piece: same market band x the piece area.
 const isPiece = d.kind === 'piece';
-const pieceSizes = isPiece
-  ? d.pieceSizes.map((s) => ({ ...s, lo: Math.round(lo * s.area), hi: Math.round(hi * s.area) }))
-  : [];
+const pieceSizes = isPiece ? d.pieceSizes.map((s) => ({ label: s.label })) : [];
 // One-tap order: the WhatsApp message arrives already structured for print and
 // shipping, so he only fills the customer block. No JavaScript involved.
 const orderLink = (size) => {
@@ -157,6 +145,24 @@ if (!d.tall && !hasMock('elevation') && thumbs.length < 2) {
               <li><span class="font-bold text-forest-900">3.</span> توافق على الخامة والسعر، وبعدها التنفيذ والتركيب.</li>
             </ol>
           </div>
+
+          {!d.tall && (
+            <div class="mt-4 rounded-xl bg-white p-4 ring-1 ring-stone-200">
+              <p class="text-[12px] font-extrabold text-forest-950">الخامات، وكل واحدة تناسب إيه</p>
+              <ul class="mt-2 space-y-2 text-[12px] leading-6 text-stone-700">
+                {[
+                  ['فينيل قياسي', 'الخيار الأساسي للجدران والصالونات.'],
+                  ['فينيل سميك', 'للمساحات اللي فيها حركة واستخدام يومي.'],
+                  ['فينيل مقاوم للماء', 'للمطابخ والحمامات والأماكن اللي فيها رشاش ميه.'],
+                ].map(([name, fit]) => (
+                  <li class="flex items-start justify-between gap-3">
+                    <span><span class="font-bold text-forest-900">{name}</span> — {fit}</span>
+                    <span class={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold ${d.materials.includes(name) ? 'bg-forest-900 text-white' : 'bg-stone-100 text-stone-500'}`}>{d.materials.includes(name) ? 'متاح' : 'مش متاح'}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
       </div>
 
