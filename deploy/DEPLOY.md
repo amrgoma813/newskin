@@ -19,7 +19,7 @@ Why this one and not the other free options:
 - **Cloudflare Pages** — in. Their pricing docs: "On both free and paid plans, requests
   to static assets are free and unlimited." Free plan limits are 500 builds a month,
   20,000 files, 25 MiB per file, 100 custom domains per project, unlimited
-  collaborators, 30-day deployment history. Our build is 769 files, ~100 MB, largest
+  collaborators, 30-day deployment history. Our build is 715 files, ~100 MB, largest
   file 1.4 MB. Inside every limit.
 
 ## What Amr has to do: one thing
@@ -51,7 +51,7 @@ A ready-made zip of the last good build sits at `deploy/newskin-site.zip` (97 MB
 Workers & Pages → Create application → Pages → Get started → "Drag and drop your
 files" → project name `newskin` → drop `deploy/newskin-site.zip` → Deploy site.
 The site lands at `newskin.pages.dev`.
-Ceiling: drag and drop takes a zip or a folder but allows **1,000 files**; we are at 769
+Ceiling: drag and drop takes a zip or a folder but allows **1,000 files**; we are at 715
 now, so it fits with room for a few more designs. If the site grows past that, use
 route 2.
 
