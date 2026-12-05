@@ -97,12 +97,6 @@ if (!d.tall && !hasMock('elevation') && thumbs.length < 2) {
                 <dd class="font-semibold text-forest-950">{d.placement}</dd>
               </div>
             )}
-            {!isPiece && (
-              <div class="flex items-center justify-between py-2">
-                <dt class="text-stone-600">الخامات المتاحة</dt>
-                <dd class="font-semibold text-forest-950 text-left">{d.materials.join(' · ')}</dd>
-              </div>
-            )}
             <div class="flex items-center justify-between py-2">
               <dt class="text-stone-600">وقت التنفيذ</dt>
               <dd class="text-stone-600">بيتحدد بعد المقاسات</dd>
@@ -113,12 +107,20 @@ if (!d.tall && !hasMock('elevation') && thumbs.length < 2) {
             <p class="text-[12px] font-bold text-forest-900">السعر للمتر المربع</p>
             <ul class="mt-2 divide-y divide-stone-200 rounded-lg bg-white/70 px-3 ring-1 ring-stone-200">
               <li class="flex items-center justify-between gap-3 py-2">
-                <span class="text-[13px] font-bold text-forest-900">بطبقة السيلوفان (لامينيت)</span>
+                <span class="text-[13px] font-bold text-forest-900">فينيل بالسلوفان
+                  <span class="block text-[10px] font-semibold text-stone-600">أسمك ومقاوم للميه</span>
+                </span>
                 <span class="shrink-0 text-[13px] font-extrabold text-forest-950">280 <span class="text-[10px] font-semibold text-stone-600">جنيه / م²</span></span>
               </li>
               <li class="flex items-center justify-between gap-3 py-2">
-                <span class="text-[13px] font-bold text-forest-900">من غير الطبقة</span>
+                <span class="text-[13px] font-bold text-forest-900">فينيل من غير سلوفان</span>
                 <span class="shrink-0 text-[13px] font-extrabold text-forest-950">220 <span class="text-[10px] font-semibold text-stone-600">جنيه / م²</span></span>
+              </li>
+              <li class="flex items-center justify-between gap-3 py-2">
+                <span class="text-[13px] font-bold text-forest-900">بنر
+                  <span class="block text-[10px] font-semibold text-stone-600">بيتلزق بلاصق</span>
+                </span>
+                <span class="shrink-0 text-[13px] font-extrabold text-forest-950">150 <span class="text-[10px] font-semibold text-stone-600">جنيه / م²</span></span>
               </li>
             </ul>
             <p class="mt-2 text-[11px] leading-5 text-stone-600">التركيب منفصل عن سعر المتر.</p>
@@ -142,7 +144,6 @@ if (!d.tall && !hasMock('elevation') && thumbs.length < 2) {
           <p class="mt-3 text-[11px] leading-5 text-stone-600">الطلب بيوصل على واتساب جاهز فيه كود التصميم والمقاس، وتكتب الاسم والموبايل والعنوان. مفيش دفع على الموقع.</p>
           <ul class="mt-5 space-y-2 text-[12px] text-stone-600">
             {isPiece && <li>· {d.purpose}</li>}
-            {isPiece && <li>· الخامة: {d.materials.join(' / ')}، بتتلزق وتتشال من غير تكسير.</li>}
             <li>· التصميم بيتظبط على مقاس المكان أو الجهاز.</li>
             <li>· بنبعتلك معاينة قبل التنفيذ.</li>
             <li>· التركيب متاح حسب المكان، وبيتحسب لوحده.</li>
@@ -159,24 +160,11 @@ if (!d.tall && !hasMock('elevation') && thumbs.length < 2) {
 
           {!d.tall && (
             <div class="mt-4 rounded-xl bg-white p-4 ring-1 ring-stone-200">
-              <p class="text-[12px] font-extrabold text-forest-950">الخامات، وكل واحدة تناسب إيه</p>
+              <p class="text-[12px] font-extrabold text-forest-950">الخامة</p>
               <ul class="mt-2 space-y-2 text-[12px] leading-6 text-stone-700">
-                {[
-                  ['فينيل قياسي', 'الخامة القياسية.'],
-                  ['فينيل سميك', 'خامة أتخن من القياسي.'],
-                  ['فينيل مقاوم للماء', 'خامة مقاومة للماء.'],
-                ].map(([name, fit]) => (
-                  <li class="flex items-start justify-between gap-3">
-                    <span><span class="font-bold text-forest-900">{name}:</span> {fit}</span>
-                    {!isPiece && (
-                      <span class={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold ${d.materials.includes(name) ? 'bg-forest-900 text-white' : 'bg-stone-100 text-stone-500'}`}>{d.materials.includes(name) ? 'متاح' : 'مش متاح'}</span>
-                    )}
-                  </li>
-                ))}
+                <li>فينيل واحد، والسلوفان هو اللي بيزوّد السماكة والمقاومة للميه.</li>
+                <li>بنر بيتلزق بلاصق.</li>
               </ul>
-              {isPiece && (
-                <p class="mt-2 text-[11px] leading-5 text-stone-600">الخامة واللاصق وطريقة التركيب بيتأكدوا معاك على واتساب قبل أي تنفيذ.</p>
-              )}
             </div>
           )}
         </div>

@@ -31,11 +31,6 @@ const designs = [
   { code: 'NS-TRZ-0001', t: 'تيرازو فاتح', img: '/img/designs/terrazzo.jpg' },
   { code: 'NS-ARB-0001', t: 'أرابيسك داكن', img: '/img/designs/arabesque.jpg' },
 ];
-const tiers = [
-  { t: 'فينيل قياسي' },
-  { t: 'فينيل سميك' },
-  { t: 'فينيل مقاوم للماء' },
-];
 const paths = {
   search: 'M21 21l-4.3-4.3M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14z',
   cart: 'M6 6h15l-1.5 9h-12zM6 6L5 3H2m4 15a1 1 0 1 0 2 0 1 1 0 0 0-2 0m9 0a1 1 0 1 0 2 0 1 1 0 0 0-2 0',
@@ -202,17 +197,25 @@ const paths = {
           <h2 class="text-lg font-extrabold text-forest-950 md:text-xl">السعر للمتر المربع</h2>
           <a href={WA} class="rounded-full bg-forest-900 px-5 py-2.5 text-[12px] font-bold text-white">اسأل عن مقاسك على واتساب</a>
         </div>
-        <ul class="mt-4 grid gap-3 sm:grid-cols-2">
+        <ul class="mt-4 grid gap-3 sm:grid-cols-3">
           <li class="flex items-center justify-between gap-3 rounded-xl bg-ivory-100 px-4 py-3 ring-1 ring-stone-200">
-            <span class="text-[13px] font-bold text-forest-900">بطبقة السيلوفان (لامينيت)</span>
+            <span class="text-[13px] font-bold text-forest-900">فينيل بالسلوفان
+              <span class="block text-[10px] font-semibold text-stone-600">أسمك ومقاوم للميه</span>
+            </span>
             <span class="shrink-0 text-lg font-extrabold text-forest-950">280 <span class="text-[11px] font-semibold text-stone-600">جنيه / م²</span></span>
           </li>
           <li class="flex items-center justify-between gap-3 rounded-xl bg-ivory-100 px-4 py-3 ring-1 ring-stone-200">
-            <span class="text-[13px] font-bold text-forest-900">من غير الطبقة</span>
+            <span class="text-[13px] font-bold text-forest-900">فينيل من غير سلوفان</span>
             <span class="shrink-0 text-lg font-extrabold text-forest-950">220 <span class="text-[11px] font-semibold text-stone-600">جنيه / م²</span></span>
           </li>
+          <li class="flex items-center justify-between gap-3 rounded-xl bg-ivory-100 px-4 py-3 ring-1 ring-stone-200">
+            <span class="text-[13px] font-bold text-forest-900">بنر
+              <span class="block text-[10px] font-semibold text-stone-600">بيتلزق بلاصق</span>
+            </span>
+            <span class="shrink-0 text-lg font-extrabold text-forest-950">150 <span class="text-[11px] font-semibold text-stone-600">جنيه / م²</span></span>
+          </li>
         </ul>
-        <p class="mt-3 text-[11px] leading-6 text-stone-600">الخامات المتاحة: {tiers.map((x) => x.t).join(' · ')}.</p>
+        <p class="mt-3 text-[11px] leading-6 text-stone-600">الخامات: فينيل · بنر.</p>
         <p class="text-[11px] leading-6 text-stone-600">التركيب منفصل عن سعر المتر.</p>
         <p class="text-[11px] leading-6 text-stone-600">الشحن بيتحسب حسب المحافظة.</p>
       </div>
