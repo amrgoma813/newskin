@@ -1,0 +1,16 @@
+import { chromium } from 'playwright';
+const browser = await chromium.launch();
+const d = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+await d.goto('http://127.0.0.1:8811/store/category/murals/', { waitUntil: 'networkidle' });
+await d.evaluate(() => { document.querySelectorAll('img').forEach(i => { i.loading = 'eager'; }); });
+await d.evaluate(async () => { await Promise.all([...document.images].map(i => i.complete ? 1 : new Promise(r => { i.onload = r; i.onerror = r; }))); });
+await d.waitForTimeout(1200);
+await d.screenshot({ path: '/downloads/murals-1280b.png', fullPage: true });
+const p = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
+await p.goto('http://127.0.0.1:8811/store/design/NS-GLD-0001/', { waitUntil: 'networkidle' });
+await p.evaluate(() => { document.querySelectorAll('img').forEach(i => { i.loading = 'eager'; }); });
+await p.evaluate(async () => { await Promise.all([...document.images].map(i => i.complete ? 1 : new Promise(r => { i.onload = r; i.onerror = r; }))); });
+await p.waitForTimeout(800);
+await p.screenshot({ path: '/downloads/mural-design-390b.png', fullPage: true });
+console.log('ok');
+await browser.close();
