@@ -2,11 +2,10 @@ import { chromium } from 'playwright';
 
 const base = 'http://127.0.0.1:8811';
 const pages = [
-  ['mural-NS-MUR-0001', '/store/design/NS-MUR-0001/', 1360, 1000],
-  ['mural-NS-KID-0010', '/store/design/NS-KID-0010/', 1360, 1000],
-  ['piece-NS-KIT-0006', '/store/design/NS-KIT-0006/', 1360, 1000],
-  ['range-NS-MRB-0003', '/store/design/NS-MRB-0003/', 1360, 1000],
-  ['range-NS-TRZ-0002', '/store/design/NS-TRZ-0002/', 1360, 1000],
+  ['mural-NS-MUR-0002', '/store/design/NS-MUR-0002/', 1360, 1500],
+  ['piece-NS-KIT-0006', '/store/design/NS-KIT-0006/', 1360, 1100],
+  ['range-NS-MRB-0003', '/store/design/NS-MRB-0003/', 1360, 1100],
+  ['range-NS-GEO-0002', '/store/design/NS-GEO-0002/', 1360, 1100],
   ['category', '/store/category/', 1360, 1400],
 ];
 

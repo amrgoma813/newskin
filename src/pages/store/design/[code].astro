@@ -46,9 +46,9 @@ const wanted = d.tall
   ? [['wall', 'على حائط غرفة']]
   : d.kind === 'piece'
     ? [['stove', 'خلف البوتاجاز'], ['wall', 'معاينة على الحائط'], ['kitchen', 'معاينة على المطبخ']]
-    : [['wall', 'معاينة على الحائط'], ['kitchen', 'معاينة على المطبخ'], ['appliance', 'معاينة على الجهاز']];
+    : [['kitchen', 'معاينة على المطبخ'], ['appliance', 'معاينة على الجهاز']];
 let thumbs = wanted.filter(([k]) => hasMock(k));
-if (!d.tall && thumbs.length < 2) {
+if (!d.tall && !hasMock('wall') && thumbs.length < 2) {
   thumbs = [['wall', 'معاينة على الحائط'], ['kitchen', 'معاينة على المطبخ'], ['appliance', 'معاينة على الجهاز']].filter(([k]) => hasMock(k));
 }
 ---
@@ -67,13 +67,20 @@ if (!d.tall && thumbs.length < 2) {
               <figcaption class="bg-white px-2 py-1.5 text-center text-[11px] text-stone-600">المشهد كامل على حائط غرفة حقيقية</figcaption>
             </figure>
           )}
-          <img src={d.img.replace(/\.jpg$/, '-1500.webp')} alt={d.title} width={d.tall ? '1000' : '1500'} height="1500" data-pagefind-meta="image[src]" class={`w-full rounded-2xl ring-1 ring-stone-200${d.tall || isPiece ? ' mt-3' : ''}`} />
+
+          {!d.tall && !isPiece && hasMock('wall') && (
+            <figure class="overflow-hidden rounded-lg ring-1 ring-stone-200">
+              <img src={`/img/mockups/${d.code}-wall.webp`} alt={`${d.title} — على حائط غرفة`} width="1024" height="1536" fetchpriority="high" class="w-full" />
+              <figcaption class="bg-white px-2 py-1.5 text-center text-[11px] text-stone-600">النقشة كاملة على حائط، من السقف لحد الحجر</figcaption>
+            </figure>
+          )}
           {isPiece && hasMock('stove') && (
             <figure class="overflow-hidden rounded-lg ring-1 ring-stone-200">
               <img src={`/img/mockups/${d.code}-stove.webp`} alt={`${d.title} — خلف البوتاجاز`} width="1536" height="1024" fetchpriority="high" class="w-full" />
               <figcaption class="bg-white px-2 py-1.5 text-center text-[11px] text-stone-600">مركّبة على الحائط خلف البوتاجاز</figcaption>
             </figure>
           )}
+          <img src={d.img.replace(/\.jpg$/, '-1500.webp')} alt={d.title} width={d.tall ? '1000' : '1500'} height="1500" data-pagefind-meta="image[src]" class={`w-full rounded-2xl ring-1 ring-stone-200${d.tall || isPiece || hasMock('wall') ? ' mt-3' : ''}`} />
           {!d.tall && !isPiece && (
             <div class={`mt-3 grid gap-3 ${thumbs.length === 2 ? 'grid-cols-2' : 'grid-cols-3'}`}>
               {thumbs.map(([k, t]) => (
