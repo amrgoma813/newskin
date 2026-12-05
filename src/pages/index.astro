@@ -261,6 +261,102 @@ h2.dark{color:var(--ink)}
   .ftr-col{font-size:13.5px;gap:9px}
   .ftr-bot{margin-top:30px;padding-top:16px;flex-direction:column;gap:6px;font-size:12px}
 }
+@font-face{font-family:Tajawal;font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/tajawal-400-arabic.woff2)format("woff2")}
+@font-face{font-family:Tajawal;font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/tajawal-500-arabic.woff2)format("woff2")}
+@font-face{font-family:Tajawal;font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/tajawal-700-arabic.woff2)format("woff2")}
+@font-face{font-family:Tajawal;font-style:normal;font-weight:800;font-display:swap;src:url(/fonts/tajawal-800-arabic.woff2)format("woff2")}
+@font-face{font-family:'Amiri';font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/amiri-700-arabic.woff2)format("woff2")}
+body{font-family:Tajawal,Cairo,system-ui,sans-serif;background:#fdfcf8;color:#10251a}
+.hero h1,h1,h2,.cta h2,.step h3,.acc summary,.tile .cap b,.proof b,.kicker,.eyebrow,.btn,.btn-gold,.btn-gold-lg,.cta-gold,.more{font-family:Tajawal,Cairo,system-ui,sans-serif}
+.hdr{background:#0b2e1c;border-bottom:1px solid rgba(18,160,92,.35)}
+.hdr nav a.on:after{background:#12a05c}
+.hero{background:#fdfcf8;color:#10251a}
+.hero-bg img{opacity:.55;filter:blur(22px) saturate(1.18) brightness(1.08);transform:scale(1.07)}
+.hero-bg:after{background:linear-gradient(to left,rgba(253,252,248,.97) 0%,rgba(253,252,248,.92) 36%,rgba(253,252,248,.78) 62%,rgba(253,252,248,.6) 82%,rgba(253,252,248,.5) 100%)}
+.hero-bg:before{display:none}
+.glow{background:radial-gradient(90% 75% at 12% 8%,rgba(18,160,92,.13),rgba(18,160,92,0) 62%)}
+.vig{box-shadow:none}
+.kicker{color:#0a6b3e}
+.kicker span{background:#12a05c}
+.hero h1{color:#10251a}
+.hero h1 em{color:#0e7d47}
+.hero .lede{color:#4a5a4f}
+.proof{background:none}
+.proof li{border-inline-start:1px solid rgba(18,160,92,.4)}
+.proof b{color:#10251a}
+.proof span{color:#4a5a4f}
+.btn-gold-lg{background:#0b7a44;color:#fff;border-radius:999px;box-shadow:0 20px 44px -24px rgba(11,122,68,.8)}
+.link-arrow{color:#10251a;border-bottom-color:rgba(16,37,26,.28)}
+.link-arrow:hover{color:#0f7a48;border-bottom-color:#12a05c}
+.band{background:#edf7f0;color:#10251a}
+.eyebrow{color:#0a6b3e!important}
+h2{color:#10251a}
+.band p{color:#4a5a4f}
+.band .micro{color:#6d7f73}
+.band .btn-gold{background:#0b7a44;color:#fff;border-radius:999px}
+.ba{border:1px solid rgba(16,37,26,.1);box-shadow:0 44px 80px -52px rgba(16,37,26,.45);background:#dcefe3;border-radius:22px}
+.ba-tag{background:rgba(253,252,248,.92);color:#10251a}
+.ba-line{background:rgba(255,255,255,.95)}
+.ba-grip{background:#fff}
+.more{color:#0a6b3e;border-bottom-color:rgba(18,160,92,.55)}
+.tile{border-radius:20px}
+.step .n{border-color:rgba(11,122,68,.55);color:#0a6b3e;border-radius:14px}
+.steps .line{background:#e6ece7}
+.faq{background:#f4faf6}
+.acc{background:#fff;border:1px solid #e3ece6;border-radius:20px}
+.acc summary i{border-color:rgba(18,160,92,.6)}
+.acc summary i:before,.acc summary i:after{background:#12a05c}
+.acc details{border-top:1px solid #eef3ef}
+.acc details p{color:#4a5a4f}
+.close{background:#0b2e1c;border-top:0}
+.cta h2{color:#fff}
+.cta p{color:rgba(255,255,255,.86)}
+.btn-gold{background:#0b7a44;color:#fff;border-radius:999px}
+.num{color:rgba(255,255,255,.7)}
+.hair{background:rgba(255,255,255,.14)}
+.ftr-col b{color:#8fe0b4}
+.js [data-rv]{transform:translate3d(0,8px,0);transition:opacity .26s ease,transform .26s cubic-bezier(.22,.7,.2,1);transition-delay:calc(var(--i,0)*40ms)}
+.par{transform:none!important;will-change:auto}
+.hero{min-height:min(78vh,720px)}
+.tile .cap span{color:#a8ecc6}
+.tile .rule{background:#12a05c}
+.proof{border-top-color:rgba(18,160,92,.28)}
+.proof li+li{border-top-color:rgba(18,160,92,.14)}
+@media(max-width:820px){
+.hero{min-height:0;align-items:flex-start}
+.hero .wrap{padding-top:56px;padding-bottom:40px}
+.hero h1{line-height:1.12}
+.proof li{border-inline-start:0}
+.proof{border-top-color:rgba(18,160,92,.28)}
+.proof li+li{border-top-color:rgba(18,160,92,.14)}
+}
+
+/* ---- C: Amiri display only, kitchen hero ---- */
+.hero h1,.hero h1 em,h2,.cta h2{font-family:'Amiri',Cairo,system-ui,sans-serif;font-weight:700}
+h2{line-height:1.44;letter-spacing:0}
+.cta h2{line-height:1.38}
+.hero-bg img{opacity:1;filter:none;transform:none}
+.glow{display:none}
+@media(min-width:821px){
+.hero h1{font-size:124.3px}.hero h1 em{font-size:56.5px;margin-top:30px}h2{font-size:55px}.cta h2{font-size:46px}
+.hero-bg{left:0;right:auto;width:41%}
+.hero-bg img{object-position:46% 50%}
+.hero-bg:after{background:linear-gradient(to right,rgba(253,252,248,0) 64%,rgba(253,252,248,.62) 86%,rgba(253,252,248,1) 100%)}
+.hero-grid{display:block}
+.hero-txt{max-width:min(700px,calc(60vw - 150px))}
+.proof{flex-direction:row;gap:0;max-width:none;margin:38px 0 0;margin-inline-start:0;padding:24px 0 0;background:none;border-top:1px solid rgba(18,160,92,.28)}
+.proof li{flex:1 1 0;padding-inline-start:18px;border-inline-start:1px solid rgba(18,160,92,.2)}
+.proof li:first-child{padding-inline-start:0;border-inline-start:0}
+.proof b{font-size:20px}
+.proof span{font-size:12px}
+}
+@media(max-width:820px){
+.hero h1{font-size:56.1px}.hero h1 em{font-size:27.6px;margin-top:16px}h2{font-size:36px}.cta h2{font-size:32px}
+.hero-bg{inset:0 0 auto 0;height:300px;width:auto}
+.hero-bg img{object-position:52% 58%}
+.hero-bg:after{background:linear-gradient(to bottom,rgba(253,252,248,0) 0%,rgba(253,252,248,0) 50%,rgba(253,252,248,.82) 88%,rgba(253,252,248,1) 100%)}
+.hero .wrap{padding-top:330px}
+}
 
 </style>
 <script is:inline>document.documentElement.classList.add("js")</script>
@@ -284,7 +380,7 @@ h2.dark{color:var(--ink)}
 
 <section class="hero">
   <div class="hero-bg">
-    <img class="par" src="/img/hero/hero-damask.webp" alt="ورق حائط دامسك أخضر بزخارف ذهبية على حيطة صالة" width="2400" height="1297" fetchpriority="high" decoding="async">
+    <img class="par" src="/img/kitchen-work.jpg" alt="مطبخ حديث" width="1313" height="875" fetchpriority="high" decoding="async">
     <span class="glow"></span>
     <span class="vig"></span>
   </div>
@@ -298,12 +394,12 @@ h2.dark{color:var(--ink)}
           <a class="btn-gold-lg" href="https://wa.me/201126734920">كلّمنا على واتساب</a>
           <a class="link-arrow" href="/store/category/">شوف التصميمات<i></i></a>
         </div>
-      </div>
       <ul class="proof" data-rv style="--i:1">
-        <li><b>8 سنين</b><span>خبرة في الفينيل والتركيب</span></li>
-        <li><b>4 أقسام</b><span>جدران، مطابخ، غرف أطفال، جداريات</span></li>
-        <li><b>دمياط</b><span>تصميم وتنفيذ وتركيب من عندنا</span></li>
-      </ul>
+          <li><b>سنين خبرة</b><span>في الفينيل والتركيب</span></li>
+          <li><b>4 أقسام</b><span>جدران، مطابخ، غرف أطفال، جداريات</span></li>
+          <li><b>دمياط</b><span>تصميم وتنفيذ وتركيب من عندنا</span></li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>

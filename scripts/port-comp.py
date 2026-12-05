@@ -1,5 +1,6 @@
-import re
-comp=open('previews/home-stage2.html',encoding='utf-8').read()
+import re,sys
+src = sys.argv[1] if len(sys.argv)>1 else 'previews/home-stage2.html'
+comp=open(src,encoding='utf-8').read()
 css=comp.split('<style>',1)[1].split('</style>',1)[0]
 body=comp.split('<body>',1)[1].split('</body>',1)[0]
 body=body.replace('<script>','<script is:inline>')
@@ -27,4 +28,4 @@ const desc = 'نيو سكين: تصميمات ورق حائط وفينيل بأ�
 <body>
 '''
 open('src/pages/index.astro','w',encoding='utf-8').write(head+body+'\n</body>\n</html>\n')
-print('ported', len(head+body))
+print('ported from', src, len(head+body))
