@@ -51,20 +51,20 @@ if (!d.tall && !hasMock('elevation') && thumbs.length < 2) {
         <div>
           {d.tall && hasMock('wall') && (
             <figure class="overflow-hidden rounded-lg ring-1 ring-stone-200">
-              <img src={`/img/mockups/${d.code}-wall.webp`} alt={`${d.title} — على حائط غرفة`} width="1024" height="1536" fetchpriority="high" class="w-full" />
+              <img src={`/img/mockups/${d.code}-wall.webp`} alt={`${d.title} على حائط غرفة`} width="1024" height="1536" fetchpriority="high" class="w-full" />
               <figcaption class="bg-white px-2 py-1.5 text-center text-[11px] text-stone-600">المشهد كامل على حائط غرفة حقيقية</figcaption>
             </figure>
           )}
 
           {!d.tall && !isPiece && hasMock('elevation') && (
             <figure class="overflow-hidden rounded-lg ring-1 ring-stone-200">
-              <img src={`/img/mockups/${d.code}-elevation.webp`} alt={`${d.title} — على حائط غرفة`} width="1024" height="1536" fetchpriority="high" class="w-full" />
+              <img src={`/img/mockups/${d.code}-elevation.webp`} alt={`${d.title} على حائط غرفة`} width="1024" height="1536" fetchpriority="high" class="w-full" />
               <figcaption class="bg-white px-2 py-1.5 text-center text-[11px] text-stone-600">النقشة كاملة على حائط، من السقف لحد الحجر</figcaption>
             </figure>
           )}
           {isPiece && hasMock('stove') && (
             <figure class="overflow-hidden rounded-lg ring-1 ring-stone-200">
-              <img src={`/img/mockups/${d.code}-stove.webp`} alt={`${d.title} — خلف البوتاجاز`} width="1536" height="1024" fetchpriority="high" class="w-full object-contain" />
+              <img src={`/img/mockups/${d.code}-stove.webp`} alt={`${d.title} خلف البوتاجاز`} width="1536" height="1024" fetchpriority="high" class="w-full object-contain" />
               <figcaption class="bg-white px-2 py-1.5 text-center text-[11px] text-stone-600">مركّبة على الحائط خلف البوتاجاز</figcaption>
             </figure>
           )}
@@ -73,7 +73,7 @@ if (!d.tall && !hasMock('elevation') && thumbs.length < 2) {
             <div class={`mt-3 grid gap-3 ${thumbs.length === 2 ? 'grid-cols-2' : 'grid-cols-3'}`}>
               {thumbs.map(([k, t]) => (
                 <div class="overflow-hidden rounded-lg ring-1 ring-stone-200">
-                  <img src={`/img/mockups/${d.code}-${k}.webp`} alt={`${d.title} — ${t}`} loading="lazy" class="aspect-[4/3] w-full object-cover" />
+                  <img src={`/img/mockups/${d.code}-${k}.webp`} alt={`${d.title} ${t}`} loading="lazy" class="aspect-[4/3] w-full object-cover" />
                   <p class="bg-white px-2 py-1 text-center text-[10px] text-stone-600">{t}</p>
                 </div>
               ))}
@@ -167,7 +167,7 @@ if (!d.tall && !hasMock('elevation') && thumbs.length < 2) {
                   ['فينيل مقاوم للماء', 'خامة مقاومة للماء.'],
                 ].map(([name, fit]) => (
                   <li class="flex items-start justify-between gap-3">
-                    <span><span class="font-bold text-forest-900">{name}</span> — {fit}</span>
+                    <span><span class="font-bold text-forest-900">{name}:</span> {fit}</span>
                     {!isPiece && (
                       <span class={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold ${d.materials.includes(name) ? 'bg-forest-900 text-white' : 'bg-stone-100 text-stone-500'}`}>{d.materials.includes(name) ? 'متاح' : 'مش متاح'}</span>
                     )}
