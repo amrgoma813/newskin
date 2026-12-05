@@ -53,12 +53,20 @@ patch *= light[..., None]
 
 # a paper edge catches a hairline of shadow, and the counter throws a contact
 # shadow across the bottom of the panel
-patch[:2] *= 0.94
+k_top = 4
+patch[:k_top] *= np.linspace(0.88, 0.985, k_top, dtype=np.float32)[:, None, None]
 patch[:, :2] *= 0.96
 patch[:, -2:] *= 0.96
 k = 10
 patch[-k:] *= np.linspace(1.0, 0.86, k, dtype=np.float32)[:, None, None]
 
+# a little grain on the wall so the white around the panel is not a flat void
+rng = np.random.default_rng(7)
+out = a.copy()
+wall = out.copy()
+grain = rng.normal(0.0, 2.4, size=(H, W, 1)).astype(np.float32)
+wall[:y1] = np.clip(wall[:y1] + grain[:y1], 0, 255)
+a = wall.astype(np.float32)
 out = a.copy()
 out[y0:y1, x0:x1] = patch
 img = Image.fromarray(np.clip(out, 0, 255).astype(np.uint8))

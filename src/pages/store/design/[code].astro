@@ -8,7 +8,7 @@ export function getStaticPaths() {
 const { d } = Astro.props;
 const related = catalog.filter((x) => x.code !== d.code).slice(0, 4);
 // Indicative Egyptian market ranges per m² for the three vinyl grades.
-// Source: published Egyptian market prices (see the store page note).
+// Prices are quoted on WhatsApp per size and material; the site shows none.
 const TIERS = {
   'فينيل قياسي': [70, 150],
   'فينيل سميك': [150, 300],
@@ -48,8 +48,8 @@ const wanted = d.tall
     ? [['stove', 'خلف البوتاجاز'], ['wall', 'معاينة على الحائط'], ['kitchen', 'معاينة على المطبخ']]
     : [['kitchen', 'معاينة على المطبخ'], ['appliance', 'معاينة على الجهاز']];
 let thumbs = wanted.filter(([k]) => hasMock(k));
-if (!d.tall && !hasMock('wall') && thumbs.length < 2) {
-  thumbs = [['wall', 'معاينة على الحائط'], ['kitchen', 'معاينة على المطبخ'], ['appliance', 'معاينة على الجهاز']].filter(([k]) => hasMock(k));
+if (!d.tall && !hasMock('elevation') && thumbs.length < 2) {
+  thumbs = [['kitchen', 'معاينة على المطبخ'], ['appliance', 'معاينة على الجهاز']].filter(([k]) => hasMock(k));
 }
 ---
 <Store title={`${d.title} (${d.code}) - نيو سكين`}>
@@ -63,14 +63,14 @@ if (!d.tall && !hasMock('wall') && thumbs.length < 2) {
         <div>
           {d.tall && (
             <figure class="overflow-hidden rounded-lg ring-1 ring-stone-200">
-              <img src={`/img/mockups/${d.code}-wall.webp`} alt={`${d.title} — على حائط غرفة`} width="1024" height="1536" fetchpriority="high" class="w-full" />
+              <img src={`/img/mockups/${d.code}-elevation.webp`} alt={`${d.title} — على حائط غرفة`} width="1024" height="1536" fetchpriority="high" class="w-full" />
               <figcaption class="bg-white px-2 py-1.5 text-center text-[11px] text-stone-600">المشهد كامل على حائط غرفة حقيقية</figcaption>
             </figure>
           )}
 
-          {!d.tall && !isPiece && hasMock('wall') && (
+          {!d.tall && !isPiece && hasMock('elevation') && (
             <figure class="overflow-hidden rounded-lg ring-1 ring-stone-200">
-              <img src={`/img/mockups/${d.code}-wall.webp`} alt={`${d.title} — على حائط غرفة`} width="1024" height="1536" fetchpriority="high" class="w-full" />
+              <img src={`/img/mockups/${d.code}-elevation.webp`} alt={`${d.title} — على حائط غرفة`} width="1024" height="1536" fetchpriority="high" class="w-full" />
               <figcaption class="bg-white px-2 py-1.5 text-center text-[11px] text-stone-600">النقشة كاملة على حائط، من السقف لحد الحجر</figcaption>
             </figure>
           )}
@@ -80,7 +80,7 @@ if (!d.tall && !hasMock('wall') && thumbs.length < 2) {
               <figcaption class="bg-white px-2 py-1.5 text-center text-[11px] text-stone-600">مركّبة على الحائط خلف البوتاجاز</figcaption>
             </figure>
           )}
-          <img src={d.img.replace(/\.jpg$/, '-1500.webp')} alt={d.title} width={d.tall ? '1000' : '1500'} height="1500" data-pagefind-meta="image[src]" class={`w-full rounded-2xl ring-1 ring-stone-200${d.tall || isPiece || hasMock('wall') ? ' mt-3' : ''}`} />
+          <img src={d.img.replace(/\.jpg$/, '-1500.webp')} alt={d.title} width={d.tall ? '1000' : '1500'} height="1500" data-pagefind-meta="image[src]" class={`w-full rounded-2xl ring-1 ring-stone-200${d.tall || isPiece || hasMock('elevation') ? ' mt-3' : ''}`} />
           {!d.tall && !isPiece && (
             <div class={`mt-3 grid gap-3 ${thumbs.length === 2 ? 'grid-cols-2' : 'grid-cols-3'}`}>
               {thumbs.map(([k, t]) => (
@@ -120,28 +120,12 @@ if (!d.tall && !hasMock('wall') && thumbs.length < 2) {
           </dl>
 
           <div class="mt-4 rounded-xl border border-dashed border-gold-500 bg-ivory-100 p-4">
-            <p class="text-[12px] font-bold text-forest-900">{isPiece ? 'سعر استرشادي للقطعة' : 'سعر استرشادي'}</p>
-            {isPiece ? (
-              <ul class="mt-2 divide-y divide-stone-200 rounded-lg bg-white/70 px-3 ring-1 ring-stone-200">
-                {pieceSizes.map((s) => (
-                  <li class="flex items-center justify-between py-2">
-                    <span class="text-[13px] font-bold text-forest-900">{s.label}</span>
-                    <span class="text-[13px] font-extrabold text-forest-950">من {s.lo} إلى {s.hi} <span class="text-[10px] font-semibold text-stone-600">جنيه</span></span>
-                  </li>
-                ))}
-                <li class="flex items-center justify-between py-2">
-                  <span class="text-[13px] font-bold text-forest-900">مقاس حسب الطلب</span>
-                  <a href={WA} class="text-[12px] font-bold text-forest-900 underline">ابعته على واتساب</a>
-                </li>
-              </ul>
-            ) : (
-              <p class="mt-1 text-2xl font-extrabold text-forest-950">من {lo} إلى {hi} <span class="text-sm font-semibold text-stone-600">جنيه / م²</span></p>
-            )}
+            <p class="text-[12px] font-bold text-forest-900">السعر عند الطلب</p>
+            <p class="mt-1 text-xl font-extrabold text-forest-950">السعر بيتحدد على واتساب</p>
             <p class="mt-1 text-[11px] leading-5 text-stone-600">
-              {isPiece
-                ? `الأسعار محسوبة من متوسطات السوق المصري للمتر للخامة ${d.materials.join(' / ')} على مساحة القطعة. المقاسين 80×50 و55×50 هما المقاسين المتاحين في السوق، وأي مقاس تاني بيتعمل حسب الطلب. السعر النهائي بيتأكد على واتساب قبل التنفيذ.`
-                : `النطاق مبني على أسعار معلنة من السوق المصري للفينيل وورق الحائط حسب الخامة (${d.materials.join(' / ')}). التركيب لوحده في حدود 20 – 40 جنيه للمتر. السعر النهائي بيتحدد بعد المقاسات وبيتبعتلك على واتساب قبل أي تنفيذ.`}
+              بنحسب السعر على المقاس والخامة اللي تختارها، وبنبعتهولك على واتساب قبل أي تنفيذ.
             </p>
+            <a href={WA} class="mt-3 inline-block rounded-full bg-forest-900 px-5 py-2.5 text-sm font-bold text-white">اطلب السعر على واتساب</a>
           </div>
 
           <div class="mt-4 flex flex-wrap gap-3">
