@@ -194,23 +194,27 @@ const paths = {
     </div>
   </section>
 
-  <!-- price on request -->
+  <!-- price per square metre -->
   <section data-reveal class="bg-ivory-50 pb-2 pt-10">
     <div class="mx-auto max-w-[1360px] px-5">
       <div class="rounded-2xl border border-gold-300 bg-white p-5 md:p-6">
         <div class="flex flex-wrap items-center justify-between gap-3">
-          <h2 class="text-lg font-extrabold text-forest-950 md:text-xl">السعر عند الطلب</h2>
-          <a href={WA} class="rounded-full bg-forest-900 px-5 py-2.5 text-[12px] font-bold text-white">اطلب السعر على واتساب</a>
+          <h2 class="text-lg font-extrabold text-forest-950 md:text-xl">السعر للمتر المربع</h2>
+          <a href={WA} class="rounded-full bg-forest-900 px-5 py-2.5 text-[12px] font-bold text-white">اسأل عن مقاسك على واتساب</a>
         </div>
-        <ul class="mt-4 grid gap-3 sm:grid-cols-3">
-          {tiers.map((x) => (
-            <li class="rounded-xl bg-ivory-100 px-4 py-3 ring-1 ring-stone-200">
-              <p class="text-[13px] font-bold text-forest-900">{x.t}</p>
-              <p class="mt-1 text-[12px] text-stone-600">السعر على المقاس</p>
-            </li>
-          ))}
+        <ul class="mt-4 grid gap-3 sm:grid-cols-2">
+          <li class="flex items-center justify-between gap-3 rounded-xl bg-ivory-100 px-4 py-3 ring-1 ring-stone-200">
+            <span class="text-[13px] font-bold text-forest-900">بطبقة السيلوفان (لامينيت)</span>
+            <span class="shrink-0 text-lg font-extrabold text-forest-950">280 <span class="text-[11px] font-semibold text-stone-600">جنيه / م²</span></span>
+          </li>
+          <li class="flex items-center justify-between gap-3 rounded-xl bg-ivory-100 px-4 py-3 ring-1 ring-stone-200">
+            <span class="text-[13px] font-bold text-forest-900">من غير الطبقة</span>
+            <span class="shrink-0 text-lg font-extrabold text-forest-950">220 <span class="text-[11px] font-semibold text-stone-600">جنيه / م²</span></span>
+          </li>
         </ul>
-        <p class="mt-3 text-[11px] leading-6 text-stone-600">السعر بيتحدد على المقاس ونوع الخامة، وبيتبعتلك على واتساب قبل أي تنفيذ.</p>
+        <p class="mt-3 text-[11px] leading-6 text-stone-600">الخامات المتاحة: {tiers.map((x) => x.t).join(' · ')}.</p>
+        <p class="text-[11px] leading-6 text-stone-600">التركيب منفصل عن سعر المتر.</p>
+        <p class="text-[11px] leading-6 text-stone-600">الشحن بيتحسب حسب المحافظة.</p>
       </div>
     </div>
   </section>

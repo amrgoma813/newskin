@@ -110,12 +110,21 @@ if (!d.tall && !hasMock('elevation') && thumbs.length < 2) {
           </dl>
 
           <div class="mt-4 rounded-xl border border-dashed border-gold-500 bg-ivory-100 p-4">
-            <p class="text-[12px] font-bold text-forest-900">السعر عند الطلب</p>
-            <p class="mt-1 text-xl font-extrabold text-forest-950">السعر بيتحدد على واتساب</p>
-            <p class="mt-1 text-[11px] leading-5 text-stone-600">
-              بنحسب السعر على المقاس والخامة اللي تختارها، وبنبعتهولك على واتساب قبل أي تنفيذ.
-            </p>
-            <a href={WA} class="mt-3 inline-block rounded-full bg-forest-900 px-5 py-2.5 text-sm font-bold text-white">اطلب السعر على واتساب</a>
+            <p class="text-[12px] font-bold text-forest-900">السعر للمتر المربع</p>
+            <ul class="mt-2 divide-y divide-stone-200 rounded-lg bg-white/70 px-3 ring-1 ring-stone-200">
+              <li class="flex items-center justify-between gap-3 py-2">
+                <span class="text-[13px] font-bold text-forest-900">بطبقة السيلوفان (لامينيت)</span>
+                <span class="shrink-0 text-[13px] font-extrabold text-forest-950">280 <span class="text-[10px] font-semibold text-stone-600">جنيه / م²</span></span>
+              </li>
+              <li class="flex items-center justify-between gap-3 py-2">
+                <span class="text-[13px] font-bold text-forest-900">من غير الطبقة</span>
+                <span class="shrink-0 text-[13px] font-extrabold text-forest-950">220 <span class="text-[10px] font-semibold text-stone-600">جنيه / م²</span></span>
+              </li>
+            </ul>
+            <p class="mt-2 text-[11px] leading-5 text-stone-600">التركيب منفصل عن سعر المتر.</p>
+            <p class="text-[11px] leading-5 text-stone-600">الشحن بيتحسب حسب المحافظة.</p>
+            {isPiece && <p class="mt-1 text-[11px] leading-5 text-stone-600">القطعة بتتحسب على مساحتها، والسعر النهائي بيتحدد على مقاسها على واتساب.</p>}
+            <a href={WA} class="mt-3 inline-block rounded-full bg-forest-900 px-5 py-2.5 text-sm font-bold text-white">اسأل عن مقاسك على واتساب</a>
           </div>
 
           <div class="mt-4 flex flex-wrap gap-3">
@@ -136,7 +145,7 @@ if (!d.tall && !hasMock('elevation') && thumbs.length < 2) {
             {isPiece && <li>· الخامة: {d.materials.join(' / ')}، بتتلزق وتتشال من غير تكسير.</li>}
             <li>· التصميم بيتظبط على مقاس المكان أو الجهاز.</li>
             <li>· بنبعتلك معاينة قبل التنفيذ.</li>
-            <li>· التركيب متاح حسب المكان.</li>
+            <li>· التركيب متاح حسب المكان، وبيتحسب لوحده.</li>
           </ul>
 
           <div class="mt-5 rounded-xl bg-white p-4 ring-1 ring-stone-200">
