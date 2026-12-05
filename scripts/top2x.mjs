@@ -1,0 +1,13 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch();
+const p = await b.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 });
+await p.goto('http://localhost:8813/index.html', { waitUntil: 'networkidle' });
+await p.evaluate(() => document.fonts.ready);
+await p.evaluate(() => document.querySelectorAll('[data-rv]').forEach(e => e.classList.add('in')));
+await p.addStyleTag({ content: '[data-rv]{transition:none !important;opacity:1 !important;transform:none !important}' });
+await p.evaluate(() => window.scrollTo(0, 0));
+await p.waitForTimeout(900);
+await p.screenshot({ path: 'previews/slice-desk-top-2x.png' });
+const reqs = await p.evaluate(() => performance.getEntriesByType('resource').map(r => r.name.split('/').pop()));
+console.log(JSON.stringify(reqs));
+await p.close(); await b.close();
