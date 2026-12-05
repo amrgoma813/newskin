@@ -17,7 +17,7 @@ const chips = ['الكل', ...Array.from(new Set(groups))];
 <Store title="مكتبة التصميمات - نيو سكين">
   <section data-reveal class="bg-ivory-50 py-10">
     <div class="mx-auto max-w-[1360px] px-5">
-      <nav class="text-[12px] text-stone-500"><a href="/store/">الرئيسية</a> / مكتبة التصميمات</nav>
+      <nav class="text-[12px] text-stone-600"><a href="/store/">الرئيسية</a> / مكتبة التصميمات</nav>
       <h1 class="mt-3 text-2xl font-extrabold text-forest-950 md:text-3xl">مكتبة التصميمات</h1>
       <p class="mt-2 text-sm text-stone-600">{designs.length} تصميم في {categories.length} أقسام، وكل قسم مقسم لمجموعات.</p>
 
@@ -27,7 +27,7 @@ const chips = ['الكل', ...Array.from(new Set(groups))];
             <a href={`/store/category/${c.slug}/`} class="flex h-full flex-col justify-between rounded-xl bg-white p-4 ring-1 ring-stone-200">
               <div>
                 <p class="text-base font-extrabold text-forest-950">{c.name}</p>
-                <p class="mt-1 text-[11px] leading-5 text-stone-500">{c.groupNames.join(' · ')}</p>
+                <p class="mt-1 text-[11px] leading-5 text-stone-600">{c.groupNames.join(' · ')}</p>
               </div>
               <p class="mt-3 text-[11px] font-bold text-forest-900">{c.count} تصميم</p>
             </a>
@@ -36,7 +36,10 @@ const chips = ['الكل', ...Array.from(new Set(groups))];
       </ul>
 
       <div class="mt-8 rounded-xl bg-white p-4 ring-1 ring-stone-200" dir="rtl">
-        <div id="search"></div>
+        <div id="search">
+          <input type="search" placeholder="ابحث في التصميمات (مثال: رخام، زهور، NS-MRB-0001)" aria-label="ابحث في التصميمات"
+                 class="w-full rounded-lg border border-stone-300 bg-white px-4 py-3 text-sm text-forest-950 placeholder:text-stone-600 focus:outline-none focus-visible:outline-2 focus-visible:outline-gold-500" />
+        </div>
       </div>
 
       <div class="mt-4 flex flex-wrap gap-2 text-[12px] font-bold" id="filters">
@@ -49,24 +52,28 @@ const chips = ['الكل', ...Array.from(new Set(groups))];
         {designs.map((d) => (
           <li data-use={d.group} class="w-[calc(50%-0.5rem)] sm:w-56">
             <a href={`/store/design/${d.code}/`} class="card-frame block overflow-hidden rounded-xl bg-white ring-1 ring-stone-200">
-              <img src={d.img} alt={d.title} class="aspect-square w-full object-cover" loading="lazy" />
+              <img src={d.img.replace(/\.jpg$/, '-card.webp')} alt={d.title} width="800" height="800" class="aspect-square w-full object-cover" loading="lazy" decoding="async" />
               <div class="px-3 py-3">
                 <p class="text-[13px] font-bold text-forest-950">{d.title}</p>
-                <p class="mt-0.5 text-[11px] text-stone-500">{d.use} · {d.group}</p>
-                <p class="mt-1 text-[10px] text-stone-400" dir="ltr">{d.code}</p>
+                <p class="mt-0.5 text-[11px] text-stone-600">{d.use} · {d.group}</p>
+                <p class="mt-1 text-[10px] text-stone-600" dir="ltr">{d.code}</p>
               </div>
             </a>
           </li>
         ))}
       </ul>
-      <p class="mt-5 text-center text-[11px] text-stone-500">الأسعار استرشادية من السوق المصري، والخامات والسعر النهائي بيتعتمدوا معاك قبل النشر.</p>
+      <p class="mt-5 text-center text-[11px] text-stone-600">الأسعار استرشادية من السوق المصري، والخامات والسعر النهائي بيتعتمدوا معاك قبل النشر.</p>
     </div>
   </section>
   <script>
-    const pf = document.createElement('script');
-    pf.src = '/pagefind/pagefind-ui.js';
-    pf.onload = () => {
-      new window.PagefindUI({
+    let pfLoaded = false;
+    const loadSearch = () => {
+      if (pfLoaded) return;
+      pfLoaded = true;
+      const pf = document.createElement('script');
+      pf.src = '/pagefind/pagefind-ui.js';
+      pf.onload = () => {
+        new window.PagefindUI({
         element: '#search',
         showSubResults: true,
         translations: {
@@ -75,10 +82,16 @@ const chips = ['الكل', ...Array.from(new Set(groups))];
           many_results: '[COUNT] نتيجة لـ [SEARCH_TERM]',
           one_result: 'نتيجة واحدة لـ [SEARCH_TERM]',
           searching: 'بيدوّر...',
-        },
-      });
+          },
+        });
+      };
+      document.body.appendChild(pf);
     };
-    document.body.appendChild(pf);
+    const searchBox = document.getElementById('search');
+    if (searchBox) {
+      searchBox.addEventListener('focusin', loadSearch, { once: true });
+      searchBox.addEventListener('pointerdown', loadSearch, { once: true });
+    }
 
     const btns = document.querySelectorAll('#filters button');
     const items = document.querySelectorAll('#grid li');

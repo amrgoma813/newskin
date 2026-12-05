@@ -48,11 +48,11 @@ const WA = orderLink(isPiece ? d.pieceSizes[0].label : 'حسب المقاس ال
 
       <div class="mt-5 grid gap-8 lg:grid-cols-[1.15fr_1fr]">
         <div>
-          <img src={d.img} alt={d.title} data-pagefind-meta="image[src]" class="w-full rounded-2xl ring-1 ring-stone-200" />
+          <img src={d.img.replace(/\.jpg$/, '-1500.webp')} alt={d.title} width="1500" height="1500" fetchpriority="high" data-pagefind-meta="image[src]" class="w-full rounded-2xl ring-1 ring-stone-200" />
           <div class="mt-3 grid grid-cols-3 gap-3">
             {[['wall','معاينة على الحائط'],['kitchen','معاينة على المطبخ'],['appliance','معاينة على الجهاز']].map(([k,t]) => (
               <div class="overflow-hidden rounded-lg ring-1 ring-stone-200">
-                <img src={`/img/mockups/${d.code}-${k}.jpg`} alt={`${d.title} — ${t}`} loading="lazy" class="aspect-[4/3] w-full object-cover" />
+                <img src={`/img/mockups/${d.code}-${k}.webp`} alt={`${d.title} — ${t}`} loading="lazy" class="aspect-[4/3] w-full object-cover" />
                 <p class="bg-white px-2 py-1 text-center text-[10px] text-stone-600">{t}</p>
               </div>
             ))}
@@ -66,22 +66,22 @@ const WA = orderLink(isPiece ? d.pieceSizes[0].label : 'حسب المقاس ال
 
           <dl class="mt-5 divide-y divide-stone-200 rounded-xl bg-white p-4 ring-1 ring-stone-200 text-sm">
             <div class="flex items-center justify-between py-2">
-              <dt class="text-stone-500">{isPiece ? 'المقاسات' : 'المقاسات'}</dt>
+              <dt class="text-stone-600">{isPiece ? 'المقاسات' : 'المقاسات'}</dt>
               <dd class="font-semibold text-forest-950">{isPiece ? d.pieceSizes.map((s) => s.label).join(' · ') + ' · أو حسب الطلب' : d.sizes.join(' · ')}</dd>
             </div>
             {isPiece && (
               <div class="flex items-center justify-between py-2">
-                <dt class="text-stone-500">مكان اللزق</dt>
+                <dt class="text-stone-600">مكان اللزق</dt>
                 <dd class="font-semibold text-forest-950">{d.placement}</dd>
               </div>
             )}
             <div class="flex items-center justify-between py-2">
-              <dt class="text-stone-500">الخامات المتاحة</dt>
+              <dt class="text-stone-600">الخامات المتاحة</dt>
               <dd class="font-semibold text-forest-950 text-left">{d.materials.join(' · ')}</dd>
             </div>
             <div class="flex items-center justify-between py-2">
-              <dt class="text-stone-500">وقت التنفيذ</dt>
-              <dd class="text-stone-400">بيتحدد بعد المقاسات</dd>
+              <dt class="text-stone-600">وقت التنفيذ</dt>
+              <dd class="text-stone-600">بيتحدد بعد المقاسات</dd>
             </div>
           </dl>
 
@@ -92,7 +92,7 @@ const WA = orderLink(isPiece ? d.pieceSizes[0].label : 'حسب المقاس ال
                 {pieceSizes.map((s) => (
                   <li class="flex items-center justify-between py-2">
                     <span class="text-[13px] font-bold text-forest-900">{s.label}</span>
-                    <span class="text-[13px] font-extrabold text-forest-950">من {s.lo} إلى {s.hi} <span class="text-[10px] font-semibold text-stone-500">جنيه</span></span>
+                    <span class="text-[13px] font-extrabold text-forest-950">من {s.lo} إلى {s.hi} <span class="text-[10px] font-semibold text-stone-600">جنيه</span></span>
                   </li>
                 ))}
                 <li class="flex items-center justify-between py-2">
@@ -101,7 +101,7 @@ const WA = orderLink(isPiece ? d.pieceSizes[0].label : 'حسب المقاس ال
                 </li>
               </ul>
             ) : (
-              <p class="mt-1 text-2xl font-extrabold text-forest-950">من {lo} إلى {hi} <span class="text-sm font-semibold text-stone-500">جنيه / م²</span></p>
+              <p class="mt-1 text-2xl font-extrabold text-forest-950">من {lo} إلى {hi} <span class="text-sm font-semibold text-stone-600">جنيه / م²</span></p>
             )}
             <p class="mt-1 text-[11px] leading-5 text-stone-600">
               {isPiece
@@ -122,7 +122,7 @@ const WA = orderLink(isPiece ? d.pieceSizes[0].label : 'حسب المقاس ال
             <a href="/store/custom/" class="rounded-full border border-forest-900/25 px-6 py-3 text-sm font-bold text-forest-900">صمّم نسخة مخصصة</a>
           </div>
 
-          <p class="mt-3 text-[11px] leading-5 text-stone-500">الطلب بيوصل على واتساب جاهز فيه كود التصميم والمقاس، وتكتب الاسم والموبايل والعنوان. مفيش دفع على الموقع.</p>
+          <p class="mt-3 text-[11px] leading-5 text-stone-600">الطلب بيوصل على واتساب جاهز فيه كود التصميم والمقاس، وتكتب الاسم والموبايل والعنوان. مفيش دفع على الموقع.</p>
           <ul class="mt-5 space-y-2 text-[12px] text-stone-600">
             {isPiece && <li>· {d.purpose}</li>}
             {isPiece && <li>· الخامة: {d.materials.join(' / ')}، بتتلزق وتتشال من غير تكسير.</li>}
@@ -138,10 +138,10 @@ const WA = orderLink(isPiece ? d.pieceSizes[0].label : 'حسب المقاس ال
         {related.map((x) => (
           <li>
             <a href={`/store/design/${x.code}/`} class="card-frame block overflow-hidden rounded-xl bg-white ring-1 ring-stone-200">
-              <img src={x.img} alt={x.title} class="aspect-square w-full object-cover" loading="lazy" />
+              <img src={x.img.replace(/\.jpg$/, '-card.webp')} alt={x.title} width="800" height="800" class="aspect-square w-full object-cover" loading="lazy" decoding="async" />
               <div class="px-3 py-2">
                 <p class="text-[12px] font-bold text-forest-950">{x.title}</p>
-                <p class="text-[10px] text-stone-400" dir="ltr">{x.code}</p>
+                <p class="text-[10px] text-stone-600" dir="ltr">{x.code}</p>
               </div>
             </a>
           </li>

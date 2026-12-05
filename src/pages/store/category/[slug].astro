@@ -20,14 +20,14 @@ const WA_SIZE = 'https://wa.me/201126734920?text=' + encodeURIComponent('عاي�
 <Store title={`${c.name} - نيو سكين`}>
   <section data-reveal class="bg-ivory-50 py-10">
     <div class="mx-auto max-w-[1360px] px-5">
-      <nav class="text-[12px] text-stone-500">
+      <nav class="text-[12px] text-stone-600">
         <a href="/store/">الرئيسية</a> / <a href="/store/category/">مكتبة التصميمات</a> / {c.name}
         <span class="mx-2 text-stone-300">·</span>
         <a href="/store/try/" class="font-bold text-forest-900 underline-offset-4 hover:underline">جرّب تصميم على صورة مكانك</a>
       </nav>
       <h1 class="mt-3 text-2xl font-extrabold text-forest-950 md:text-3xl">{c.name}</h1>
       <p class="mt-2 max-w-2xl text-sm leading-7 text-stone-600">{c.intro}</p>
-      <p class="mt-1 text-[12px] text-stone-500">{total} تصميم في {groups.length} مجموعة</p>
+      <p class="mt-1 text-[12px] text-stone-600">{total} تصميم في {groups.length} مجموعة</p>
 
       {groups.map((g) => (
         <section data-reveal class="mt-8 flex flex-wrap items-start gap-6 border-t border-stone-200 pt-6">
@@ -36,7 +36,7 @@ const WA_SIZE = 'https://wa.me/201126734920?text=' + encodeURIComponent('عاي�
               {g.name}
               <span class="absolute bottom-0 right-0 h-[2px] w-12 bg-gold-500"></span>
             </h2>
-            <p class="mt-1 text-[11px] font-semibold text-stone-500">{g.items.length} تصميم</p>
+            <p class="mt-1 text-[11px] font-semibold text-stone-600">{g.items.length} تصميم</p>
             <p class="mt-3 text-sm leading-7 text-stone-600">{g.desc}</p>
           </div>
 
@@ -44,13 +44,13 @@ const WA_SIZE = 'https://wa.me/201126734920?text=' + encodeURIComponent('عاي�
             {g.items.map((d) => (
               <li class="w-[calc(50%-0.5rem)] sm:w-48">
                 <a href={`/store/design/${d.code}/`} class="card-frame block overflow-hidden rounded-xl bg-white ring-1 ring-stone-200">
-                  <img src={d.img} alt={d.title} class="aspect-square w-full object-cover" loading="lazy" />
+                  <img src={d.img.replace(/\.jpg$/, '-card.webp')} alt={d.title} width="800" height="800" class="aspect-square w-full object-cover" loading="lazy" decoding="async" />
                   <div class="px-3 py-3">
                     <p class="text-[13px] font-bold text-forest-950">{d.title}</p>
-                    <p class="mt-0.5 text-[11px] text-stone-500">
+                    <p class="mt-0.5 text-[11px] text-stone-600">
                       {d.kind === 'piece' ? `${d.placement} · 80×50 أو 55×50 سم` : `${d.group} · ${d.style}`}
                     </p>
-                    <p class="mt-1 text-[10px] text-stone-400" dir="ltr">{d.code}</p>
+                    <p class="mt-1 text-[10px] text-stone-600" dir="ltr">{d.code}</p>
                   </div>
                 </a>
               </li>

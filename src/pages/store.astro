@@ -232,7 +232,7 @@ const paths = {
         {designs.map((d) => (
           <li class="card-frame relative overflow-hidden rounded-xl bg-white ring-1 ring-stone-200">
             <a href={`/store/design/${d.code}/`}>
-            <img src={d.img} alt="" class="aspect-square w-full object-cover" />
+            <img src={d.img.replace(/\.jpg$/, '-card.webp')} alt="" width="800" height="800" class="aspect-square w-full object-cover" loading="lazy" decoding="async" />
             <div class="px-3 py-2">
               <p class="text-[12px] font-bold text-forest-950">{d.t}</p>
               <p class="text-[10px] text-stone-500" dir="ltr">{d.code}</p>
@@ -247,7 +247,7 @@ const paths = {
 
   <!-- bottom cta -->
   <section data-reveal class="relative overflow-hidden bg-forest-900">
-    <img src="/img/designs/arabesque.jpg" alt="" class="absolute inset-0 h-full w-full object-cover opacity-30" /><div class="absolute inset-0 bg-forest-950/45"></div>
+    <img src="/img/designs/arabesque-card.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover opacity-30" /><div class="absolute inset-0 bg-forest-950/45"></div>
     <div class="relative mx-auto flex max-w-[1360px] flex-col items-center gap-4 px-5 py-10 text-center md:flex-row md:justify-between md:text-right">
       <div>
         <h2 class="text-xl font-extrabold text-white md:text-2xl">جاهز لتجديد مساحتك؟</h2>
