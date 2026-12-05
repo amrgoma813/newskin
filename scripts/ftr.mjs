@@ -1,0 +1,11 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch();
+const p = await b.newPage({ viewport: { width: 1440, height: 1000 }, deviceScaleFactor: 3 });
+await p.goto('http://localhost:8811/home-stage2.html', { waitUntil: 'networkidle' });
+await p.evaluate(() => document.querySelectorAll('[data-rv]').forEach(e => e.classList.add('in')));
+await p.addStyleTag({ content: '[data-rv]{transition:none !important}' });
+await p.waitForTimeout(300);
+const c = await p.evaluate(() => ({ brand: getComputedStyle(document.querySelector('.ftr-brand p')).color, link: getComputedStyle(document.querySelector('.ftr-col a')).color }));
+await p.locator('.ftr').screenshot({ path: 'previews/footer-final.png' });
+console.log(JSON.stringify(c));
+await p.close(); await b.close();
