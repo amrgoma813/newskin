@@ -1,6 +1,9 @@
-"""Mockup for the stove splashback piece: the panel installed on the wall
-behind the burners, flush, its bottom edge disappearing behind the range, width
-matching the stove opening, no shadow and no border.
+"""Splashback preview: the true tile as a panel installed behind the burners.
+
+Panel geometry: 80 x 50 cm, centred on the stove, width taken from the stove
+opening, bottom edge dead on the worktop line. No border, no drop shadow; the
+panel takes the wall's own light and a soft contact shadow where it meets the
+counter, which is what stops it reading as a pasted rectangle.
 """
 import os
 import numpy as np
@@ -10,43 +13,55 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'public/img/mockups')
 ROOM = '/downloads/room-stove2.png'
 ART = os.path.join(ROOT, 'public/img/designs/kit-stove-lemon.jpg')
-UNIT_CM = 60.0
-PIECE_CM = 80.0
+PIECE_CM = (80.0, 50.0)
 
 R = Image.open(ROOM).convert('RGB')
 W, H = R.size
-base = np.asarray(R).astype(np.float32)
+a = np.asarray(R).astype(np.float32)
 
-x0, x1 = int(W * 0.235), int(W * 0.775)      # stove opening
+# worktop line: the wall/worktop junction, measured away from the stove
+col = a[:, int(W * 0.13)].mean(axis=1)
+d = np.abs(np.diff(col))
+y1 = int(np.argmax(d[int(H * 0.55):int(H * 0.85)])) + int(H * 0.55) + 1
+
+# stove opening: the dark grates in the band just above the worktop
+band = a[y1 - 90:y1 - 10].mean(axis=2)
+dark = band.min(axis=0) < 90
+xs = np.where(dark)[0]
+x0, x1 = (int(xs.min()), int(xs.max())) if xs.size else (0, 0)
+if (x1 - x0) < W * 0.3:                      # guard against a stray dark column
+    x0, x1 = int(W * 0.235), int(W * 0.775)
+
 bw = x1 - x0
-bh = int(round(bw / (PIECE_CM / 50.0)))       # 80 x 50 cm piece keeps its ratio
-y1 = int(H * 0.672)                            # counter line behind the range
+bh = int(round(bw * PIECE_CM[1] / PIECE_CM[0]))
 y0 = y1 - bh
 
 art = Image.open(ART).convert('RGB')
 aw, ah = art.size
-reps = PIECE_CM / UNIT_CM
+reps = PIECE_CM[0] / 60.0                     # one repeat unit = 60 cm
 uw = bw / reps
 uh = uw * ah / aw
-unit = art.resize((max(1, int(round(uw))), max(1, int(round(uh)))), Image.LANCZOS)
-uw_px, uh_px = unit.size
-rows = int(np.ceil(bh / uh_px))
-cols = int(np.ceil(bw / uw_px))
-patch = np.tile(np.asarray(unit, dtype=np.float32), (rows, cols, 1))[:bh, :bw]
+unit = np.asarray(art.resize((max(1, int(round(uw))), max(1, int(round(uh)))), Image.LANCZOS), dtype=np.float32)
+rows = int(np.ceil(bh / unit.shape[0]))
+cols = int(np.ceil(bw / unit.shape[1]))
+patch = np.tile(unit, (rows, cols, 1))[:bh, :bw]
 
-light = base[y0:y1, x0:x1].mean(axis=2)[..., None] / 255.0
-patch *= (0.84 + 0.32 * light)
-# match the wall around the piece so the panel reads flush, not pasted on
-wall_mean = float(base[max(0, y0 - 40):y0, x0:x1].mean())
-piece_mean = float(patch.mean())
-if piece_mean > 1:
-    patch *= min(1.06, wall_mean / piece_mean)
-# the wall darkens slightly toward the worktop shadow line
-patch *= np.linspace(1.0, 0.94, bh, dtype=np.float32)[:, None, None]
+# the wall's own light, so the panel sits in the room
+lum = np.asarray(R.convert('L').filter(ImageFilter.GaussianBlur(22)), dtype=np.float32)[y0:y1, x0:x1]
+light = np.clip(lum / max(1.0, float(lum.mean())), 0.85, 1.12)
+patch *= light[..., None]
 
-out = base.copy()
+# a paper edge catches a hairline of shadow, and the counter throws a contact
+# shadow across the bottom of the panel
+patch[:2] *= 0.94
+patch[:, :2] *= 0.96
+patch[:, -2:] *= 0.96
+k = 10
+patch[-k:] *= np.linspace(1.0, 0.86, k, dtype=np.float32)[:, None, None]
+
+out = a.copy()
 out[y0:y1, x0:x1] = patch
 img = Image.fromarray(np.clip(out, 0, 255).astype(np.uint8))
-img.save(os.path.join(OUT, 'NS-KIT-0006-stove.jpg'), 'JPEG', quality=88, optimize=True, progressive=True)
+img.save(os.path.join(OUT, 'NS-KIT-0006-stove.jpg'), 'JPEG', quality=90, optimize=True, progressive=True)
 img.save(os.path.join(OUT, 'NS-KIT-0006-stove.webp'), 'WEBP', quality=82, method=6)
-print('piece box', (x0, y0, x1, y1), 'ratio', round(bw / bh, 3), img.size)
+print('worktop line', y1, 'stove opening', x0, x1, 'panel', (x0, y0, x1, y1), 'ratio', round(bw / bh, 3))
