@@ -61,13 +61,14 @@ if (!d.tall && thumbs.length < 2) {
 
       <div class="mt-5 grid gap-8 lg:grid-cols-[1.15fr_1fr]">
         <div>
-          <img src={d.img.replace(/\.jpg$/, '-1500.webp')} alt={d.title} width={d.tall ? '1000' : '1500'} height="1500" fetchpriority="high" data-pagefind-meta="image[src]" class="w-full rounded-2xl ring-1 ring-stone-200" />
-          {d.tall ? (
-            <figure class="mt-3 overflow-hidden rounded-lg ring-1 ring-stone-200">
-              <img src={`/img/mockups/${d.code}-wall.webp`} alt={`${d.title} — على حائط غرفة`} loading="lazy" width="1024" height="1536" class="w-full" />
+          {d.tall && (
+            <figure class="overflow-hidden rounded-lg ring-1 ring-stone-200">
+              <img src={`/img/mockups/${d.code}-wall.webp`} alt={`${d.title} — على حائط غرفة`} width="1024" height="1536" fetchpriority="high" class="w-full" />
               <figcaption class="bg-white px-2 py-1.5 text-center text-[11px] text-stone-600">المشهد كامل على حائط غرفة حقيقية</figcaption>
             </figure>
-          ) : (
+          )}
+          <img src={d.img.replace(/\.jpg$/, '-1500.webp')} alt={d.title} width={d.tall ? '1000' : '1500'} height="1500" data-pagefind-meta="image[src]" class={`w-full rounded-2xl ring-1 ring-stone-200${d.tall ? ' mt-3' : ''}`} />
+          {!d.tall && (
             <div class={`mt-3 grid gap-3 ${thumbs.length === 2 ? 'grid-cols-2' : 'grid-cols-3'}`}>
               {thumbs.map(([k, t]) => (
                 <div class="overflow-hidden rounded-lg ring-1 ring-stone-200">
