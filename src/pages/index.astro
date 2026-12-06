@@ -12,6 +12,21 @@ const desc = 'نيو سكين: تصميمات ورق حائط وفينيل بأ�
 <meta name="theme-color" content="#0b2417">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="canonical" href="https://newskin.eg/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="نيو سكين NewSkin">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:url" content="https://newskin.eg/">
+<meta property="og:title" content={title}>
+<meta property="og:description" content={desc}>
+<meta property="og:image" content="https://newskin.eg/img/og-home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="نيو سكين - نجدد شكل بيتك من غير تكسير">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content={title}>
+<meta name="twitter:description" content={desc}>
+<meta name="twitter:image" content="https://newskin.eg/img/og-home.jpg">
 <style is:inline>
 @font-face{font-family:Tajawal;font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/tajawal-400-arabic.woff2)format("woff2")}
 @font-face{font-family:Tajawal;font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/tajawal-500-arabic.woff2)format("woff2")}
@@ -44,9 +59,6 @@ nav{display:flex;align-items:center;gap:18px;font-size:13.5px;font-weight:700;co
 nav a{padding:6px 0;position:relative}
 nav a.on{color:var(--green)}
 nav a.on:after{content:"";position:absolute;inset-inline:0;bottom:-4px;height:2px;background:var(--gold)}
-.search{margin-inline-start:auto;display:flex;align-items:center;gap:9px;background:#f2eee1;border:1px solid rgba(16,37,26,.12);border-radius:999px;padding:10px 16px;min-width:230px;max-width:300px;flex:1 1 auto}
-.search input{border:0;background:transparent;font-family:inherit;font-size:13.5px;color:var(--ink);width:100%;outline:none}
-.search svg{width:17px;height:17px;flex:none;stroke:#5c6b60}
 .phone-pill{display:inline-flex;align-items:center;gap:8px;background:var(--forest);color:#fff;border-radius:999px;padding:12px 17px;font-size:13px;font-weight:800;white-space:nowrap;flex:none}
 .phone-pill svg{width:16px;height:16px;stroke:var(--gold-l)}
 .burger{display:none}
@@ -80,7 +92,7 @@ nav a.on:after{content:"";position:absolute;inset-inline:0;bottom:-4px;height:2p
 
 /* places */
 .places{padding:66px 0 20px;background:var(--paper)}
-.grid6{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.grid6{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .tile{position:relative;display:block;border-radius:16px;overflow:hidden;aspect-ratio:3/4;background:#e9e4d5}
 .tile img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
 .tile:hover img{transform:scale(1.05)}
@@ -165,11 +177,10 @@ footer .about{margin-top:14px;font-size:12.5px;line-height:1.9;color:#a9bdb0;max
 
 @media (max-width:1100px){
 .wrap{padding:0 26px}
-.grid6{grid-template-columns:repeat(3,1fr)}
+.grid6{grid-template-columns:repeat(2,1fr)}
 .grid6d{grid-template-columns:repeat(3,1fr)}
 .twogrid{grid-template-columns:1fr}
 .studio{grid-template-columns:1fr}
-.search{min-width:200px}
 nav{gap:16px;font-size:13.5px}
 .head h2{font-size:34px}
 .hero h1{font-size:68px}
@@ -179,9 +190,9 @@ nav{gap:16px;font-size:13.5px}
 .wrap{padding:0 18px}
 .bar{height:68px;gap:12px}
 .lock{height:36px}
-nav,.search,.phone-pill{display:none}
-.burger{display:grid;gap:5px;margin-inline-start:auto;width:34px}
-.burger i{display:block;height:2px;background:#1d3a2a;border-radius:2px}
+nav,.phone-pill,.wa-pill{display:none}
+.burger{display:grid;place-items:center;gap:5px;width:44px;height:44px;background:none;border:0;padding:0;cursor:pointer}
+.burger i{display:block;width:22px;height:2px;background:#1d3a2a;border-radius:2px}
 .slides{height:560px}
 .slide:after{background:linear-gradient(to top,rgba(6,26,15,.97) 12%,rgba(6,26,15,.9) 48%,rgba(6,26,15,.76) 72%,rgba(6,26,15,.56) 90%,rgba(6,26,15,.46) 100%)}
 .slide img{filter:brightness(.86)}
@@ -219,13 +230,36 @@ nav,.search,.phone-pill{display:none}
 footer .lock{height:46px}
 .legal{flex-direction:column;gap:6px}
 }
+
+/* contact actions + mobile nav */
+.phone-pill{margin-inline-start:auto}
+.wa-pill{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:999px;background:var(--forest);flex:none}
+.wa-pill svg{width:19px;height:19px;stroke:var(--gold-l)}
+.mnav{display:none}
+footer .wa-link{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:760px){
+.mnav{display:block;position:absolute;inset-inline:0;top:100%;background:#fffdf7;border-bottom:1px solid rgba(201,162,39,.32);box-shadow:0 22px 34px -22px rgba(6,26,15,.55);padding:6px 18px 12px}
+.mnav[hidden]{display:none}
+.mnav a{display:flex;align-items:center;min-height:48px;font-size:15px;font-weight:800;color:#1d3a2a;border-bottom:1px solid rgba(16,37,26,.08)}
+.mnav a:last-child{border-bottom:0}
+.mnav .mnav-call{color:var(--green);gap:9px}
+.mnav .mnav-call svg{width:18px;height:18px;stroke:var(--green)}
+footer ul{gap:0}
+footer ul a{display:inline-flex;align-items:center;min-height:44px}
+.head .more,.studio-act .more{display:inline-flex;align-items:center;min-height:44px}
+.dots{gap:0}
+.dots i{width:26px;height:44px;background:transparent;position:relative;border-radius:0}
+.dots i::after{content:"";position:absolute;top:50%;left:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:rgba(250,246,236,.45)}
+.dots i.on{width:26px;background:transparent}
+.dots i.on::after{width:22px;background:var(--gold);border-radius:999px;margin:-4.5px 0 0 -11px}
+}
 </style>
 </head>
 <body>
 
 <header class="hdr">
   <div class="wrap bar">
-    <a href="/"><img class="lock" src="/brand/lockup-cream.png" alt="نيو سكين NewSkin"></a>
+    <a href="/"><img class="lock" src="/brand/lockup-cream.webp" alt="نيو سكين NewSkin" width="320" height="109" fetchpriority="high"></a>
     <nav>
       <a class="on" href="/">الرئيسية</a>
       <a href="/store/category/">التصميمات</a>
@@ -233,23 +267,29 @@ footer .lock{height:46px}
       <a href="/store/try/">جرّب على صورتك</a>
       <a href="#latest">أحدث التصميمات</a>
     </nav>
-    <label class="search">
-      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.3-4.3"></path></svg>
-      <input type="search" placeholder="ابحث عن تصميم أو خدمة" aria-label="بحث">
-    </label>
-    <a class="phone-pill" href="https://wa.me/201126734920">
-      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1-4.2A8 8 0 1 1 20 12z"></path></svg>
+    <a class="phone-pill" href="tel:+201126734920">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.4 3.5h3.1l1.4 3.9-2 1.4a12.4 12.4 0 0 0 6.3 6.3l1.4-2 3.9 1.4v3.1a2 2 0 0 1-2.2 2A17.2 17.2 0 0 1 4.4 5.7a2 2 0 0 1 2-2.2z"></path></svg>
       <span dir="ltr">01126734920</span>
     </a>
-    <span class="burger"><i></i><i></i><i></i></span>
+    <a class="wa-pill" href="https://wa.me/201126734920?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A7%D9%84%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1%20%D9%88%D8%A7%D9%84%D9%85%D9%82%D8%A7%D8%B3%D8%A7%D8%AA." aria-label="واتساب" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1-4.2A8 8 0 1 1 20 12z"></path><path d="M9.2 9.6a4.6 4.6 0 0 0 5.2 5.2"></path></svg>
+    </a>
+    <button class="burger" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="mnav"><i></i><i></i><i></i></button>
   </div>
-</header>
+<nav class="mnav" id="mnav" hidden aria-label="القائمة">
+  <a href="/">الرئيسية</a>
+  <a href="/store/category/">التصميمات</a>
+  <a href="/store/custom/">صمّم بنفسك</a>
+  <a href="/store/try/">جرّب على صورتك</a>
+  <a href="#latest">أحدث التصميمات</a>
+  <a class="mnav-call" href="tel:+201126734920"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.4 3.5h3.1l1.4 3.9-2 1.4a12.4 12.4 0 0 0 6.3 6.3l1.4-2 3.9 1.4v3.1a2 2 0 0 1-2.2 2A17.2 17.2 0 0 1 4.4 5.7a2 2 0 0 1 2-2.2z"></path></svg><span dir="ltr">01126734920</span></a>
+</nav></header>
 
 <section class="hero" data-carousel>
   <div class="slides">
-    <div class="slide on"><img src="/img/hero-kitchen.jpg" alt="مطبخ حديث بدواليب خشب وجزيرة رخام" width="1880" height="1005"></div>
-    <div class="slide"><img src="/img/places/murals.jpg" alt="صالون بجدارية ذهبية على الحيطة" width="1600" height="1200"></div>
-    <div class="slide"><img src="/img/places/kids.jpg" alt="غرفة أطفال بورق حائط نباتي" width="1600" height="1200"></div>
+    <div class="slide on"><img src="/img/hero-kitchen.webp" alt="مطبخ حديث بدواليب خشب وجزيرة رخام" width="1880" height="1005" fetchpriority="high"></div>
+    <div class="slide"><img loading="lazy" decoding="async" src="/img/places/murals.webp" alt="صالون بجدارية ذهبية على الحيطة" width="800" height="640"></div>
+    <div class="slide"><img src="/img/hero-kids.webp" alt="غرفة أطفال بورق حائط نباتي" width="1600" height="670"></div>
   </div>
   <div class="hero-copy">
     <div class="wrap" style="width:100%">
@@ -282,28 +322,20 @@ footer .lock{height:46px}
     </div>
     <div class="grid6">
       <a class="tile" href="/store/category/kitchens/" data-rv>
-        <img src="/img/places/kitchens.jpg" alt="مطبخ بدواليب خشب" width="1600" height="1200">
+        <img loading="lazy" decoding="async" src="/img/places/kitchens.webp" alt="مطبخ بدواليب خشب" width="1600" height="1200">
         <span class="cap"><b>المطابخ</b><i><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></span>
       </a>
       <a class="tile" href="/store/category/walls/" data-rv>
-        <img src="/img/places/walls.jpg" alt="حيطة عليها ورق حائط بنقشة" width="1600" height="1200">
+        <img loading="lazy" decoding="async" src="/img/places/walls.webp" alt="حيطة عليها ورق حائط بنقشة" width="1600" height="1200">
         <span class="cap"><b>الجدران</b><i><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></span>
       </a>
       <a class="tile" href="/store/category/murals/" data-rv>
-        <img src="/img/places/murals.jpg" alt="صالون بجدارية ذهبية" width="1600" height="1200" style="object-position:100% 50%">
+        <img loading="lazy" decoding="async" src="/img/places/murals.webp" alt="صالون بجدارية ذهبية" width="1600" height="1200" style="object-position:100% 50%">
         <span class="cap"><b>الجداريات</b><i><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></span>
       </a>
       <a class="tile" href="/store/category/kids/" data-rv>
-        <img src="/img/places/kids.jpg" alt="غرفة أطفال بورق حائط نباتي" width="1600" height="1200">
+        <img src="/img/hero-kids.webp" alt="غرفة أطفال بورق حائط نباتي" width="1600" height="670">
         <span class="cap"><b>غرف الأطفال</b><i><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></span>
-      </a>
-      <a class="tile" href="/store/category/" data-rv>
-        <img src="/img/places/appliances.jpg" alt="مطبخ بأجهزة ستانلس" width="1600" height="1200">
-        <span class="cap"><b>الأجهزة</b><i><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></span>
-      </a>
-      <a class="tile" href="/store/category/" data-rv>
-        <img src="/img/studio.jpg" alt="أوضة معيشة فيها كنبة وكراسي وطربيزة" width="1320" height="880">
-        <span class="cap"><b>الأثاث</b><i><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></span>
       </a>
     </div>
   </div>
@@ -330,7 +362,7 @@ footer .lock{height:46px}
             <span style="background:#c9a227"></span><span style="background:#0b2417"></span><span style="background:#faf6ec"></span><span style="background:#8c6a4a"></span><span style="background:#2b6b4f"></span>
           </div>
         </div>
-        <div class="studio-photo"><img src="/img/places/walls.jpg" alt="حيطة عليها ورق حائط بنقشة" width="1600" height="1200"></div>
+        <div class="studio-photo"><img loading="lazy" decoding="async" src="/img/places/walls.webp" alt="حيطة عليها ورق حائط بنقشة" width="1600" height="1200"></div>
       </div>
 
       {/* The قبل/بعد block is parked, not deleted. Its CSS (.ba, .ba-after, .ba-line, .ba-grip, .ba-tag, .ba-range) and the [data-ba] script stay in this file, unused, until Amr names a genuine matched pair. Do not put stock or unpaired photos back in it. */}
@@ -360,25 +392,25 @@ footer .lock{height:46px}
       <a class="more" href="/store/category/">كل التصميمات</a>
     </div>
     <div class="grid6d">
-      <a class="dcard" href="/store/category/"><img src="/img/designs/emerald-damask-card-400.webp" alt="دامسك زمردي" width="400" height="400"><span class="meta"><b>دامسك زمردي</b><span>NS-ARB-0002</span></span></a>
-      <a class="dcard" href="/store/category/"><img src="/img/designs/gold-geo-card-400.webp" alt="هندسي ذهبي" width="400" height="400"><span class="meta"><b>هندسي ذهبي</b><span>NS-GEO-0001</span></span></a>
-      <a class="dcard" href="/store/category/"><img src="/img/designs/marble-cream-card-400.webp" alt="رخام كريمي" width="400" height="400"><span class="meta"><b>رخام كريمي</b><span>NS-MRB-0001</span></span></a>
-      <a class="dcard" href="/store/category/"><img src="/img/designs/floral-ivory-card-400.webp" alt="زهور عاجية" width="400" height="400"><span class="meta"><b>زهور عاجية</b><span>NS-FLR-0001</span></span></a>
-      <a class="dcard" href="/store/category/"><img src="/img/designs/terrazzo-card-400.webp" alt="تيرازو فاتح" width="400" height="400"><span class="meta"><b>تيرازو فاتح</b><span>NS-TRZ-0001</span></span></a>
-      <a class="dcard" href="/store/category/"><img src="/img/designs/arabesque-card-400.webp" alt="أرابيسك داكن" width="400" height="400"><span class="meta"><b>أرابيسك داكن</b><span>NS-ARB-0001</span></span></a>
+      <a class="dcard" href="/store/design/NS-ARB-0002/"><img loading="lazy" decoding="async" src="/img/designs/emerald-damask-card-400.webp" alt="دامسك زمردي" width="400" height="400"><span class="meta"><b>دامسك زمردي</b><span>NS-ARB-0002</span></span></a>
+      <a class="dcard" href="/store/design/NS-GEO-0001/"><img loading="lazy" decoding="async" src="/img/designs/gold-geo-card-400.webp" alt="هندسي ذهبي" width="400" height="400"><span class="meta"><b>هندسي ذهبي</b><span>NS-GEO-0001</span></span></a>
+      <a class="dcard" href="/store/design/NS-MRB-0001/"><img loading="lazy" decoding="async" src="/img/designs/marble-cream-card-400.webp" alt="رخام كريمي" width="400" height="400"><span class="meta"><b>رخام كريمي</b><span>NS-MRB-0001</span></span></a>
+      <a class="dcard" href="/store/design/NS-FLR-0001/"><img loading="lazy" decoding="async" src="/img/designs/floral-ivory-card-400.webp" alt="زهور عاجية" width="400" height="400"><span class="meta"><b>زهور عاجية</b><span>NS-FLR-0001</span></span></a>
+      <a class="dcard" href="/store/design/NS-TRZ-0001/"><img loading="lazy" decoding="async" src="/img/designs/terrazzo-card-400.webp" alt="تيرازو فاتح" width="400" height="400"><span class="meta"><b>تيرازو فاتح</b><span>NS-TRZ-0001</span></span></a>
+      <a class="dcard" href="/store/design/NS-ARB-0001/"><img loading="lazy" decoding="async" src="/img/designs/arabesque-card-400.webp" alt="أرابيسك داكن" width="400" height="400"><span class="meta"><b>أرابيسك داكن</b><span>NS-ARB-0001</span></span></a>
     </div>
     <p class="micro">الخامات والأسعار بتظهر بعد اختيار التصميم والمقاس.</p>
   </div>
 </section>
 
 <section class="close">
-  <div class="bg"><img src="/img/kitchen-work.jpg" alt="" width="1313" height="875"></div>
+  <div class="bg"><img loading="lazy" decoding="async" src="/img/kitchen-work.webp" alt="" width="1200" height="800"></div>
   <div class="wrap inner">
     <div>
       <h2>جاهز لتجديد مساحتك؟</h2>
       <p>ابعت مقاساتك وصورة المكان على واتساب. هنرد عليك بالتصميم والسعر قبل أي تنفيذ.</p>
     </div>
-    <a class="call" href="https://wa.me/201126734920">
+    <a class="call" href="https://wa.me/201126734920?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A7%D9%84%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1%20%D9%88%D8%A7%D9%84%D9%85%D9%82%D8%A7%D8%B3%D8%A7%D8%AA." target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1-4.2A8 8 0 1 1 20 12z"></path></svg>
       <span dir="ltr">01126734920</span>
     </a>
@@ -389,7 +421,7 @@ footer .lock{height:46px}
   <div class="wrap">
     <div class="fgrid">
       <div>
-        <img class="lock" src="/brand/footer-lockup-cream.png" alt="نيو سكين NewSkin">
+        <img class="lock" loading="lazy" decoding="async" src="/brand/footer-lockup-cream.webp" alt="نيو سكين NewSkin" width="520" height="178">
         <p class="about">تحديد الأسطح والتصميم من غير تكسير. تصميم وتنفيذ وتركيب في دمياط.</p>
       </div>
       <div>
@@ -412,7 +444,8 @@ footer .lock{height:46px}
       <div>
         <h4>تواصل</h4>
         <ul>
-          <li><a href="https://wa.me/201126734920" dir="ltr">01126734920</a></li>
+          <li><a href="tel:+201126734920" dir="ltr">01126734920</a></li>
+          <li><a class="wa-link" href="https://wa.me/201126734920?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A7%D9%84%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1%20%D9%88%D8%A7%D9%84%D9%85%D9%82%D8%A7%D8%B3%D8%A7%D8%AA." target="_blank" rel="noopener">واتساب</a></li>
           <li>دمياط · مصر</li>
         </ul>
       </div>
@@ -426,6 +459,15 @@ footer .lock{height:46px}
 
 <script is:inline>
 document.documentElement.classList.add('js');
+const burger=document.querySelector('.burger'),mnav=document.getElementById('mnav');
+if(burger&&mnav){
+  const set=(o)=>{mnav.hidden=!o;burger.setAttribute('aria-expanded',o?'true':'false');};
+  burger.addEventListener('click',()=>set(mnav.hidden));
+  mnav.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!mnav.hidden){set(false);burger.focus()}});
+  window.addEventListener('resize',()=>{if(window.innerWidth>760&&!mnav.hidden)set(false)});
+}
+
 // reveal
 const rvEls=[...document.querySelectorAll('[data-rv]')];
 rvEls.forEach((el,i)=>{el.style.transitionDelay=(Math.min(i,6)*40)+'ms'});
