@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نيو سكين - تجديد الأسطح بدون تكسير</title>
+<style>
+@font-face{font-family:Tajawal;font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/tajawal-400-arabic.woff2)format("woff2")}
+@font-face{font-family:Tajawal;font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/tajawal-500-arabic.woff2)format("woff2")}
+@font-face{font-family:Tajawal;font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/tajawal-700-arabic.woff2)format("woff2")}
+@font-face{font-family:Tajawal;font-style:normal;font-weight:800;font-display:swap;src:url(/fonts/tajawal-800-arabic.woff2)format("woff2")}
+@font-face{font-family:'Amiri';font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/amiri-700-arabic.woff2)format("woff2")}
+:root{
+--forest:#0b2417;--deep:#061a0f;--cream:#faf6ec;--paper:#fffdf7;--gold:#c9a227;--gold-l:#e8c65a;
+--green:#0b7a44;--ink:#10251a;--body:#4b4e48;--line:rgba(16,37,26,.12);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Tajawal,system-ui,sans-serif;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{margin:0;font-family:'Amiri',serif;font-weight:700;letter-spacing:0}
+p{margin:0}
+.wrap{max-width:1360px;margin:0 auto;padding:0 40px}
+.eyebrow{font-size:12.5px;font-weight:800;letter-spacing:.16em;color:var(--green)}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:26px}
+.head h2{font-size:52px;line-height:1.28}
+.head .rule{display:block;width:64px;height:2px;background:var(--gold);margin-top:14px}
+.head .more{font-size:14px;font-weight:800;color:var(--green);border-bottom:1px solid rgba(11,122,68,.35);padding-bottom:3px;white-space:nowrap}
+
+/* header */
+.hdr{position:sticky;top:0;z-index:40;background:rgba(255,253,247,.96);backdrop-filter:blur(10px);border-bottom:1px solid rgba(201,162,39,.32)}
+.bar{display:flex;align-items:center;gap:18px;height:84px}
+.lock{height:44px;width:auto;flex:none}
+nav{display:flex;align-items:center;gap:18px;font-size:13.5px;font-weight:700;color:#1d3a2a;flex:none}
+nav a{padding:6px 0;position:relative}
+nav a.on{color:var(--green)}
+nav a.on:after{content:"";position:absolute;inset-inline:0;bottom:-4px;height:2px;background:var(--gold)}
+.search{margin-inline-start:auto;display:flex;align-items:center;gap:9px;background:#f2eee1;border:1px solid rgba(16,37,26,.12);border-radius:999px;padding:10px 16px;min-width:230px;max-width:300px;flex:1 1 auto}
+.search input{border:0;background:transparent;font-family:inherit;font-size:13.5px;color:var(--ink);width:100%;outline:none}
+.search svg{width:17px;height:17px;flex:none;stroke:#5c6b60}
+.phone-pill{display:inline-flex;align-items:center;gap:8px;background:var(--forest);color:#fff;border-radius:999px;padding:12px 17px;font-size:13px;font-weight:800;white-space:nowrap;flex:none}
+.phone-pill svg{width:16px;height:16px;stroke:var(--gold-l)}
+.burger{display:none}
+
+/* hero */
+.hero{position:relative;isolation:isolate;overflow:hidden;background:var(--deep)}
+.slides{position:relative;height:600px}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity .8s ease}
+.slide.on{opacity:1}
+.slide img{width:100%;height:100%;object-fit:cover}
+.slide:after{content:"";position:absolute;inset:0;background:linear-gradient(to left,rgba(6,26,15,.96) 0%,rgba(6,26,15,.9) 30%,rgba(6,26,15,.55) 52%,rgba(6,26,15,.12) 78%,rgba(6,26,15,.02) 100%)}
+.hero-copy{position:absolute;inset:0;display:flex;align-items:center;z-index:2}
+.hero-copy .wrap{padding:0 60px}
+.hero-copy .inner{max-width:620px;margin:0}
+.hero .kicker{display:flex;align-items:center;gap:10px;margin:0 0 22px;font-size:12.5px;font-weight:800;letter-spacing:.18em;color:#f2d98a}
+.hero .kicker span{width:26px;height:1px;background:var(--gold);display:block}
+.hero h1{color:#fffdf7;font-size:104px;line-height:1.02}
+.hero h1 em{display:block;font-style:normal;margin-top:16px;font-size:52px;line-height:1.1;color:var(--gold-l)}
+.hero .lede{color:#e2ece4;margin-top:24px;font-size:16px;line-height:1.85;max-width:44ch}
+.hero-act{display:flex;align-items:center;gap:14px;margin-top:34px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:9px;border-radius:999px;padding:17px 30px;font-size:15px;font-weight:800;border:1.5px solid transparent}
+.btn-gold{background:var(--gold);color:#241f0c}
+.btn-ghost{border-color:rgba(250,246,236,.5);color:#fdfcf6}
+.btn-green{background:var(--green);color:#fff}
+.hero-nav{position:absolute;bottom:26px;inset-inline-end:60px;display:flex;align-items:center;gap:14px;z-index:3}
+.dots{display:flex;gap:8px}
+.dots i{width:9px;height:9px;border-radius:50%;background:rgba(250,246,236,.4);display:block}
+.dots i.on{background:var(--gold);width:24px;border-radius:999px}
+.arrow{width:44px;height:44px;border-radius:50%;border:1px solid rgba(250,246,236,.45);display:grid;place-items:center;background:rgba(6,26,15,.25);cursor:pointer}
+.arrow svg{width:16px;height:16px;stroke:#fdfcf6;fill:none;stroke-width:1.8}
+
+/* places */
+.places{padding:66px 0 20px;background:var(--paper)}
+.grid6{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.tile{position:relative;display:block;border-radius:16px;overflow:hidden;aspect-ratio:3/4;background:#e9e4d5}
+.tile img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.tile:hover img{transform:scale(1.05)}
+.tile:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(6,26,15,.72),rgba(6,26,15,0) 52%)}
+.tile .cap{position:absolute;inset-inline:12px;bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:8px;z-index:2}
+.tile .cap b{background:rgba(255,253,247,.94);color:#12251a;font-size:13.5px;font-weight:800;border-radius:999px;padding:8px 14px}
+.tile .cap i{width:30px;height:30px;border-radius:50%;background:rgba(255,253,247,.94);display:grid;place-items:center;flex:none}
+.tile .cap i svg{width:13px;height:13px;stroke:#12251a;fill:none;stroke-width:2}
+
+/* two cards */
+.two{padding:56px 0 30px;background:var(--paper)}
+.twogrid{display:grid;grid-template-columns:1fr 1.08fr;gap:20px;align-items:stretch}
+.card{border-radius:20px;overflow:hidden}
+.studio{background:#f4efe0;border:1px solid rgba(201,162,39,.4);padding:30px;display:grid;grid-template-columns:1.12fr .88fr;gap:24px}
+.studio h3{font-size:30px;line-height:1.34}
+.studio p{margin-top:12px;font-size:14.5px;line-height:1.85;color:#3d4a41}
+.feats{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.feats li{background:rgba(255,253,247,.8);border:1px solid rgba(16,37,26,.08);border-radius:12px;padding:11px 6px;text-align:center;font-size:11px;font-weight:800;color:#1d3a2a;line-height:1.45}
+.feats svg{width:22px;height:22px;margin:0 auto 7px;stroke:var(--gold);fill:none;stroke-width:1.5;display:block}
+.studio-act{display:flex;align-items:center;gap:12px;margin-top:22px}
+.pal{display:flex;gap:7px;margin-top:18px}
+.pal span{width:26px;height:26px;border-radius:50%;border:1px solid rgba(16,37,26,.14)}
+.studio-photo{position:relative;border-radius:16px;overflow:hidden;min-height:250px}
+.studio-photo img{width:100%;height:100%;object-fit:cover}
+.ba-card{position:relative;background:var(--forest);color:#fdfcf6;padding:30px;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.ba-card h3{font-size:34px;line-height:1.3}
+.ba-card p{color:#c9d8cd;font-size:14px;line-height:1.8;margin-top:10px;max-width:46ch}
+.ba{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:16/9;background:#0e2a1c}
+.ba img{width:100%;height:100%;object-fit:cover}
+.ba-after{position:absolute;inset:0;clip-path:inset(0 0 0 var(--pos,50%))}
+.ba-line{position:absolute;top:0;bottom:0;left:var(--pos,50%);width:2px;margin-left:-1px;background:rgba(250,246,236,.95)}
+.ba-grip{position:absolute;top:50%;left:var(--pos,50%);width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:var(--cream);box-shadow:0 12px 26px -10px rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;gap:3px}
+.ba-grip i{display:block;width:0;height:0;border-top:5px solid transparent;border-bottom:5px solid transparent}
+.ba-grip i.l{border-right:6px solid #1d2a22}
+.ba-grip i.r{border-left:6px solid #1d2a22}
+.ba-tag{position:absolute;top:14px;padding:7px 13px;border-radius:999px;font-size:12px;font-weight:800;background:rgba(4,16,9,.74);color:#f2e6bb}
+.ba-tag.before{left:14px}
+.ba-tag.after{right:14px}
+.ba-range{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}
+
+/* trust */
+.trust{background:var(--cream);border-block:1px solid rgba(201,162,39,.34);margin-top:26px}
+.trust .row{display:grid;grid-template-columns:repeat(5,1fr)}
+.trust .item{display:flex;align-items:center;justify-content:center;gap:11px;padding:24px 10px;font-size:13.5px;font-weight:800;color:#16302a;border-inline-start:1px solid rgba(16,37,26,.1)}
+.trust .item:first-child{border-inline-start:0}
+.trust svg{width:24px;height:24px;stroke:var(--gold);fill:none;stroke-width:1.6;flex:none}
+
+/* latest */
+.latest{padding:60px 0 70px;background:var(--paper)}
+.grid6d{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.dcard{background:#fff;border:1px solid rgba(16,37,26,.1);border-radius:14px;overflow:hidden}
+.dcard img{aspect-ratio:1/1;width:100%;height:auto;object-fit:cover}
+.dcard .meta{padding:10px 12px 12px}
+.dcard b{display:block;font-size:12.5px;font-weight:800}
+.dcard span{display:block;font-size:10.5px;color:#6b7570;margin-top:3px;direction:ltr;text-align:right}
+.latest .micro{margin-top:18px;text-align:center;font-size:11.5px;color:#6b7570}
+
+/* close */
+.close{position:relative;isolation:isolate;overflow:hidden;background:var(--deep);color:#fdfcf6}
+.close .bg{position:absolute;inset:0;z-index:-1}
+.close .bg img{width:100%;height:100%;object-fit:cover;opacity:.35}
+.close .bg:after{content:"";position:absolute;inset:0;background:linear-gradient(to left,rgba(6,26,15,.94),rgba(6,26,15,.7))}
+.close .inner{display:flex;align-items:center;justify-content:space-between;gap:34px;padding:56px 0}
+.close h2{font-size:46px;line-height:1.3}
+.close p{margin-top:12px;color:#cfdcd2;font-size:15px;line-height:1.8;max-width:52ch}
+.close .call{display:inline-flex;align-items:center;gap:12px;background:var(--gold);color:#241f0c;border-radius:999px;padding:18px 30px;font-size:16px;font-weight:800;white-space:nowrap}
+.close .call svg{width:20px;height:20px;stroke:#241f0c;fill:none;stroke-width:1.7}
+
+/* footer */
+footer{background:#081c11;color:#cfdcd2;padding:46px 0 26px}
+.fgrid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:30px}
+footer .lock{height:58px;opacity:.96}
+footer h4{margin:0 0 12px;font-size:13px;font-weight:800;color:var(--gold-l);letter-spacing:.04em}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:13px;color:#c2d1c7}
+footer .about{margin-top:14px;font-size:12.5px;line-height:1.9;color:#a9bdb0;max-width:34ch}
+.legal{margin-top:30px;padding-top:18px;border-top:1px solid rgba(201,162,39,.22);display:flex;justify-content:space-between;gap:16px;font-size:11.5px;color:#8fa497}
+
+/* reveal */
+[data-rv]{opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .5s ease}
+[data-rv].in{opacity:1;transform:none}
+
+@media (max-width:1100px){
+.wrap{padding:0 26px}
+.grid6{grid-template-columns:repeat(3,1fr)}
+.grid6d{grid-template-columns:repeat(3,1fr)}
+.twogrid{grid-template-columns:1fr}
+.studio{grid-template-columns:1fr}
+.search{min-width:200px}
+nav{gap:16px;font-size:13.5px}
+.head h2{font-size:42px}
+.hero h1{font-size:76px}
+.hero h1 em{font-size:38px}
+}
+@media (max-width:760px){
+.wrap{padding:0 18px}
+.bar{height:68px;gap:12px}
+.lock{height:36px}
+nav,.search,.phone-pill{display:none}
+.burger{display:grid;gap:5px;margin-inline-start:auto;width:34px}
+.burger i{display:block;height:2px;background:#1d3a2a;border-radius:2px}
+.slides{height:560px}
+.slide:after{background:linear-gradient(to top,rgba(6,26,15,.97) 10%,rgba(6,26,15,.93) 40%,rgba(6,26,15,.66) 66%,rgba(6,26,15,.34) 88%,rgba(6,26,15,.22) 100%)}
+.slide img{filter:brightness(.88)}
+.hero-copy{align-items:flex-end;padding-bottom:86px}
+.hero-copy .wrap{padding:0 18px}
+.hero-copy .inner{max-width:none;padding-inline-end:0}
+.hero h1{font-size:58px}
+.hero h1 em{font-size:30px;margin-top:8px}
+.hero .lede{font-size:14px;line-height:1.8;margin-top:16px;max-width:34ch}
+.hero .kicker{font-size:11px;margin-bottom:14px}
+.hero-act{margin-top:22px;gap:10px}
+.btn{padding:14px 22px;font-size:13.5px}
+.hero-nav{inset-inline-end:18px;bottom:20px}
+.places{padding:38px 0 10px}
+.grid6{grid-template-columns:repeat(2,1fr);gap:10px}
+.head{flex-direction:column;align-items:flex-start;gap:10px;margin-bottom:18px}
+.head h2{font-size:34px}
+.head .more{font-size:12.5px}
+.two{padding:34px 0 10px}
+.studio,.ba-card{padding:20px}
+.studio h3,.ba-card h3{font-size:26px}
+.studio-photo{min-height:190px;order:-1}
+.feats{grid-template-columns:repeat(3,1fr)}
+.feats li{font-size:10.5px;padding:10px 5px}
+.trust .row{grid-template-columns:1fr 1fr;gap:0}
+.trust .item{font-size:12px;padding:16px 8px;justify-content:flex-start;border-inline-start:0;border-top:1px solid rgba(16,37,26,.08)}
+.trust .item:nth-child(-n+2){border-top:0}
+.latest{padding:38px 0 46px}
+.grid6d{grid-template-columns:repeat(2,1fr);gap:10px}
+.close .inner{flex-direction:column;align-items:flex-start;padding:38px 0;gap:22px}
+.close h2{font-size:30px}
+.close p{font-size:13.5px}
+.close .call{font-size:14px;padding:15px 24px}
+.fgrid{grid-template-columns:1fr 1fr;gap:22px}
+footer .lock{height:46px}
+.legal{flex-direction:column;gap:6px}
+}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="wrap bar">
+    <a href="/"><img class="lock" src="/brand/lockup-cream.png" alt="نيو سكين NewSkin"></a>
+    <nav>
+      <a class="on" href="/">الرئيسية</a>
+      <a href="/store/category/">التصميمات</a>
+      <a href="/store/custom/">صمّم بنفسك</a>
+      <a href="/store/try/">جرّب على صورتك</a>
+      <a href="#latest">أحدث التصميمات</a>
+    </nav>
+    <label class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.3-4.3"></path></svg>
+      <input type="search" placeholder="ابحث عن تصميم أو خدمة" aria-label="بحث">
+    </label>
+    <a class="phone-pill" href="https://wa.me/201126734920">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1-4.2A8 8 0 1 1 20 12z"></path></svg>
+      <span dir="ltr">01126734920</span>
+    </a>
+    <span class="burger"><i></i><i></i><i></i></span>
+  </div>
+</header>
+
+<section class="hero" data-carousel>
+  <div class="slides">
+    <div class="slide on"><img src="/img/hero-kitchen.jpg" alt="مطبخ حديث بدواليب خشب وجزيرة رخام" width="1880" height="1005"></div>
+    <div class="slide"><img src="/img/places/murals.jpg" alt="صالون بجدارية ذهبية على الحيطة" width="1600" height="1200"></div>
+    <div class="slide"><img src="/img/places/kids.jpg" alt="غرفة أطفال بورق حائط نباتي" width="1600" height="1200"></div>
+  </div>
+  <div class="hero-copy">
+    <div class="wrap" style="width:100%">
+      <div class="inner">
+        <div class="kicker"><span></span> تصميم + تنفيذ + تركيب</div>
+        <h1>نجدد شكل بيتك<em>من غير تكسير</em></h1>
+        <p class="lede">مطابخ، تلاجات وغسالات وتكييفات، ورق حائط لغرف الأطفال، وتصميمات طبيعية أو أي تصميم تحبه. بنغيّر شكل المكان بدل ما تغيّر المكان.</p>
+        <div class="hero-act">
+          <a class="btn btn-gold" href="/store/category/">اكتشف التصميمات</a>
+          <a class="btn btn-ghost" href="/store/custom/">صمّم بنفسك</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-nav">
+    <span class="arrow" data-prev aria-label="السابق"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+    <span class="dots"><i class="on"></i><i></i><i></i></span>
+    <span class="arrow" data-next aria-label="التالي"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+  </div>
+</section>
+
+<section class="places">
+  <div class="wrap">
+    <div class="head" data-rv>
+      <div>
+        <div class="eyebrow">اكتشف حسب المكان</div>
+        <h2>كل مكان ليه تصميمه<span class="rule"></span></h2>
+      </div>
+      <a class="more" href="/store/category/">شوف المكتبة كلها</a>
+    </div>
+    <div class="grid6">
+      <a class="tile" href="/store/category/kitchens/" data-rv>
+        <img src="/img/places/kitchens.jpg" alt="مطبخ بدواليب خشب" width="1600" height="1200">
+        <span class="cap"><b>المطابخ</b><i><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></span>
+      </a>
+      <a class="tile" href="/store/category/walls/" data-rv>
+        <img src="/img/places/walls.jpg" alt="حيطة عليها ورق حائط بنقشة" width="1600" height="1200">
+        <span class="cap"><b>الجدران</b><i><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></span>
+      </a>
+      <a class="tile" href="/store/category/murals/" data-rv>
+        <img src="/img/places/murals.jpg" alt="صالون بجدارية ذهبية" width="1600" height="1200" style="object-position:100% 50%">
+        <span class="cap"><b>الجداريات</b><i><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></span>
+      </a>
+      <a class="tile" href="/store/category/kids/" data-rv>
+        <img src="/img/places/kids.jpg" alt="غرفة أطفال بورق حائط نباتي" width="1600" height="1200">
+        <span class="cap"><b>غرف الأطفال</b><i><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></span>
+      </a>
+      <a class="tile" href="/store/category/" data-rv>
+        <img src="/img/places/appliances.jpg" alt="مطبخ بأجهزة ستانلس" width="1600" height="1200">
+        <span class="cap"><b>الأجهزة</b><i><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></span>
+      </a>
+      <a class="tile" href="/store/category/" data-rv>
+        <img src="/img/studio.jpg" alt="أوضة معيشة فيها كنبة وكراسي وطربيزة" width="1320" height="880">
+        <span class="cap"><b>الأثاث</b><i><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="two">
+  <div class="wrap">
+    <div class="twogrid">
+      <div class="card studio" data-rv>
+        <div>
+          <div class="eyebrow">استوديو التصميم المخصص</div>
+          <h3>ارفع صورتك واختار التصميم</h3>
+          <p>ارفع صورة المكان، حدّد المقاسات، وشوف الشكل قبل التنفيذ. الخامات والأسعار بتظهر بعد اختيار التصميم والمقاس.</p>
+          <ul class="feats">
+            <li><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m-5 5 5-5 5 5M4 17v3h16v-3"></path></svg>ارفع صورتك</li>
+            <li><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16M4 15h16M9 4v16M15 4v16"></path></svg>حدّد المقاسات</li>
+            <li><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12zm10 2.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"></path></svg>شاهد المعاينة</li>
+          </ul>
+          <div class="studio-act">
+            <a class="btn btn-green" href="/store/custom/">ابدأ الآن</a>
+            <a class="more" href="/store/try/" style="font-size:13px">جرّب على صورة بيتك</a>
+          </div>
+          <div class="pal">
+            <span style="background:#c9a227"></span><span style="background:#0b2417"></span><span style="background:#faf6ec"></span><span style="background:#8c6a4a"></span><span style="background:#2b6b4f"></span>
+          </div>
+        </div>
+        <div class="studio-photo"><img src="/img/places/walls.jpg" alt="حيطة عليها ورق حائط بنقشة" width="1600" height="1200"></div>
+      </div>
+
+      <div class="card ba-card" data-rv>
+        <div>
+          <div class="eyebrow" style="color:#f2d98a">قبل وبعد</div>
+          <h3>الفرق واضح</h3>
+          <p>نفس الحيطة في الصورتين. الفرق إن الحيطة اتغطّت بتصميم من عندنا، من غير تكسير ولا شيل.</p>
+        </div>
+        <div class="ba" data-ba style="--pos:50%">
+          <img src="/img/hero/ba-before.webp" alt="حيطة صالة فاضية قبل التركيب" width="2400" height="1351">
+          <div class="ba-after"><img src="/img/hero/ba-after.webp" alt="نفس الحيطة بعد تركيب جدارية بحيرة ذهبية" width="2400" height="1351"></div>
+          <span class="ba-tag before">قبل</span>
+          <span class="ba-tag after">بعد</span>
+          <span class="ba-line"></span>
+          <span class="ba-grip" aria-hidden="true"><i class="l"></i><i class="r"></i></span>
+          <input class="ba-range" type="range" min="0" max="100" value="50" step="1" aria-label="اسحب لمقارنة الحيطة قبل وبعد">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="trust">
+  <div class="wrap" style="padding:0">
+    <div class="row">
+      <div class="item"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 5-3.5 8-7 9-3.5-1-7-4-7-9V6z"></path></svg>جودة مضمونة</div>
+      <div class="item"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h7v7H4zm9 0h7v7h-7zM4 13h7v7H4zm9 0h7v7h-7z"></path></svg>تصميمات متنوعة</div>
+      <div class="item"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v5H5a1 1 0 0 1-1-1zM20 14h-3v5h2a1 1 0 0 0 1-1zM17 19v1a2 2 0 0 1-2 2h-3"></path></svg>دعم فني متواصل</div>
+      <div class="item"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12l-8 8-8-8V4h8zM8 8h.01"></path></svg>أسعار مناسبة</div>
+      <div class="item"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v8H3zM14 10h3l3 3v2h-6M6 19h.01M17 19h.01"></path></svg>توصيل لجميع المحافظات</div>
+    </div>
+  </div>
+</section>
+
+<section class="latest" id="latest">
+  <div class="wrap">
+    <div class="head" data-rv>
+      <div>
+        <div class="eyebrow">أحدث التصميمات</div>
+        <h2>اختار من المكتبة<span class="rule"></span></h2>
+      </div>
+      <a class="more" href="/store/category/">كل التصميمات</a>
+    </div>
+    <div class="grid6d">
+      <a class="dcard" href="/store/category/"><img src="/img/designs/emerald-damask-card-400.webp" alt="دامسك زمردي" width="400" height="400"><span class="meta"><b>دامسك زمردي</b><span>NS-ARB-0002</span></span></a>
+      <a class="dcard" href="/store/category/"><img src="/img/designs/gold-geo-card-400.webp" alt="هندسي ذهبي" width="400" height="400"><span class="meta"><b>هندسي ذهبي</b><span>NS-GEO-0001</span></span></a>
+      <a class="dcard" href="/store/category/"><img src="/img/designs/marble-cream-card-400.webp" alt="رخام كريمي" width="400" height="400"><span class="meta"><b>رخام كريمي</b><span>NS-MRB-0001</span></span></a>
+      <a class="dcard" href="/store/category/"><img src="/img/designs/floral-ivory-card-400.webp" alt="زهور عاجية" width="400" height="400"><span class="meta"><b>زهور عاجية</b><span>NS-FLR-0001</span></span></a>
+      <a class="dcard" href="/store/category/"><img src="/img/designs/terrazzo-card-400.webp" alt="تيرازو فاتح" width="400" height="400"><span class="meta"><b>تيرازو فاتح</b><span>NS-TRZ-0001</span></span></a>
+      <a class="dcard" href="/store/category/"><img src="/img/designs/arabesque-card-400.webp" alt="أرابيسك داكن" width="400" height="400"><span class="meta"><b>أرابيسك داكن</b><span>NS-ARB-0001</span></span></a>
+    </div>
+    <p class="micro">الخامات والأسعار بتظهر بعد اختيار التصميم والمقاس.</p>
+  </div>
+</section>
+
+<section class="close">
+  <div class="bg"><img src="/img/kitchen-work.jpg" alt="" width="1313" height="875"></div>
+  <div class="wrap inner">
+    <div>
+      <h2>جاهز لتجديد مساحتك؟</h2>
+      <p>ابعت مقاساتك وصورة المكان على واتساب. هنرد عليك بالتصميم والسعر قبل أي تنفيذ.</p>
+    </div>
+    <a class="call" href="https://wa.me/201126734920">
+      <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1-4.2A8 8 0 1 1 20 12z"></path></svg>
+      <span dir="ltr">01126734920</span>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <img class="lock" src="/brand/footer-lockup-cream.png" alt="نيو سكين NewSkin">
+        <p class="about">تحديد الأسطح والتصميم من غير تكسير. تصميم وتنفيذ وتركيب في دمياط.</p>
+      </div>
+      <div>
+        <h4>المكتبة</h4>
+        <ul>
+          <li><a href="/store/category/murals/">جداريات</a></li>
+          <li><a href="/store/category/kitchens/">مطابخ</a></li>
+          <li><a href="/store/category/walls/">جدران</a></li>
+          <li><a href="/store/category/kids/">غرف أطفال</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>الموقع</h4>
+        <ul>
+          <li><a href="/">الرئيسية</a></li>
+          <li><a href="/store/custom/">صمّم بنفسك</a></li>
+          <li><a href="/store/try/">جرّب على صورتك</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>تواصل</h4>
+        <ul>
+          <li><a href="https://wa.me/201126734920" dir="ltr">01126734920</a></li>
+          <li>دمياط · مصر</li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <span>نيو سكين · دمياط</span>
+      <span>كل الحقوق محفوظة · NewSkin</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.documentElement.classList.add('js');
+// reveal
+const rvEls=[...document.querySelectorAll('[data-rv]')];
+rvEls.forEach((el,i)=>{el.style.transitionDelay=(Math.min(i,6)*40)+'ms'});
+const reveal=()=>{const vh=window.innerHeight||document.documentElement.clientHeight;
+  for(const el of rvEls){if(el.classList.contains('in'))continue;const r=el.getBoundingClientRect();
+    if(r.top<vh-50&&r.bottom>0)el.classList.add('in');}};
+window.addEventListener('scroll',reveal,{passive:true});
+window.addEventListener('resize',reveal);
+window.addEventListener('load',reveal);
+reveal();setTimeout(reveal,300);setTimeout(reveal,1200);
+// before/after
+document.querySelectorAll('[data-ba]').forEach(ba=>{
+  const pos=(x)=>{const r=ba.getBoundingClientRect();let p=((x-r.left)/r.width)*100;p=Math.max(2,Math.min(98,p));ba.style.setProperty('--pos',p+'%')};
+  ba.addEventListener('pointermove',e=>{if(e.buttons===1)pos(e.clientX)});
+  ba.addEventListener('pointerdown',e=>pos(e.clientX));
+  ba.addEventListener('touchmove',e=>{if(e.touches[0])pos(e.touches[0].clientX)},{passive:true});
+});
+// carousel
+const car=document.querySelector('[data-carousel]');
+if(car){
+  const sl=[...car.querySelectorAll('.slide')],dots=[...car.querySelectorAll('.dots i')];let i=0,t=null;
+  const go=(n)=>{i=(n+sl.length)%sl.length;sl.forEach((s,k)=>s.classList.toggle('on',k===i));dots.forEach((d,k)=>d.classList.toggle('on',k===i))};
+  const auto=()=>{clearInterval(t);t=setInterval(()=>go(i+1),6500)};
+  car.querySelector('[data-next]').addEventListener('click',()=>{go(i+1);auto()});
+  car.querySelector('[data-prev]').addEventListener('click',()=>{go(i-1);auto()});
+  dots.forEach((d,k)=>d.addEventListener('click',()=>{go(k);auto()}));
+  auto();
+}
+</script>
+</body>
+</html>
