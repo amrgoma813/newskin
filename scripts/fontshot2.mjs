@@ -1,0 +1,13 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch();
+const p = await b.newPage({ viewport:{width:1400,height:1200}, deviceScaleFactor:2 });
+await p.goto('http://127.0.0.1:8899/cmp2.html',{waitUntil:'networkidle'});
+await p.evaluate(()=>document.fonts.ready);
+await p.waitForTimeout(3000);
+const boxes = await p.evaluate(()=>Array.from(document.querySelectorAll('.row')).map(r=>{const b=r.getBoundingClientRect();return {id:r.id,x:b.x,y:b.y+window.scrollY,w:b.width,h:b.height};}));
+const full = await p.screenshot({fullPage:true});
+const fs = await import('fs');
+fs.writeFileSync('/downloads/fontq/full.png', full);
+fs.writeFileSync('/downloads/fontq/boxes.json', JSON.stringify(boxes));
+console.log('boxes', boxes.length, 'page', full.length);
+await b.close();
