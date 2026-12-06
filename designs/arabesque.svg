@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" preserveAspectRatio="xMidYMid slice"><defs>
+    <linearGradient id="ag" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f2f1d"/newskin/><stop offset="1" stop-color="#07180f"/newskin/></linearGradient>
+    <linearGradient id="agold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e8d7a8"/newskin/><stop offset="0.6" stop-color="#c9a227"/newskin/><stop offset="1" stop-color="#9d7c1a"/newskin/></linearGradient>
+    <pattern id="t" width="300" height="300" patternUnits="userSpaceOnUse">
+      <rect width="300" height="300" fill="url(#ag)"/newskin/>
+      <g fill="none" stroke="url(#agold)">
+        <path d="M 150.0 22.0 L 176.9 85.0 L 240.5 59.5 L 215.0 123.1 L 278.0 150.0 L 215.0 176.9 L 240.5 240.5 L 176.9 215.0 L 150.0 278.0 L 123.1 215.0 L 59.5 240.5 L 85.0 176.9 L 22.0 150.0 L 85.0 123.1 L 59.5 59.5 L 123.1 85.0 Z" stroke-width="2.4" opacity="0.8"/newskin/>
+        <path d="M 175.0 24.5 L 189.1 91.5 L 256.4 78.9 L 219.0 136.3 L 275.5 175.0 L 208.5 189.1 L 221.1 256.4 L 163.7 219.0 L 125.0 275.5 L 110.9 208.5 L 43.6 221.1 L 81.0 163.7 L 24.5 125.0 L 91.5 110.9 L 78.9 43.6 L 136.3 81.0 Z" stroke-width="1.6" opacity="0.6"/newskin/>
+        <path d="M 164.4 77.4 L 172.6 116.2 L 211.5 108.9 L 189.9 142.1 L 222.6 164.4 L 183.8 172.6 L 191.1 211.5 L 157.9 189.9 L 135.6 222.6 L 127.4 183.8 L 88.5 191.1 L 110.1 157.9 L 77.4 135.6 L 116.2 127.4 L 108.9 88.5 L 142.1 110.1 Z" stroke-width="1.3" opacity="0.55"/newskin/>
+        <circle cx="150" cy="150" r="30" stroke-width="1.4" opacity="0.7"/newskin/>
+        <circle cx="150" cy="150" r="12" stroke-width="1.2" opacity="0.8"/newskin/>
+        <g opacity="0.5" stroke-width="1.1">
+          <path d="M 150 0 L 150 120"/newskin/><path d="M 150 300 L 150 180"/newskin/>
+          <path d="M 0 150 L 120 150"/newskin/><path d="M 300 150 L 180 150"/newskin/>
+          <path d="M 0 0 L 90 90"/newskin/><path d="M 300 300 L 210 210"/newskin/>
+          <path d="M 300 0 L 210 90"/newskin/><path d="M 0 300 L 90 210"/newskin/>
+        </g>
+      </g>
+      <circle cx="150" cy="150" r="5" fill="#e8d7a8" opacity="0.85"/newskin/>
+      <g fill="none" stroke="url(#agold)" opacity="0.5" stroke-width="1"><path d="M 0 0 L 46 46 M 300 0 L 254 46 M 0 300 L 46 254 M 300 300 L 254 254"/newskin/></g>
+    </pattern>
+    <radialGradient id="agsh" cx="0.32" cy="0.18" r="0.9">
+      <stop offset="0" stop-color="#e8d7a8" stop-opacity="0.13"/newskin/><stop offset="1" stop-color="#e8d7a8" stop-opacity="0"/newskin/></radialGradient>
+  </defs><rect width="1200" height="900" fill="url(#t)"/newskin/><rect width="1200" height="900" fill="url(#agsh)"/newskin/></svg>

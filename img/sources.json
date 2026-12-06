@@ -1,0 +1,92 @@
+{
+ "hero-kitchen": {
+  "w": 1880,
+  "h": 1005,
+  "source": "hero-10153053"
+ },
+ "places/kitchens": {
+  "w": 800,
+  "h": 640,
+  "source": "cat-kitchen-8504308"
+ },
+ "places/living": {
+  "w": 800,
+  "h": 640,
+  "source": "cat-living-6920439"
+ },
+ "places/kids": {
+  "w": 800,
+  "h": 640,
+  "source": "cat-wall-8135293"
+ },
+ "places/walls": {
+  "w": 800,
+  "h": 640,
+  "source": "cat-wall2-30396988"
+ },
+ "places/appliances": {
+  "w": 800,
+  "h": 640,
+  "source": "cat-appliance-6835124"
+ },
+ "places/furniture": {
+  "w": 800,
+  "h": 640,
+  "source": "cat-furniture-12277013"
+ },
+ "studio": {
+  "w": 1320,
+  "h": 880,
+  "source": "studio-8031904"
+ },
+ "ba-before": {
+  "w": 1320,
+  "h": 880,
+  "source": "ba-old-34823761"
+ },
+ "ba-after": {
+  "w": 1320,
+  "h": 880,
+  "source": "ba-new-39383478"
+ },
+ "designs/marble-cream": {
+  "w": 900,
+  "h": 900,
+  "source": "surf-marble2-4709427"
+ },
+ "designs/marble-green": {
+  "w": 900,
+  "h": 900,
+  "source": "surf-marble-green-35705416"
+ },
+ "designs/gold-geo": {
+  "w": 900,
+  "h": 900,
+  "source": "surf-arabesque-32820924"
+ },
+ "designs/arabesque": {
+  "w": 900,
+  "h": 900,
+  "source": "surf-damask-9099743"
+ },
+ "designs/wood-walnut": {
+  "w": 900,
+  "h": 900,
+  "source": "surf-wood-3578593"
+ },
+ "designs/terrazzo": {
+  "w": 900,
+  "h": 900,
+  "source": "surf-terrazzo-4977440"
+ },
+ "designs/floral-ivory": {
+  "w": 900,
+  "h": 900,
+  "source": "surf-floral-9099751"
+ },
+ "designs/floral-green": {
+  "w": 900,
+  "h": 900,
+  "source": "cat-wall-8135258"
+ }
+}
