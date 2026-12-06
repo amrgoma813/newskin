@@ -1,0 +1,15 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch();
+const ctx = await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:2,isMobile:true,hasTouch:true});
+const p = await ctx.newPage();
+await p.goto('http://127.0.0.1:8899/',{waitUntil:'networkidle'});
+await p.waitForTimeout(500);
+await p.click('.burger'); await p.waitForTimeout(400);
+await p.locator('#mnav').screenshot({path:'previews/num-mnav.png'});
+await p.click('.burger'); await p.waitForTimeout(300);
+await p.evaluate(()=>document.querySelector('footer').scrollIntoView({block:'end'}));
+await p.waitForTimeout(900);
+await p.locator('footer').screenshot({path:'previews/num-footer.png'});
+const links = await p.evaluate(()=>[...document.querySelectorAll('a[href^="tel:"],a[href*="wa.me"]')].map(a=>a.getAttribute('href').slice(0,40)+' | '+(a.textContent||'').trim().slice(0,20)));
+console.log(JSON.stringify(links,null,0));
+await b.close();

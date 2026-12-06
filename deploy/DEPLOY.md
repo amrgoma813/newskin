@@ -70,7 +70,7 @@ a new project instead. Fine: we deploy from this machine.
 - [ ] no `.DS_Store`, no source files, no `node_modules` inside the zip
 - [ ] prices on the store page match his approved list: بنر 150، فينيل 220، فينيل + سلوفان
       280، التركيب منفصل، الشحن حسب المحافظة
-- [ ] the WhatsApp button opens `wa.me/201126734920`
+- [ ] the WhatsApp button opens `wa.me/201021738940`
 
 ## Check on the live URL after the first deploy
 

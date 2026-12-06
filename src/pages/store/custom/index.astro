@@ -43,7 +43,7 @@ import Store from '../../../layouts/Store.astro';
               <textarea id="notes" rows="3" class="mt-1 w-full rounded-lg border border-stone-300 px-3 py-2.5 text-sm" placeholder="الألوان اللي بتحبها، أو أي تفاصيل"></textarea>
             </label>
 
-            <a id="send" href="https://wa.me/201126734920" class="rounded-full bg-forest-900 px-6 py-3 text-center text-sm font-bold text-white">ابعت الطلب على واتساب</a>
+            <a id="send" href="https://wa.me/201021738940" class="rounded-full bg-forest-900 px-6 py-3 text-center text-sm font-bold text-white">ابعت الطلب على واتساب</a>
             <p class="text-center text-[11px] leading-5 text-stone-500">الزر بيفتح واتساب برسالة فيها تفاصيل طلبك. الصورة تبعتا في نفس المحادثة، وبنرد عليك بالتصميم والسعر.</p>
           </div>
         </div>
@@ -86,7 +86,7 @@ import Store from '../../../layouts/Store.astro';
       const lines = ['طلب تصميم مخصص - نيو سكين', 'المكان: ' + place];
       if (len || wid) lines.push('المقاس: ' + (len || '?') + ' × ' + (wid || '?') + ' سم');
       if (notes) lines.push('ملاحظات: ' + notes);
-      send.href = 'https://wa.me/201126734920?text=' + encodeURIComponent(lines.join('\n'));
+      send.href = 'https://wa.me/201021738940?text=' + encodeURIComponent(lines.join('\n'));
     };
     ['place', 'len', 'wid', 'notes'].forEach((id) => document.getElementById(id)?.addEventListener('input', build));
     build();
