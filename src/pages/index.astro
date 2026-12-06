@@ -101,14 +101,15 @@ nav a.on:after{content:"";position:absolute;inset-inline:0;bottom:-4px;height:2p
 .feats li{background:rgba(255,253,247,.8);border:1px solid rgba(16,37,26,.08);border-radius:12px;padding:11px 6px;text-align:center;font-size:11px;font-weight:800;color:#1d3a2a;line-height:1.45}
 .feats svg{width:22px;height:22px;margin:0 auto 7px;stroke:var(--gold);fill:none;stroke-width:1.5;display:block}
 .studio-act{display:flex;align-items:center;gap:12px;margin-top:22px}
-.pal{display:flex;gap:7px;margin-top:18px}
-.pal span{width:26px;height:26px;border-radius:50%;border:1px solid rgba(16,37,26,.14)}
+.mats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.mats img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:10px;display:block}
+.mats-line{font-size:13px;font-weight:800;color:#16302a;margin-top:9px}
 .studio-photo{position:relative;border-radius:16px;overflow:hidden;min-height:250px}
 .studio-photo img{width:100%;height:100%;object-fit:cover}
 .ba-card{position:relative;background:var(--forest);color:#fdfcf6;padding:30px;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
 .ba-card h3{font-size:34px;line-height:1.3}
 .ba-card p{color:#c9d8cd;font-size:14px;line-height:1.8;margin-top:10px;max-width:46ch}
-.ba{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:16/9;background:#0e2a1c}
+.ba{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:3/4;background:#0e2a1c}
 .ba img{width:100%;height:100%;object-fit:cover}
 .ba-after{position:absolute;inset:0;clip-path:inset(0 0 0 var(--pos,50%))}
 .ba-line{position:absolute;top:0;bottom:0;left:var(--pos,50%);width:2px;margin-left:-1px;background:rgba(250,246,236,.95)}
@@ -281,7 +282,7 @@ footer .lock{height:46px}
     </div>
     <div class="grid6">
       <a class="tile" href="/store/category/kitchens/" data-rv>
-        <img src="/img/jobs/kitchen-tile.jpg" alt="دولاب مطبخ ملفوف بالفينيل مع حيطة بشكل رخام" width="810" height="1080">
+        <img src="/img/jobs/kitchen-tile.jpg" alt="دولاب مطبخ ملفوف بالفينيل مع حيطة بشكل رخام" width="540" height="720">
         <span class="cap"><b>المطابخ</b><i><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></span>
       </a>
       <a class="tile" href="/store/category/walls/" data-rv>
@@ -325,9 +326,11 @@ footer .lock{height:46px}
             <a class="btn btn-green" href="/store/custom/">ابدأ الآن</a>
             <a class="more" href="/store/try/" style="font-size:13px">جرّب على صورة بيتك</a>
           </div>
-          <div class="pal">
-            <span style="background:#c9a227"></span><span style="background:#0b2417"></span><span style="background:#faf6ec"></span><span style="background:#8c6a4a"></span><span style="background:#2b6b4f"></span>
+          <div class="mats">
+            <img src="/img/jobs/mat-roll-1.jpg" alt="رولات فينيل بنقشات رخام أبيض وأسود وأزرق" width="600" height="800">
+            <img src="/img/jobs/mat-roll-2.jpg" alt="رولات فينيل بنقشة رخام أسود وذهبي" width="600" height="800">
           </div>
+          <p class="mats-line">أي نقشة تتطبع على أي مقاس.</p>
         </div>
         <div class="studio-photo"><img src="/img/places/walls.jpg" alt="حيطة عليها ورق حائط بنقشة" width="1600" height="1200"></div>
       </div>
@@ -336,11 +339,11 @@ footer .lock{height:46px}
         <div>
           <div class="eyebrow" style="color:#f2d98a">قبل وبعد</div>
           <h3>الفرق واضح</h3>
-          <p>نفس المطبخ في الصورتين: الدواليب والحيطة اتغطّوا بالفينيل، من غير تكسير ولا شيل.</p>
+          <p>نفس الحوض ونفس الجرانيت. اللي اتغير بس الدواليب والحيطة، اتغطّوا فينيل.</p>
         </div>
         <div class="ba" data-ba style="--pos:50%">
-          <img src="/img/jobs/kitchen-before.jpg" alt="مطبخ قبل التجديد: دواليب بيج وحيطة بلاط أبيض" width="900" height="506">
-          <div class="ba-after"><img src="/img/jobs/kitchen-after.jpg" alt="نفس المطبخ بعد تركيب الفينيل على الدواليب والحيطة" width="1600" height="900"></div>
+          <img src="/img/jobs/kitchen-before.jpg" alt="مطبخ قبل التجديد: دواليب بيج وحيطة بلاط أبيض" width="500" height="667">
+          <div class="ba-after"><img src="/img/jobs/kitchen-after.jpg" alt="نفس المطبخ بعد تركيب الفينيل على الدواليب والحيطة" width="500" height="667"></div>
           <span class="ba-tag before">قبل</span>
           <span class="ba-tag after">بعد</span>
           <span class="ba-line"></span>
