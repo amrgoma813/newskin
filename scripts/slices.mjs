@@ -1,40 +1,25 @@
 import { chromium } from 'playwright';
 const b = await chromium.launch();
-const out = {};
-for (const [w, h, dsf, tag] of [[1440, 900, 1, 'desk'], [390, 844, 2, 'phone']]) {
-  const p = await b.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: dsf });
-  await p.goto('http://localhost:8813/index.html', { waitUntil: 'networkidle' });
-  await p.evaluate(() => document.fonts.ready);
-  await p.evaluate(() => document.querySelectorAll('[data-rv]').forEach(e => e.classList.add('in')));
-  await p.addStyleTag({ content: '[data-rv]{transition:none !important;opacity:1 !important;transform:none !important}' });
-  await p.evaluate(() => window.scrollTo(0, 0));
-  await p.waitForTimeout(1000);
-  out[tag] = await p.evaluate(() => {
-    const px = v => Math.round(parseFloat(v));
-    const rows = [];
-    document.querySelectorAll('body > header, body > section, body > footer').forEach(el => {
-      const cs = getComputedStyle(el);
-      const wrap = el.querySelector(':scope > .wrap');
-      const wcs = wrap ? getComputedStyle(wrap) : null;
+for (const [name, vp, dsf] of [['desk', { width: 1440, height: 900 }, 2], ['phone', { width: 390, height: 844 }, 2]]) {
+  const ctx = await b.newContext({ viewport: vp, deviceScaleFactor: dsf, isMobile: name === 'phone', hasTouch: name === 'phone' });
+  const pg = await ctx.newPage();
+  await pg.goto('http://localhost:8899/index.html', { waitUntil: 'networkidle' });
+  await pg.addStyleTag({ content: 'html{scroll-behavior:auto!important}' });
+  await pg.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 400) { window.scrollTo(0, y); await new Promise(r => setTimeout(r, 90)); } window.scrollTo({ top: 0, behavior: 'instant' }); });
+  await pg.evaluate(() => { for (let i = 1; i < 20000; i++) clearInterval(i); document.querySelectorAll('[data-rv]').forEach(e => e.classList.add('in')); });
+  await pg.addStyleTag({ content: '*{transition:none!important;animation:none!important}.js [data-rv]{opacity:1!important;transform:none!important}' });
+  await pg.waitForTimeout(500);
+  const info = await pg.evaluate(() => {
+    const out = [];
+    document.querySelectorAll('body > header, body > section, body > main > section, body > footer, section, footer, header').forEach(el => {
       const r = el.getBoundingClientRect();
-      const bgImg = cs.backgroundImage !== 'none';
-      rows.push({
-        tag: el.tagName.toLowerCase() + '.' + (el.className || '').split(' ').filter(Boolean).join('.'),
-        id: el.id || '',
-        top: Math.round(r.top + window.scrollY),
-        height: Math.round(r.height),
-        bg: cs.backgroundColor,
-        bgImage: bgImg ? cs.backgroundImage.slice(0, 90) : null,
-        padT: px(cs.paddingTop), padB: px(cs.paddingBottom),
-        wrapPadT: wcs ? px(wcs.paddingTop) : null,
-        wrapPadB: wcs ? px(wcs.paddingBottom) : null,
-      });
+      const top = r.top + window.scrollY;
+      if (r.height > 40) out.push({ tag: el.tagName, cls: el.className || '', top: Math.round(top), bottom: Math.round(top + r.height) });
     });
-    const bodyCS = getComputedStyle(document.body);
-    return { bodyBg: bodyCS.backgroundColor, bodyFont: bodyCS.fontFamily, rows };
+    return { sections: out, h: document.documentElement.scrollHeight };
   });
-  await p.screenshot({ path: `/tmp/full-${tag}.png`, fullPage: true });
-  await p.close();
+  console.log(name, JSON.stringify(info, null, 1));
+  await pg.screenshot({ path: `/downloads/newskin/previews/slice-${name}-full.png`, fullPage: true });
+  await ctx.close();
 }
 await b.close();
-console.log(JSON.stringify(out, null, 1));
