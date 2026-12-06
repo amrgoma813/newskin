@@ -1,0 +1,18 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch();
+const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
+const pg = await ctx.newPage();
+await pg.goto('http://localhost:8899/index.html', { waitUntil: 'networkidle' });
+const el = pg.locator('[data-ba]');
+await el.scrollIntoViewIfNeeded();
+await pg.waitForTimeout(300);
+const box = await el.boundingBox();
+const before = await pg.evaluate(() => document.querySelector('[data-ba]').style.getPropertyValue('--pos'));
+await pg.mouse.move(box.x + box.width * 0.2, box.y + box.height / 2);
+await pg.mouse.down();
+await pg.mouse.move(box.x + box.width * 0.75, box.y + box.height / 2, { steps: 8 });
+await pg.mouse.up();
+const after = await pg.evaluate(() => document.querySelector('[data-ba]').style.getPropertyValue('--pos'));
+await el.screenshot({ path: '/tmp/ba-after-drag.png' });
+console.log(JSON.stringify({ box, before, after }));
+await b.close();

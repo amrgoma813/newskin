@@ -1,0 +1,17 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch();
+const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
+const pg = await ctx.newPage();
+const errs = []; pg.on('pageerror', e => errs.push(String(e)));
+await pg.goto('http://localhost:8899/index.html', { waitUntil: 'networkidle' });
+const s0 = await pg.evaluate(() => [...document.querySelectorAll('.slide')].findIndex(s => s.classList.contains('on')));
+await pg.click('[data-next]');
+const s1 = await pg.evaluate(() => [...document.querySelectorAll('.slide')].findIndex(s => s.classList.contains('on')));
+const posBefore = await pg.evaluate(() => getComputedStyle(document.querySelector('[data-ba]')).getPropertyValue('--pos'));
+const box = await pg.locator('[data-ba]').boundingBox();
+await pg.mouse.move(box.x + box.width * 0.25, box.y + box.height / 2);
+await pg.mouse.down(); await pg.mouse.move(box.x + box.width * 0.7, box.y + box.height / 2); await pg.mouse.up();
+const posAfter = await pg.evaluate(() => getComputedStyle(document.querySelector('[data-ba]')).getPropertyValue('--pos'));
+const nav = await pg.evaluate(() => [...document.querySelectorAll('.bar nav a')].map(a => a.getAttribute('href')));
+console.log(JSON.stringify({ slideBefore: s0, slideAfter: s1, posBefore, posAfter, nav, errs }, null, 1));
+await b.close();
