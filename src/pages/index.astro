@@ -101,20 +101,25 @@ nav a.on:after{content:"";position:absolute;inset-inline:0;bottom:-4px;height:2p
 .feats li{background:rgba(255,253,247,.8);border:1px solid rgba(16,37,26,.08);border-radius:12px;padding:11px 6px;text-align:center;font-size:11px;font-weight:800;color:#1d3a2a;line-height:1.45}
 .feats svg{width:22px;height:22px;margin:0 auto 7px;stroke:var(--gold);fill:none;stroke-width:1.5;display:block}
 .studio-act{display:flex;align-items:center;gap:12px;margin-top:22px}
-.mats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
-.mats img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:10px;display:block}
-.mats-line{font-size:13px;font-weight:800;color:#16302a;margin-top:9px}
+.pal{display:flex;gap:7px;margin-top:18px}
+.pal span{width:26px;height:26px;border-radius:50%;border:1px solid rgba(16,37,26,.14)}
 .studio-photo{position:relative;border-radius:16px;overflow:hidden;min-height:250px}
 .studio-photo img{width:100%;height:100%;object-fit:cover}
-.ba-card{position:relative;background:var(--forest);color:#fdfcf6;padding:30px;display:flex;flex-direction:column;justify-content:center;gap:22px}
+.ba-card{position:relative;background:var(--forest);color:#fdfcf6;padding:30px;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
 .ba-card h3{font-size:34px;line-height:1.3}
 .ba-card p{color:#c9d8cd;font-size:14px;line-height:1.8;margin-top:10px;max-width:46ch}
-.ba2{display:grid;grid-template-columns:1fr 1fr;gap:8px;direction:ltr}
-.ba2 figure{position:relative;margin:0;border-radius:12px;overflow:hidden;background:#0e2a1c}
-.ba2 img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;display:block}
-.ba-tag{position:absolute;top:10px;padding:7px 13px;border-radius:999px;font-size:12px;font-weight:800;background:rgba(4,16,9,.74);color:#f2e6bb}
-.ba-tag.before{left:10px}
-.ba-tag.after{right:10px}
+.ba{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:16/9;background:#0e2a1c}
+.ba img{width:100%;height:100%;object-fit:cover}
+.ba-after{position:absolute;inset:0;clip-path:inset(0 0 0 var(--pos,50%))}
+.ba-line{position:absolute;top:0;bottom:0;left:var(--pos,50%);width:2px;margin-left:-1px;background:rgba(250,246,236,.95)}
+.ba-grip{position:absolute;top:50%;left:var(--pos,50%);width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:var(--cream);box-shadow:0 12px 26px -10px rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;gap:3px}
+.ba-grip i{display:block;width:0;height:0;border-top:5px solid transparent;border-bottom:5px solid transparent}
+.ba-grip i.l{border-right:6px solid #1d2a22}
+.ba-grip i.r{border-left:6px solid #1d2a22}
+.ba-tag{position:absolute;top:14px;padding:7px 13px;border-radius:999px;font-size:12px;font-weight:800;background:rgba(4,16,9,.74);color:#f2e6bb}
+.ba-tag.before{left:14px}
+.ba-tag.after{right:14px}
+.ba-range{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}
 
 /* trust */
 .trust{background:var(--cream);border-block:1px solid rgba(201,162,39,.34);margin-top:26px}
@@ -276,7 +281,7 @@ footer .lock{height:46px}
     </div>
     <div class="grid6">
       <a class="tile" href="/store/category/kitchens/" data-rv>
-        <img src="/img/jobs/kitchen-tile.jpg" alt="دولاب مطبخ ملفوف بالفينيل مع حيطة بشكل رخام" width="540" height="720">
+        <img src="/img/places/kitchens.jpg" alt="مطبخ بدواليب خشب" width="1600" height="1200">
         <span class="cap"><b>المطابخ</b><i><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></span>
       </a>
       <a class="tile" href="/store/category/walls/" data-rv>
@@ -320,11 +325,9 @@ footer .lock{height:46px}
             <a class="btn btn-green" href="/store/custom/">ابدأ الآن</a>
             <a class="more" href="/store/try/" style="font-size:13px">جرّب على صورة بيتك</a>
           </div>
-          <div class="mats">
-            <img src="/img/jobs/mat-roll-1.jpg" alt="رولات فينيل بنقشات رخام أبيض وأسود وأزرق" width="600" height="800">
-            <img src="/img/jobs/mat-roll-2.jpg" alt="رولات فينيل بنقشة رخام أسود وذهبي" width="600" height="800">
+          <div class="pal">
+            <span style="background:#c9a227"></span><span style="background:#0b2417"></span><span style="background:#faf6ec"></span><span style="background:#8c6a4a"></span><span style="background:#2b6b4f"></span>
           </div>
-          <p class="mats-line">أي نقشة تتطبع على أي مقاس.</p>
         </div>
         <div class="studio-photo"><img src="/img/places/walls.jpg" alt="حيطة عليها ورق حائط بنقشة" width="1600" height="1200"></div>
       </div>
@@ -333,17 +336,16 @@ footer .lock{height:46px}
         <div>
           <div class="eyebrow" style="color:#f2d98a">قبل وبعد</div>
           <h3>الفرق واضح</h3>
-          <p>نفس الحوض ونفس الجرانيت. اللي اتغير بس الدواليب والحيطة، اتغطّوا فينيل.</p>
+          <p>نفس الحيطة في الصورتين. الفرق إن الحيطة اتغطّت بتصميم من عندنا.</p>
         </div>
-        <div class="ba2">
-          <figure>
-            <img src="/img/jobs/kitchen-before.jpg" alt="مطبخ قبل التجديد: دواليب بيج وحيطة بلاط أبيض" width="900" height="900">
-            <span class="ba-tag before">قبل</span>
-          </figure>
-          <figure>
-            <img src="/img/jobs/kitchen-after.jpg" alt="نفس المطبخ بعد تركيب الفينيل على الدواليب والحيطة" width="900" height="900">
-            <span class="ba-tag after">بعد</span>
-          </figure>
+        <div class="ba" data-ba style="--pos:50%">
+          <img src="/img/hero/ba-before.webp" alt="حيطة صالة فاضية قبل التركيب" width="2400" height="1351">
+          <div class="ba-after"><img src="/img/hero/ba-after.webp" alt="نفس الحيطة بعد تركيب جدارية بحيرة ذهبية" width="2400" height="1351"></div>
+          <span class="ba-tag before">قبل</span>
+          <span class="ba-tag after">بعد</span>
+          <span class="ba-line"></span>
+          <span class="ba-grip" aria-hidden="true"><i class="l"></i><i class="r"></i></span>
+          <input class="ba-range" type="range" min="0" max="100" value="50" step="1" aria-label="اسحب لمقارنة الحيطة قبل وبعد">
         </div>
       </div>
     </div>
@@ -448,6 +450,13 @@ window.addEventListener('scroll',reveal,{passive:true});
 window.addEventListener('resize',reveal);
 window.addEventListener('load',reveal);
 reveal();setTimeout(reveal,300);setTimeout(reveal,1200);
+// before/after
+document.querySelectorAll('[data-ba]').forEach(ba=>{
+  const pos=(x)=>{const r=ba.getBoundingClientRect();let p=((x-r.left)/r.width)*100;p=Math.max(2,Math.min(98,p));ba.style.setProperty('--pos',p+'%')};
+  ba.addEventListener('pointermove',e=>{if(e.buttons===1)pos(e.clientX)});
+  ba.addEventListener('pointerdown',e=>pos(e.clientX));
+  ba.addEventListener('touchmove',e=>{if(e.touches[0])pos(e.touches[0].clientX)},{passive:true});
+});
 // carousel
 const car=document.querySelector('[data-carousel]');
 if(car){
