@@ -6,7 +6,9 @@ for (const [name, vp, dsf] of [['desk', { width: 1440, height: 900 }, 1], ['phon
   const pg = await ctx.newPage();
   await pg.goto('http://localhost:8899/home-d.html', { waitUntil: 'networkidle' });
   await pg.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 400) { window.scrollTo(0, y); await new Promise(r => setTimeout(r, 90)); } window.scrollTo(0, 0); });
-  await pg.waitForTimeout(700);
+  await pg.evaluate(() => { for (let i = 1; i < 20000; i++) clearInterval(i); document.querySelectorAll('[data-rv]').forEach(e => e.classList.add('in')); });
+  await pg.addStyleTag({ content: '*{transition:none!important;animation:none!important}.js [data-rv]{opacity:1!important;transform:none!important}' });
+  await pg.waitForTimeout(400);
   const info = await pg.evaluate(() => {
     const hs = [...document.querySelectorAll('h1,h2,h3')].map(el => {
       const r = []; const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let n;
