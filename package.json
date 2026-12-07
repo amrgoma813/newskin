@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "npm run css && astro build && pagefind --site dist",
+    "build": "npm run css && astro build && node scripts/check-assets.mjs && pagefind --site dist",
     "preview": "astro preview",
     "astro": "astro",
     "css": "tailwindcss -i ./src/styles.css -o ./public/styles.css --minify",
