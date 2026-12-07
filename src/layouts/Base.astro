@@ -12,10 +12,10 @@ const { title, note, bodyClass = '', desc = 'نيو سكين: تصميمات و�
 <link rel="preload" href="/fonts/cairo-slxvc1ny6hkvangtzmpqdkhzfh5lksscriys.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css">
 <link rel="manifest" href="/manifest.webmanifest">
-<meta name="theme-color" content="#0b2417">
+<meta name="theme-color" content="#153B2D">
 <link rel="apple-touch-icon" href="/icon-180.png">
 <style is:global>
-  :root { --ease: cubic-bezier(.2,.7,.2,1); --dur: 550ms; }
+  :root { --ease: var(--ns-ease); --dur: var(--ns-dur); }
   html { -webkit-text-size-adjust: 100%; }
   body { line-height: 1.6; }
 
@@ -34,7 +34,7 @@ const { title, note, bodyClass = '', desc = 'نيو سكين: تصميمات و�
   .card-frame img { transition: transform 600ms var(--ease); }
   @media (hover: hover) {
     .card-frame:hover img { transform: scale(1.04); }
-    li > a:hover, a.card:hover { box-shadow: 0 12px 28px rgba(6,26,15,.14); }
+    li > a:hover, a.card:hover { box-shadow: 0 12px 28px rgba(21,59,45,.16); }
   }
   @media (hover: none) {
     li > a:active, a.card:active, button:active { transform: scale(.98); }
@@ -43,7 +43,7 @@ const { title, note, bodyClass = '', desc = 'نيو سكين: تصميمات و�
 
   /* focus */
   a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
-    outline: 2px solid #c9a227; outline-offset: 3px; border-radius: 8px;
+    outline: 2px solid var(--ns-gold); outline-offset: 3px; border-radius: 8px;
   }
 
   /* header: solid + 20% shorter after 40px */
@@ -51,8 +51,8 @@ const { title, note, bodyClass = '', desc = 'نيو سكين: تصميمات و�
   header.site-head .head-inner { transition: padding 300ms var(--ease); }
   header.site-head img { transition: height 300ms var(--ease); }
   body.head-over-hero header.site-head { position: fixed; inset-inline: 0; top: 0; background-color: transparent; }
-  body.head-over-hero.is-scrolled header.site-head { background-color: #061a0f; }
-  body.is-scrolled header.site-head { background-color: #061a0f; box-shadow: 0 10px 30px rgba(0,0,0,.28); }
+  body.head-over-hero.is-scrolled header.site-head { background-color: var(--ns-forest); }
+  body.is-scrolled header.site-head { background-color: var(--ns-forest); box-shadow: 0 10px 30px rgba(0,0,0,.28); }
   body.is-scrolled header.site-head .head-inner { padding-block: .35rem; }
   body.is-scrolled header.site-head img { height: 2.4rem; }
 

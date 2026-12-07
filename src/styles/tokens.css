@@ -1,0 +1,94 @@
+/* ============================================================================
+   NewSkin design tokens - direction D "Natural Luxury", chosen by Amr on
+   7 Dec 2026 ("تمام") against three other directions. Cairo is the typeface.
+   This file is the ONLY place a palette or type value is written down.
+   Every surface, in / and in /store/*, reads from here:
+     - Tailwind utilities  -> @theme inline in src/styles.css maps to these
+     - hand-written CSS    -> var(--forest) / var(--gold) aliases below
+   The five spec values are marked "D". Everything else is a derived step of
+   one of them; nothing else may introduce a colour.
+   ========================================================================== */
+:root {
+  /* D palette, exact */
+  --ns-forest: #153B2D;      /* D Forest Green   - header, footer, conversion, primary button */
+  --ns-ivory: #F8F5ED;       /* D Warm Ivory     - page surface, ~63% of a page */
+  --ns-sand: #EAE2D2;        /* D Soft Sand      - banded sections, ~11% */
+  --ns-gold: #C6A66A;        /* D Champagne Gold - hairlines and figures only, ~0.1% */
+  --ns-charcoal: #292D29;    /* D Deep Charcoal  - body ink */
+
+  /* surfaces */
+  --ns-surface: var(--ns-ivory);
+  --ns-surface-raised: #FFFDF8;   /* cards on ivory, one step lighter */
+
+  /* ink */
+  --ns-ink: var(--ns-charcoal);
+  --ns-muted: #5C6159;            /* secondary text on ivory */
+  --ns-muted-2: #74796F;          /* captions, codes */
+  --ns-line: rgba(41, 45, 41, .12);
+  --ns-line-strong: #DED5C4;
+
+  /* forest ramp - 900 is the exact D forest, the others are steps of it */
+  --ns-forest-950: #153B2D;
+  --ns-forest-900: #153B2D;
+  --ns-forest-800: #1B4736;
+  --ns-forest-700: #235341;
+  --ns-forest-600: #2D6350;
+
+  /* gold ramp - 500 is the exact D gold */
+  --ns-gold-300: #E3D5B4;
+  --ns-gold-400: #D5BE92;
+  --ns-gold-500: #C6A66A;
+  --ns-gold-600: #AD8B4E;
+
+  /* ivory ramp */
+  --ns-ivory-50: var(--ns-ivory);
+  --ns-ivory-100: #F2EDE1;
+  --ns-ivory-200: #E9E1D1;
+
+  /* neutrals for text and borders, derived from Deep Charcoal */
+  --ns-neutral-900: #292D29;
+  --ns-neutral-700: #3A403B;
+  --ns-neutral-600: #5C6159;
+  --ns-neutral-500: #74796F;
+  --ns-neutral-400: #8E948A;
+  --ns-neutral-300: #C9C4B4;
+  --ns-neutral-200: #DDD8CA;
+  --ns-neutral-100: #EBE6D9;
+  --ns-neutral-50: #F3EFE5;
+
+  /* type: Cairo 700 headings, 600 labels and buttons, 400 body. No other face. */
+  --ns-font: 'Cairo', ui-sans-serif, system-ui, sans-serif;
+  --ns-w-body: 400;
+  --ns-w-label: 600;
+  --ns-w-head: 700;
+
+  /* on-forest text steps */
+  --ns-onforest: #F1EDE1;
+  --ns-onforest-2: #DCD5C6;
+  --ns-onforest-3: #B5AE9F;
+
+  /* motion + geometry shared by both systems */
+  --ns-ease: cubic-bezier(.2, .7, .2, 1);
+  --ns-dur: 550ms;
+  --ns-radius: 2px;
+  --ns-radius-card: 14px;
+  --ns-shadow: 0 12px 28px rgba(21, 59, 45, .14);
+
+  /* short aliases, so hand-written page CSS reads plainly */
+  --forest: var(--ns-forest);
+  --deep: var(--ns-forest);
+  --cream: var(--ns-ivory);
+  --paper: var(--ns-ivory);
+  --sand: var(--ns-sand);
+  --gold: var(--ns-gold);
+  --gold-l: var(--ns-gold-400);
+  --gold-600: var(--ns-gold-600);
+  --green: var(--ns-forest);
+  --ink: var(--ns-ink);
+  --body: var(--ns-muted);
+  --muted-2: var(--ns-muted-2);
+  --onforest: var(--ns-onforest);
+  --onforest-2: var(--ns-onforest-2);
+  --onforest-3: var(--ns-onforest-3);
+  --line: var(--ns-line);
+}
