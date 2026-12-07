@@ -1,0 +1,52 @@
+/* S3 part 2: the remaining homepage sections from the approved comp.
+   Same tokens, same scoped .page-home surface as the rest of the page CSS. */
+
+/* how it works, four steps */
+.page-home .steps-sec { background: var(--sand); border-block: 1px solid rgba(198, 166, 106, .34); padding: 56px 0; }
+.page-home .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.page-home .steps li { background: var(--ns-surface-raised); border: 1px solid rgba(41, 45, 41, .08); border-radius: 14px; padding: 22px 18px; }
+.page-home .steps i { display: block; font-style: normal; font-size: 12px; font-weight: 600; letter-spacing: .14em; color: var(--gold-600); }
+.page-home .steps b { display: block; margin-top: 10px; font-size: 16px; font-weight: 700; color: var(--ink); }
+.page-home .steps p { margin-top: 8px; font-size: 13px; line-height: 1.8; color: var(--ns-muted); }
+
+/* ideas gallery: illustrative places, said plainly under the grid */
+.page-home .ideas { padding: 60px 0 70px; background: var(--paper); }
+.page-home .gal { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.page-home .gal img { width: 100%; height: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 14px; background: var(--sand); }
+.page-home .gnote { margin-top: 16px; font-size: 11.5px; line-height: 1.9; color: var(--muted-2); }
+
+/* before / after: renders only when src/data/before-after.json has entries */
+.page-home .ba-sec { padding: 60px 0; background: var(--paper); }
+.page-home .bagrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.page-home .bapair { margin: 0; }
+.page-home .bapair img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 14px; }
+.page-home .bapair figcaption { margin-top: 10px; font-size: 12px; color: var(--ns-muted); }
+
+/* materials row, his exact prices and conditions */
+.page-home .mats { padding: 60px 0 70px; background: var(--paper); }
+.page-home .matlist { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.page-home .matlist li { background: var(--ns-surface-raised); border: 1px solid var(--ns-line-strong); border-radius: 14px; padding: 20px; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.page-home .matlist span { font-size: 14px; font-weight: 700; color: var(--ink); }
+.page-home .matlist em { display: block; margin-top: 4px; font-style: normal; font-size: 11px; font-weight: 600; color: var(--ns-muted); }
+.page-home .matlist b { font-size: 22px; font-weight: 700; color: var(--gold-600); white-space: nowrap; }
+.page-home .matlist b i { font-style: normal; font-size: 11px; font-weight: 600; color: var(--ns-muted); }
+.page-home .matnote { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 12px; color: var(--ns-muted); }
+.page-home .matnote .bulk { flex-basis: 100%; margin-top: 8px; padding-top: 10px; border-top: 1px dashed var(--ns-gold-300); font-weight: 600; color: var(--forest); }
+
+/* the trust strip sits right above the sand conversion block, so it stays light */
+.page-home .trust { background: var(--paper); }
+
+@media (max-width: 1100px) {
+  .page-home .steps { grid-template-columns: repeat(2, 1fr); }
+  .page-home .matlist { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 760px) {
+  .page-home .steps-sec { padding: 34px 0 40px; }
+  .page-home .ideas, .page-home .mats, .page-home .ba-sec { padding: 36px 0 44px; }
+  .page-home .steps { grid-template-columns: 1fr; gap: 10px; }
+  .page-home .steps li { padding: 16px; }
+  .page-home .gal { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .page-home .matlist li { padding: 16px; }
+  .page-home .matlist b { font-size: 19px; }
+}

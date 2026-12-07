@@ -3,7 +3,21 @@ const title = 'نيو سكين - تجديد الأسطح بدون تكسير';
 const desc = 'نيو سكين: تصميمات ورق حائط وفينيل بأشكال وألوان مختلفة، وتفصيل على مقاس الحيط. دمياط.';
 // Conversion block variant: 'forest' (default) or 'sand'. Amr picks; the other
 // value is a one-line switch, nothing else changes.
-const CONVERSION = 'forest';
+const CONVERSION = 'sand';
+// Real matched before/after pairs only. Empty file = the section renders nothing.
+import beforeAfter from '../data/before-after.json';
+const WA = 'https://wa.me/201021738940';
+const WA_ASK = WA + '?text=' + encodeURIComponent('السلام عليكم، عايز أعرف سعر الخامة والمقاس.');
+const CALL = 'tel:+201021738940';
+// Illustrative places, not NewSkin jobs. The caption under the grid says so.
+const ideas = [
+  { src: '/img/places/living.webp', alt: 'صالون بأثاث خشبي وحيطة سادة' },
+  { src: '/img/places/wall-plain.jpg', alt: 'حيطة سادة بإضاءة نهارية' },
+  { src: '/img/places/kids.webp', alt: 'غرفة أطفال بإضاءة هادية' },
+  { src: '/img/places/walls.webp', alt: 'حيطة عليها نقشة' },
+  { src: '/img/places/furniture.webp', alt: 'وحدة أثاث خشبية على حيطة' },
+  { src: '/img/places/appliances.webp', alt: 'تلاجة وغسالة في مطبخ' },
+];
 ---
 <!doctype html>
 <html lang="ar" dir="rtl">
@@ -87,7 +101,6 @@ const CONVERSION = 'forest';
     </div>
   </div>
 </section>
-
 <section class="places">
   <div class="wrap">
     <div class="head" data-rv>
@@ -117,7 +130,81 @@ const CONVERSION = 'forest';
     </div>
   </div>
 </section>
+<section class="latest" id="latest">
+  <div class="wrap">
+    <div class="head" data-rv>
+      <div>
+        <div class="eyebrow">أحدث التصميمات</div>
+        <h2>اختار من المكتبة<span class="rule"></span></h2>
+      </div>
+      <a class="more" href="/store/category/">كل التصميمات</a>
+    </div>
+    <div class="grid6d">
+      <a class="dcard" href="/store/design/NS-ARB-0002/"><img loading="lazy" decoding="async" src="/img/designs/emerald-damask-card-400.webp" alt="دامسك زمردي" width="400" height="400"><span class="meta"><b>دامسك زمردي</b><span>NS-ARB-0002</span></span></a>
+      <a class="dcard" href="/store/design/NS-GEO-0001/"><img loading="lazy" decoding="async" src="/img/designs/gold-geo-card-400.webp" alt="هندسي ذهبي" width="400" height="400"><span class="meta"><b>هندسي ذهبي</b><span>NS-GEO-0001</span></span></a>
+      <a class="dcard" href="/store/design/NS-MRB-0001/"><img loading="lazy" decoding="async" src="/img/designs/marble-cream-card-400.webp" alt="رخام كريمي" width="400" height="400"><span class="meta"><b>رخام كريمي</b><span>NS-MRB-0001</span></span></a>
+      <a class="dcard" href="/store/design/NS-FLR-0001/"><img loading="lazy" decoding="async" src="/img/designs/floral-ivory-card-400.webp" alt="زهور عاجية" width="400" height="400"><span class="meta"><b>زهور عاجية</b><span>NS-FLR-0001</span></span></a>
+      <a class="dcard" href="/store/design/NS-TRZ-0001/"><img loading="lazy" decoding="async" src="/img/designs/terrazzo-card-400.webp" alt="تيرازو فاتح" width="400" height="400"><span class="meta"><b>تيرازو فاتح</b><span>NS-TRZ-0001</span></span></a>
+      <a class="dcard" href="/store/design/NS-ARB-0001/"><img loading="lazy" decoding="async" src="/img/designs/arabesque-card-400.webp" alt="أرابيسك داكن" width="400" height="400"><span class="meta"><b>أرابيسك داكن</b><span>NS-ARB-0001</span></span></a>
+    </div>
+    <p class="micro">الخامات والأسعار بتظهر بعد اختيار التصميم والمقاس.</p>
+  </div>
+</section>
 
+<section class="steps-sec">
+  <div class="wrap">
+    <div class="head" data-rv>
+      <div>
+        <div class="eyebrow">إزاي بنشتغل</div>
+        <h2>أربع خطوات من الصورة للتركيب<span class="rule"></span></h2>
+      </div>
+    </div>
+    <ol class="steps">
+      <li data-rv><i>01</i><b>ابعت صورة المكان</b><p>وحدّد المقاسات على واتساب.</p></li>
+      <li data-rv><i>02</i><b>تصميم ومعاينة</b><p>نعملك التصميم ونعدّل براحتك.</p></li>
+      <li data-rv><i>03</i><b>نعتمد الخامة والسعر</b><p>قبل أي تنفيذ.</p></li>
+      <li data-rv><i>04</i><b>التنفيذ والتركيب</b><p>التركيب منفصل عن سعر المتر.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="ideas">
+  <div class="wrap">
+    <div class="head" data-rv>
+      <div>
+        <h2>أفكار تنفيذ<span class="rule"></span></h2>
+      </div>
+      <a class="more" href="/store/try/">جرّب تصميمك على صورتك</a>
+    </div>
+    <div class="gal">
+      {ideas.map((g) => (
+        <img loading="lazy" decoding="async" src={g.src} alt={g.alt} width="800" height="640" data-rv />
+      ))}
+    </div>
+    <p class="gnote">صور توضيحية لأماكن ممكن ننفّذ فيها. مش مشاريع عملاء ومش شغلنا.</p>
+  </div>
+</section>
+
+{beforeAfter.length > 0 && (
+  <section class="ba-sec">
+    <div class="wrap">
+      <div class="head" data-rv>
+        <div>
+          <div class="eyebrow">قبل وبعد</div>
+          <h2>نفس المكان، بعد التنفيذ<span class="rule"></span></h2>
+        </div>
+      </div>
+      <div class="bagrid">
+        {beforeAfter.map((pair) => (
+          <figure class="bapair" data-rv>
+            <img src={pair.before} alt={pair.alt} loading="lazy" decoding="async" width="800" height="600" />
+            <figcaption>{pair.caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
 <section class="two">
   <div class="wrap">
     <div class="twogrid">
@@ -141,8 +228,37 @@ const CONVERSION = 'forest';
         </div>
         <div class="studio-photo"><img loading="lazy" decoding="async" src="/img/places/walls.webp" alt="حيطة عليها ورق حائط بنقشة" width="1600" height="1200"></div>
       </div>
+    </div>
+  </div>
+</section>
 
-      {/* The قبل/بعد block is parked, not deleted. Its CSS (.ba, .ba-after, .ba-line, .ba-grip, .ba-tag, .ba-range) and the [data-ba] script stay in this file, unused, until Amr names a genuine matched pair. Do not put stock or unpaired photos back in it. */}
+<section class="mats">
+  <div class="wrap">
+    <div class="head" data-rv>
+      <div>
+        <div class="eyebrow">الخامات والأسعار</div>
+        <h2>السعر للمتر المربع<span class="rule"></span></h2>
+      </div>
+      <a class="more" href={WA_ASK}>اسأل عن مقاسك على واتساب</a>
+    </div>
+    <ul class="matlist">
+      <li data-rv>
+        <span>فينيل بالسلوفان<em>أسمك ومقاوم للماء</em></span>
+        <b>300 <i>جنيه / م²</i></b>
+      </li>
+      <li data-rv>
+        <span>فينيل من غير سلوفان</span>
+        <b>من 250 <i>جنيه / م²</i></b>
+      </li>
+      <li data-rv>
+        <span>بنر<em>يُثبّت بالغراء</em></span>
+        <b>150 <i>جنيه / م²</i></b>
+      </li>
+    </ul>
+    <div class="matnote">
+      <p>التركيب غير مشمول في سعر المتر.</p>
+      <p>الشحن يُحسب حسب المحافظة.</p>
+      <p class="bulk">في أسعار خاصة للكميات الكبيرة، كلّمنا</p>
     </div>
   </div>
 </section>
@@ -158,35 +274,12 @@ const CONVERSION = 'forest';
     </div>
   </div>
 </section>
-
-<section class="latest" id="latest">
-  <div class="wrap">
-    <div class="head" data-rv>
-      <div>
-        <div class="eyebrow">أحدث التصميمات</div>
-        <h2>اختار من المكتبة<span class="rule"></span></h2>
-      </div>
-      <a class="more" href="/store/category/">كل التصميمات</a>
-    </div>
-    <div class="grid6d">
-      <a class="dcard" href="/store/design/NS-ARB-0002/"><img loading="lazy" decoding="async" src="/img/designs/emerald-damask-card-400.webp" alt="دامسك زمردي" width="400" height="400"><span class="meta"><b>دامسك زمردي</b><span>NS-ARB-0002</span></span></a>
-      <a class="dcard" href="/store/design/NS-GEO-0001/"><img loading="lazy" decoding="async" src="/img/designs/gold-geo-card-400.webp" alt="هندسي ذهبي" width="400" height="400"><span class="meta"><b>هندسي ذهبي</b><span>NS-GEO-0001</span></span></a>
-      <a class="dcard" href="/store/design/NS-MRB-0001/"><img loading="lazy" decoding="async" src="/img/designs/marble-cream-card-400.webp" alt="رخام كريمي" width="400" height="400"><span class="meta"><b>رخام كريمي</b><span>NS-MRB-0001</span></span></a>
-      <a class="dcard" href="/store/design/NS-FLR-0001/"><img loading="lazy" decoding="async" src="/img/designs/floral-ivory-card-400.webp" alt="زهور عاجية" width="400" height="400"><span class="meta"><b>زهور عاجية</b><span>NS-FLR-0001</span></span></a>
-      <a class="dcard" href="/store/design/NS-TRZ-0001/"><img loading="lazy" decoding="async" src="/img/designs/terrazzo-card-400.webp" alt="تيرازو فاتح" width="400" height="400"><span class="meta"><b>تيرازو فاتح</b><span>NS-TRZ-0001</span></span></a>
-      <a class="dcard" href="/store/design/NS-ARB-0001/"><img loading="lazy" decoding="async" src="/img/designs/arabesque-card-400.webp" alt="أرابيسك داكن" width="400" height="400"><span class="meta"><b>أرابيسك داكن</b><span>NS-ARB-0001</span></span></a>
-    </div>
-    <p class="micro">الخامات والأسعار بتظهر بعد اختيار التصميم والمقاس.</p>
-  </div>
-</section>
-
 <section class:list={['close', CONVERSION === 'sand' && 'close--sand']}>
   <div class="bg"><img loading="lazy" decoding="async" src="/img/kitchen-work.webp" alt="" width="1200" height="800"></div>
   <div class="wrap inner">
     <div>
       <h2>جاهز لتجديد مساحتك؟</h2>
       <p>ابعت مقاساتك وصورة المكان على واتساب. هنرد عليك بالتصميم والسعر قبل أي تنفيذ.</p>
-      <p class="price"><b>من 250 جنيه للمتر المربع</b><span>والتركيب منفصل عن سعر المتر.</span></p>
     </div>
     <a class="call" href="https://wa.me/201021738940?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A7%D9%84%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1%20%D9%88%D8%A7%D9%84%D9%85%D9%82%D8%A7%D8%B3%D8%A7%D8%AA." target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1-4.2A8 8 0 1 1 20 12z"></path></svg>

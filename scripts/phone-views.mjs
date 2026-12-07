@@ -1,0 +1,12 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch();
+const ctx = await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:2,isMobile:true,hasTouch:true});
+const p = await ctx.newPage();
+await p.goto('http://127.0.0.1:8899/',{waitUntil:'networkidle'});
+await p.evaluate(()=>document.querySelectorAll('[data-rv]').forEach(e=>e.classList.add('in')));
+await p.waitForTimeout(900);
+await p.screenshot({path:'previews/final-390-top.png'});
+await p.evaluate(()=>window.scrollTo(0,document.body.scrollHeight));
+await p.waitForTimeout(1200);
+await p.screenshot({path:'previews/final-390-bottom.png'});
+await b.close();
