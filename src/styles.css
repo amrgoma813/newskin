@@ -8,6 +8,7 @@
 @import "./styles/tokens.css";
 @import "tailwindcss";
 @import "./styles/home.css";
+@import "./styles/home-s3.css";
 
 @source "./**/*.astro";
 

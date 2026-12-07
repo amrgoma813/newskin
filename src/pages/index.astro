@@ -1,6 +1,9 @@
 ---
 const title = 'نيو سكين - تجديد الأسطح بدون تكسير';
 const desc = 'نيو سكين: تصميمات ورق حائط وفينيل بأشكال وألوان مختلفة، وتفصيل على مقاس الحيط. دمياط.';
+// Conversion block variant: 'forest' (default) or 'sand'. Amr picks; the other
+// value is a one-line switch, nothing else changes.
+const CONVERSION = 'forest';
 ---
 <!doctype html>
 <html lang="ar" dir="rtl">
@@ -62,28 +65,26 @@ const desc = 'نيو سكين: تصميمات ورق حائط وفينيل بأ�
 </nav></header>
 
 <section class="hero" data-carousel>
-  <div class="slides">
-    <div class="slide on"><img src="/img/hero-kitchen.webp" alt="مطبخ حديث بدواليب خشب وجزيرة رخام" width="1880" height="1005" fetchpriority="high"></div>
-    <div class="slide"><img loading="lazy" decoding="async" src="/img/places/murals.webp" alt="صالون بجدارية ذهبية على الحيطة" width="800" height="640"></div>
-    <div class="slide"><img src="/img/hero-kids.webp" alt="غرفة أطفال بورق حائط نباتي" width="1600" height="670"></div>
-  </div>
-  <div class="hero-copy">
-    <div class="wrap" style="width:100%">
-      <div class="inner">
-        <div class="kicker"><span></span> تصميم + تنفيذ + تركيب</div>
-        <h1>نجدد شكل بيتك<em>من غير تكسير</em></h1>
-        <p class="lede">مطابخ، تلاجات وغسالات وتكييفات، ورق حائط لغرف الأطفال، وتصميمات طبيعية أو أي تصميم تحبه. بنغيّر شكل المكان بدل ما تغيّر المكان.</p>
-        <div class="hero-act">
-          <a class="btn btn-on-dark" href="/store/category/">اكتشف التصميمات</a>
-          <a class="btn btn-ghost" href="/store/custom/">صمّم بنفسك</a>
-        </div>
-      </div>
+  <div class="t">
+    <div class="kicker"><span></span> تصميم + تنفيذ + تركيب</div>
+    <h1>نجدد شكل بيتك<em>من غير تكسير</em></h1>
+    <p class="lede">مطابخ، تلاجات وغسالات وتكييفات، ورق حائط لغرف الأطفال، وتصميمات طبيعية أو أي تصميم تحبه. بنغيّر شكل المكان بدل ما تغيّر المكان.</p>
+    <div class="hero-act">
+      <a class="btn btn-primary" href="/store/category/">اكتشف التصميمات</a>
+      <a class="btn btn-outline" href="/store/custom/">صمّم بنفسك</a>
+    </div>
+    <div class="hero-nav">
+      <span class="arrow" data-prev aria-label="السابق"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+      <span class="dots"><i class="on"></i><i></i><i></i></span>
+      <span class="arrow" data-next aria-label="التالي"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
     </div>
   </div>
-  <div class="hero-nav">
-    <span class="arrow" data-prev aria-label="السابق"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
-    <span class="dots"><i class="on"></i><i></i><i></i></span>
-    <span class="arrow" data-next aria-label="التالي"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+  <div class="p">
+    <div class="slides">
+      <div class="slide on"><img src="/img/hero-kitchen.webp" alt="مطبخ حديث بدواليب خشب وجزيرة رخام" width="1880" height="1005" fetchpriority="high"></div>
+      <div class="slide"><img loading="lazy" decoding="async" src="/img/places/murals.webp" alt="صالون بجدارية ذهبية على الحيطة" width="800" height="640"></div>
+      <div class="slide"><img src="/img/hero-kids.webp" alt="غرفة أطفال بورق حائط نباتي" width="1600" height="670"></div>
+    </div>
   </div>
 </section>
 
@@ -179,7 +180,7 @@ const desc = 'نيو سكين: تصميمات ورق حائط وفينيل بأ�
   </div>
 </section>
 
-<section class="close">
+<section class:list={['close', CONVERSION === 'sand' && 'close--sand']}>
   <div class="bg"><img loading="lazy" decoding="async" src="/img/kitchen-work.webp" alt="" width="1200" height="800"></div>
   <div class="wrap inner">
     <div>

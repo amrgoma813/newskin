@@ -1,0 +1,88 @@
+/* S3 layer: the split hero from the approved D comp.
+   Loaded after home.css, same .page-home scope, same D tokens.
+   The carousel stays (same data attributes, same JS); it now runs inside the
+   photo panel instead of behind the headline. */
+
+.page-home .hero {
+  display: grid;
+  grid-template-columns: 1fr 1.12fr;
+  min-height: 600px;
+  background: var(--paper);
+  border-bottom: 1px solid var(--ns-line-strong);
+  position: relative;
+  isolation: auto;
+  overflow: visible;
+}
+.page-home .hero .t {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 70px 40px 100px max(40px, calc((100vw - 1360px) / 2 + 40px));
+}
+.page-home .hero .kicker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .02em;
+  color: var(--ns-muted);
+}
+.page-home .hero .kicker span { width: 34px; height: 1px; background: var(--gold); display: block; }
+.page-home .hero h1 {
+  color: var(--ink);
+  font-size: 56px;
+  line-height: 1.25;
+  margin: 18px 0;
+}
+.page-home .hero h1 em { display: block; font-size: inherit; margin-top: 0; color: var(--ns-muted); }
+.page-home .hero .lede { color: var(--ns-muted); margin-top: 0; font-size: 17px; line-height: 1.85; max-width: 30em; }
+.page-home .hero-act { margin-top: 32px; gap: 12px; }
+
+.page-home .hero .p { position: relative; overflow: hidden; background: var(--sand); }
+.page-home .hero .p .slides { position: absolute; inset: 0; height: auto; }
+.page-home .hero .slide:after { background: none; }
+.page-home .hero .slide img { width: 100%; height: 100%; object-fit: cover; }
+
+.page-home .hero-nav {
+  position: absolute;
+  bottom: 26px;
+  inset-inline-start: 40px;
+  inset-inline-end: auto;
+  z-index: 3;
+}
+.page-home .hero-nav .arrow { border: 1px solid rgba(41, 45, 41, .28); background: rgba(255, 253, 248, .9); }
+.page-home .hero-nav .arrow svg { stroke: var(--ink); }
+.page-home .hero-nav .dots i { background: rgba(41, 45, 41, .22); }
+.page-home .hero-nav .dots i.on { background: var(--gold); }
+
+@media (max-width: 1100px) {
+  .page-home .hero h1 { font-size: 44px; }
+  .page-home .hero .t { padding: 54px 26px 92px; }
+  .page-home .hero .p { min-height: 420px; }
+}
+
+@media (max-width: 760px) {
+  .page-home .hero { grid-template-columns: 1fr; min-height: 0; }
+  .page-home .hero .t { order: 1; padding: 34px 18px 76px; }
+  .page-home .hero .p { order: 2; min-height: 320px; }
+  .page-home .hero h1 { font-size: 38px; line-height: 1.3; margin: 14px 0; }
+  .page-home .hero .lede { font-size: 14.5px; line-height: 1.8; }
+  .page-home .hero .slide img { filter: none; }
+  .page-home .hero-nav { inset-inline-start: 18px; bottom: 14px; }
+}
+
+.page-home .btn-outline { background: transparent; color: var(--ink); border-color: rgba(41,45,41,.35); }
+
+/* Conversion block, sand variant. Same block, same words, same prices:
+   only the surface changes, so the two renders are directly comparable. */
+.page-home .close--sand { background: var(--sand); color: var(--ink); }
+.page-home .close--sand .bg img { opacity: .16; }
+.page-home .close--sand .bg:after { background: linear-gradient(to left, rgba(234, 226, 210, .97), rgba(234, 226, 210, .84)); }
+.page-home .close--sand h2 { color: var(--ink); }
+.page-home .close--sand p { color: var(--ns-muted); }
+.page-home .close--sand .call { background: var(--forest); color: var(--cream); }
+.page-home .close--sand .call svg { stroke: var(--cream); }
+.page-home .close--sand .price b { color: var(--gold-600); }
+.page-home .close--sand .price span { color: var(--ns-muted-2); }
