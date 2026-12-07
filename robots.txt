@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://amrgoma813.github.io/newskin/sitemap.xml
