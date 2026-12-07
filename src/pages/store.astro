@@ -70,12 +70,12 @@ const paths = {
         <button class="grid h-9 w-9 place-items-center rounded-md ring-1 ring-white/20 md:hidden" aria-label="القائمة">
           <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
         </button>
-        <div class="hidden items-center gap-2 rounded-full bg-white/5 px-4 py-2 ring-1 ring-white/10 sm:flex">
+        <div class="hidden items-center gap-2 rounded-sm bg-white/5 px-4 py-2 ring-1 ring-white/10 sm:flex">
           <Icon d={paths.search} cls="h-4 w-4 text-stone-300" />
           <span class="text-[12px] text-stone-300">ابحث عن تصميم أو خدمة</span>
         </div>
         <div class="flex items-center gap-3 text-stone-200">
-          <span class="relative"><Icon d={paths.cart} cls="h-5 w-5" /><span class="absolute -top-2 -right-2 grid h-4 w-4 place-items-center rounded-full bg-gold-500 text-[9px] font-bold text-forest-950">0</span></span>
+          <span class="relative"><Icon d={paths.cart} cls="h-5 w-5" /><span class="absolute -top-2 -right-2 grid h-4 w-4 place-items-center rounded-sm bg-gold-500 text-[9px] font-bold text-forest-950">0</span></span>
           <Icon d={paths.heart} cls="h-5 w-5" />
           <Icon d={paths.user} cls="h-5 w-5" />
         </div>
@@ -99,11 +99,11 @@ const paths = {
       <h1 class="max-w-2xl text-3xl font-extrabold leading-[1.25] text-ivory-50 md:text-5xl">نغيّر شكل أي سطح<br />بدون تكسير</h1>
       <p class="mt-4 max-w-xl text-sm leading-7 text-ivory-100/90 md:text-base">فينيل وورق حائط للجدران والمطابخ والأجهزة والأثاث. تصميمات جاهزة أو تصميم مخصص باسمك، وتركيب نظيف من غير فك ولا تكسير.</p>
       <div class="mt-7 flex flex-wrap gap-3">
-        <a href="#designs" class="flex items-center gap-2 rounded-full border border-gold-500 px-6 py-3 text-sm font-bold text-gold-300">
+        <a href="#designs" class="flex items-center gap-2 rounded-sm border border-gold-500 px-6 py-3 text-sm font-bold text-gold-300">
           <Icon d={paths.sparkle} cls="h-4 w-4" /> اكتشف التصميمات
           <Icon d={paths.arrowLeft} cls="h-4 w-4" />
         </a>
-        <a href="#studio" class="flex items-center gap-2 rounded-full bg-forest-800 px-6 py-3 text-sm font-bold text-white ring-1 ring-white/15">
+        <a href="#studio" class="flex items-center gap-2 rounded-sm bg-forest-800 px-6 py-3 text-sm font-bold text-white ring-1 ring-white/15">
           صمّم بنفسك <Icon d={paths.upload} cls="h-4 w-4" />
         </a>
       </div>
@@ -125,17 +125,17 @@ const paths = {
           <span class="absolute bottom-0 right-0 h-[2px] w-16 bg-gold-500"></span>
         </h2>
         <div class="hidden gap-2 text-forest-900 md:flex">
-          <span class="grid h-9 w-9 place-items-center rounded-full ring-1 ring-forest-900/20"><Icon d={paths.arrowLeft} cls="h-4 w-4" /></span>
-          <span class="grid h-9 w-9 place-items-center rounded-full ring-1 ring-forest-900/20"><Icon d={paths.arrowLeft} cls="h-4 w-4 rotate-180" /></span>
+          <span class="grid h-9 w-9 place-items-center rounded-sm ring-1 ring-forest-900/20"><Icon d={paths.arrowLeft} cls="h-4 w-4" /></span>
+          <span class="grid h-9 w-9 place-items-center rounded-sm ring-1 ring-forest-900/20"><Icon d={paths.arrowLeft} cls="h-4 w-4 rotate-180" /></span>
         </div>
       </div>
       <ul class="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
         {places.map((p) => (
-          <li class="card-frame group relative overflow-hidden rounded-xl"><a href={p.href}>
+          <li class="card-frame group relative overflow-hidden rounded-sm"><a href={p.href}>
             <img src={p.img} alt="" class="h-32 w-full object-cover transition group-hover:scale-105" />
             <div class="absolute inset-x-0 bottom-0 flex items-center justify-between bg-forest-950/85 px-3 py-2">
               <span class="text-xs font-bold text-gold-300">{p.t}</span>
-              <span class="grid h-6 w-6 place-items-center rounded-full bg-gold-500/20 text-gold-300"><Icon d={paths.arrowLeft} cls="h-3 w-3" /></span>
+              <span class="grid h-6 w-6 place-items-center rounded-sm bg-gold-500/20 text-gold-300"><Icon d={paths.arrowLeft} cls="h-3 w-3" /></span>
             </div></a>
           </li>
         ))}
@@ -146,14 +146,14 @@ const paths = {
   <!-- studio -->
   <section data-reveal class="bg-ivory-50 pb-14">
     <div class="mx-auto grid max-w-[1360px] gap-6 px-5 lg:grid-cols-[1fr_0.85fr]">
-      <div class="relative order-2 overflow-hidden rounded-2xl border border-gold-300 lg:order-1">
+      <div class="relative order-2 overflow-hidden rounded-sm border border-gold-300 lg:order-1">
         <img src="/img/kitchen-work.jpg" alt="مطبخ أبيض بجزيرة رخام وإضاءة معلقة" class="h-full min-h-[320px] w-full object-cover" />
         <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-forest-950/90 to-transparent p-5">
           <p class="text-sm font-bold text-ivory-50">بنشتغل على المطابخ والدواليب والأجهزة</p>
           <p class="mt-1 text-[11px] leading-5 text-ivory-100/80">تصميم على المقاس، وخامة تتشال من غير تكسير.</p>
         </div>
       </div>
-      <div id="studio" class="order-1 overflow-hidden rounded-2xl border border-gold-300 bg-ivory-100 p-6 md:p-8 lg:order-2">
+      <div id="studio" class="order-1 overflow-hidden rounded-sm border border-gold-300 bg-ivory-100 p-6 md:p-8 lg:order-2">
         <h2 class="text-xl font-extrabold text-forest-950 md:text-2xl">استوديو التصميم المخصص</h2>
         <p class="mt-3 text-sm leading-7 text-forest-900/80">ارفع صورتك أو اختار تصميم .. ودعنا نضيف لمسة الخامة.</p>
         <ul class="mt-5 space-y-3 text-sm font-semibold text-forest-900">
@@ -161,14 +161,14 @@ const paths = {
           <li class="flex items-center gap-3"><Icon d={paths.sizes} cls="h-5 w-5 text-gold-500" /> حدّد المقاسات</li>
           <li class="flex items-center gap-3"><Icon d={paths.eye} cls="h-5 w-5 text-gold-500" /> شاهد المعاينة</li>
         </ul>
-        <a href={WA} class="mt-6 inline-flex items-center gap-2 rounded-full bg-forest-900 px-6 py-3 text-sm font-bold text-ivory-50">ابدأ الآن <Icon d={paths.sparkle} cls="h-4 w-4 text-gold-400" /></a>
-        <div class="relative mt-6 overflow-hidden rounded-xl">
+        <a href={WA} class="mt-6 inline-flex items-center gap-2 rounded-sm bg-forest-900 px-6 py-3 text-sm font-bold text-ivory-50">ابدأ الآن <Icon d={paths.sparkle} cls="h-4 w-4 text-gold-400" /></a>
+        <div class="relative mt-6 overflow-hidden rounded-sm">
           <img src="/img/studio.jpg" alt="صالون فاتح فيه جدار عليه لوحة كبيرة" class="h-44 w-full object-cover" />
-          <div class="absolute bottom-3 right-3 flex items-center gap-1.5 rounded-full bg-forest-950/85 px-2.5 py-1.5 ring-1 ring-white/20">
-            <span class="h-4 w-4 rounded-full bg-[#c9a227]"></span>
-            <span class="h-4 w-4 rounded-full bg-[#0b2417]"></span>
-            <span class="h-4 w-4 rounded-full bg-[#faf6ec]"></span>
-            <span class="h-4 w-4 rounded-full bg-[#8c6a4a]"></span>
+          <div class="absolute bottom-3 right-3 flex items-center gap-1.5 rounded-sm bg-forest-950/85 px-2.5 py-1.5 ring-1 ring-white/20">
+            <span class="h-4 w-4 rounded-sm bg-[#c9a227]"></span>
+            <span class="h-4 w-4 rounded-sm bg-[#0b2417]"></span>
+            <span class="h-4 w-4 rounded-sm bg-[#faf6ec]"></span>
+            <span class="h-4 w-4 rounded-sm bg-[#8c6a4a]"></span>
             <span class="mr-1 text-[10px] font-bold text-stone-200">لوحة الألوان</span>
           </div>
         </div>
@@ -192,23 +192,23 @@ const paths = {
   <!-- price per square metre -->
   <section data-reveal class="bg-ivory-50 pb-2 pt-10">
     <div class="mx-auto max-w-[1360px] px-5">
-      <div class="rounded-2xl border border-gold-300 bg-white p-5 md:p-6">
+      <div class="rounded-sm border border-gold-300 bg-white p-5 md:p-6">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <h2 class="text-lg font-extrabold text-forest-950 md:text-xl">السعر للمتر المربع</h2>
-          <a href={WA} class="rounded-full bg-forest-900 px-5 py-2.5 text-[12px] font-bold text-white">اسأل عن مقاسك على واتساب</a>
+          <a href={WA} class="rounded-sm bg-forest-900 px-5 py-2.5 text-[12px] font-bold text-white">اسأل عن مقاسك على واتساب</a>
         </div>
         <ul class="mt-4 grid gap-3 sm:grid-cols-3">
-          <li class="flex items-center justify-between gap-3 rounded-xl bg-ivory-100 px-4 py-3 ring-1 ring-stone-200">
+          <li class="flex items-center justify-between gap-3 rounded-sm bg-ivory-100 px-4 py-3 ring-1 ring-stone-200">
             <span class="text-[13px] font-bold text-forest-900">فينيل بالسلوفان
               <span class="block text-[10px] font-semibold text-stone-600">أسمك ومقاوم للماء</span>
             </span>
             <span class="shrink-0 text-lg font-extrabold text-forest-950">300 <span class="text-[11px] font-semibold text-stone-600">جنيه / م²</span></span>
           </li>
-          <li class="flex items-center justify-between gap-3 rounded-xl bg-ivory-100 px-4 py-3 ring-1 ring-stone-200">
+          <li class="flex items-center justify-between gap-3 rounded-sm bg-ivory-100 px-4 py-3 ring-1 ring-stone-200">
             <span class="text-[13px] font-bold text-forest-900">فينيل من غير سلوفان</span>
             <span class="shrink-0 text-lg font-extrabold text-forest-950">من 250 <span class="text-[11px] font-semibold text-stone-600">جنيه / م²</span></span>
           </li>
-          <li class="flex items-center justify-between gap-3 rounded-xl bg-ivory-100 px-4 py-3 ring-1 ring-stone-200">
+          <li class="flex items-center justify-between gap-3 rounded-sm bg-ivory-100 px-4 py-3 ring-1 ring-stone-200">
             <span class="text-[13px] font-bold text-forest-900">بنر
               <span class="block text-[10px] font-semibold text-stone-600">يُثبّت بالغراء</span>
             </span>
@@ -232,13 +232,13 @@ const paths = {
           <span class="absolute bottom-0 right-0 h-[2px] w-16 bg-gold-500"></span>
         </h2>
         <div class="hidden gap-2 text-forest-900 md:flex">
-          <span class="grid h-9 w-9 place-items-center rounded-full ring-1 ring-forest-900/20"><Icon d={paths.arrowLeft} cls="h-4 w-4" /></span>
-          <span class="grid h-9 w-9 place-items-center rounded-full ring-1 ring-forest-900/20"><Icon d={paths.arrowLeft} cls="h-4 w-4 rotate-180" /></span>
+          <span class="grid h-9 w-9 place-items-center rounded-sm ring-1 ring-forest-900/20"><Icon d={paths.arrowLeft} cls="h-4 w-4" /></span>
+          <span class="grid h-9 w-9 place-items-center rounded-sm ring-1 ring-forest-900/20"><Icon d={paths.arrowLeft} cls="h-4 w-4 rotate-180" /></span>
         </div>
       </div>
       <ul class="mt-6 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6">
         {designs.map((d) => (
-          <li class="card-frame relative overflow-hidden rounded-xl bg-white ring-1 ring-stone-200">
+          <li class="card-frame relative overflow-hidden rounded-sm bg-white ring-1 ring-stone-200">
             <a href={`/store/design/${d.code}/`}>
             <img src={d.img.replace(/\.jpg$/, '-card-400.webp')} srcset={`${d.img.replace(/\.jpg$/, '-card-400.webp')} 400w, ${d.img.replace(/\.jpg$/, '-card.webp')} 800w`} sizes="(min-width: 768px) 22vw, 45vw" alt="" width="800" height="800" class="aspect-square w-full object-cover" loading="lazy" decoding="async" />
             <div class="px-3 py-2">
@@ -261,7 +261,7 @@ const paths = {
         <h2 class="text-xl font-extrabold text-white md:text-2xl">جاهز لتجديد مساحتك؟</h2>
         <p class="mt-1 text-sm text-stone-200">تواصل معنا الآن واحصل على استشارة مجانية</p>
       </div>
-      <a href={WA} class="flex items-center gap-3 rounded-full bg-ivory-50 px-6 py-3 text-sm font-bold text-forest-900">
+      <a href={WA} class="flex items-center gap-3 rounded-sm bg-ivory-50 px-6 py-3 text-sm font-bold text-forest-900">
         <Icon d={paths.whatsapp} cls="h-5 w-5" /> <span dir="ltr">01021738940</span>
       </a>
     </div>

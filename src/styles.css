@@ -61,6 +61,14 @@
   --color-brand-600: var(--ns-forest-700);
   --color-brand-700: var(--ns-forest-700);
   --color-brand-900: var(--ns-forest);
+
+  /* D geometry: 2px corners, no pills */
+  --radius-sm: var(--ns-radius);
+  --radius-md: var(--ns-radius);
+  --radius-lg: var(--ns-radius);
+  --radius-xl: var(--ns-radius);
+  --radius-2xl: var(--ns-radius);
+  --radius-3xl: var(--ns-radius);
 }
 
 /* ---- shared components (both systems) ---------------------------------- */

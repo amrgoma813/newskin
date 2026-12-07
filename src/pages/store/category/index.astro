@@ -27,7 +27,7 @@ const chips = ['الكل', ...Array.from(new Set(groups))];
       <ul class="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-5">
         {categories.map((c) => (
           <li>
-            <a href={`/store/category/${c.slug}/`} class="flex h-full flex-col justify-between rounded-xl bg-white p-4 ring-1 ring-stone-200">
+            <a href={`/store/category/${c.slug}/`} class="flex h-full flex-col justify-between rounded-sm bg-white p-4 ring-1 ring-stone-200">
               <div>
                 <p class="text-base font-extrabold text-forest-950">{c.name}</p>
                 <p class="mt-1 text-[11px] leading-5 text-stone-600">{c.groupNames.join(' · ')}</p>
@@ -38,23 +38,23 @@ const chips = ['الكل', ...Array.from(new Set(groups))];
         ))}
       </ul>
 
-      <div class="mt-8 rounded-xl bg-white p-4 ring-1 ring-stone-200" dir="rtl">
+      <div class="mt-8 rounded-sm bg-white p-4 ring-1 ring-stone-200" dir="rtl">
         <div id="search">
           <input type="search" placeholder="ابحث في التصميمات (مثال: رخام، زهور، مطابخ)" aria-label="ابحث في التصميمات"
-                 class="w-full rounded-lg border border-stone-300 bg-white px-4 py-3 text-sm text-forest-950 placeholder:text-stone-600 focus:outline-none focus-visible:outline-2 focus-visible:outline-gold-500" />
+                 class="w-full rounded-sm border border-stone-300 bg-white px-4 py-3 text-sm text-forest-950 placeholder:text-stone-600 focus:outline-none focus-visible:outline-2 focus-visible:outline-gold-500" />
         </div>
       </div>
 
       <div class="mt-4 flex flex-wrap gap-2 text-[12px] font-bold" id="filters">
         {chips.map((u, i) => (
-          <button class:list={['rounded-full px-4 py-2 ring-1', i === 0 ? 'bg-forest-900 text-white ring-forest-900' : 'bg-white text-forest-900 ring-stone-300']} data-use={u}>{u}</button>
+          <button class:list={['rounded-sm px-4 py-2 ring-1', i === 0 ? 'bg-forest-900 text-white ring-forest-900' : 'bg-white text-forest-900 ring-stone-300']} data-use={u}>{u}</button>
         ))}
       </div>
 
       <ul class="mt-6 flex flex-wrap justify-start gap-4" id="grid">
         {designs.map((d) => (
           <li data-use={d.group} class="w-[calc(50%-0.5rem)] sm:w-56">
-            <a href={`/store/design/${d.code}/`} class="card-frame block overflow-hidden rounded-xl bg-white ring-1 ring-stone-200">
+            <a href={`/store/design/${d.code}/`} class="card-frame block overflow-hidden rounded-sm bg-white ring-1 ring-stone-200">
               <img src={d.img.replace(/\.jpg$/, '-card-400.webp')} srcset={`${d.img.replace(/\.jpg$/, '-card-400.webp')} 400w, ${d.img.replace(/\.jpg$/, '-card.webp')} 800w`} sizes="(min-width: 768px) 22vw, 45vw" alt={d.title} width="800" height="800" class="aspect-square w-full object-cover" loading="lazy" decoding="async" />
               <div class="px-3 py-3">
                 <p class="text-[13px] font-bold text-forest-950">{d.title}</p>
@@ -111,8 +111,8 @@ const chips = ['الكل', ...Array.from(new Set(groups))];
     const items = document.querySelectorAll('#grid li');
     btns.forEach((b) => b.addEventListener('click', () => {
       const use = b.getAttribute('data-use');
-      btns.forEach((x) => { x.className = 'rounded-full px-4 py-2 ring-1 bg-white text-forest-900 ring-stone-300'; });
-      b.className = 'rounded-full px-4 py-2 ring-1 bg-forest-900 text-white ring-forest-900';
+      btns.forEach((x) => { x.className = 'rounded-sm px-4 py-2 ring-1 bg-white text-forest-900 ring-stone-300'; });
+      b.className = 'rounded-sm px-4 py-2 ring-1 bg-forest-900 text-white ring-forest-900';
       items.forEach((li) => { li.style.display = (use === 'الكل' || li.getAttribute('data-use') === use) ? '' : 'none'; });
     }));
   </script>
