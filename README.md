@@ -30,3 +30,11 @@ npm run shots        # يشغّل خادم محلي ويصوّر الصفحات 
 
 ## الخطوة الجاية
 صور حقيقية من شغله + اعتماد الأسعار والخامات + قرار الخدمات اللي تتحط في الصفحة الرئيسية.
+
+## النشر على GitHub Pages (الموقع بيتخدم تحت /newskin/)
+```bash
+node scripts/deploy-pages.mjs        # يبني الموقع ويجهّز dist-pages (لا يرفع حاجة)
+node scripts/pages-verify-all.mjs    # يفتح كل الصفحات تحت /newskin/ ويفحص الروابط والصور والخط والبحث
+```
+ثم يترفع محتوى `dist-pages/` على فرع `gh-pages` (المصدر على `main`).
+السكريبت بيعمل: بناء (css + astro + pagefind)، إضافة `/newskin/` لكل مسار، إزالة الـ service worker، حذف نسخ JPEG/PNG الكبيرة اللي مفيش صفحة بتستخدمها، `sitemap.xml` و`robots.txt`، و`.nojekyll`، وبعدين فحص ذاتي بيفشل لو فيه مسار من الجذر لسه موجود. لو الدومين اتغير: `--origin` و`--base`.

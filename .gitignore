@@ -4,3 +4,6 @@ previews/
 
 # deploy artifacts: the zip is a build output, keep it out of git
 deploy/*.zip
+
+# GitHub Pages deploy output
+dist-pages/

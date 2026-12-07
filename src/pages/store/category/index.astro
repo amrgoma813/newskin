@@ -69,31 +69,42 @@ const chips = ['الكل', ...Array.from(new Set(groups))];
     </div>
   </section>
   <script>
-    let pfLoaded = false;
-    const loadSearch = () => {
-      if (pfLoaded) return;
-      pfLoaded = true;
+    // Search: the pagefind UI replaces the static input as soon as it has loaded (on idle, so a
+    // slow connection still shows a usable box). The static input exists only for the no-JS case.
+    const searchBox = document.getElementById('search');
+    const mountSearch = () => {
+      if (!searchBox || window.__pfMounted) return;
+      window.__pfMounted = true;
+      const css = document.createElement('link');
+      css.rel = 'stylesheet';
+      css.href = '/pagefind/pagefind-ui.css';
+      document.head.appendChild(css);
       const pf = document.createElement('script');
       pf.src = '/pagefind/pagefind-ui.js';
       pf.onload = () => {
+        const typed = searchBox.querySelector('input')?.value || '';
+        searchBox.innerHTML = '';
         new window.PagefindUI({
-        element: '#search',
-        showSubResults: true,
-        translations: {
-          placeholder: 'ابحث في التصميمات (مثال: رخام، زهور، NS-MRB-0001)',
-          zero_results: 'مفيش نتائج لـ [SEARCH_TERM]',
-          many_results: '[COUNT] نتيجة لـ [SEARCH_TERM]',
-          one_result: 'نتيجة واحدة لـ [SEARCH_TERM]',
-          searching: 'بيدوّر...',
+          element: '#search',
+          showSubResults: true,
+          showImages: false,
+          translations: {
+            placeholder: 'ابحث في التصميمات (مثال: رخام، زهور، NS-MRB-0001)',
+            zero_results: 'مفيش نتائج لـ [SEARCH_TERM]',
+            many_results: '[COUNT] نتيجة لـ [SEARCH_TERM]',
+            one_result: 'نتيجة واحدة لـ [SEARCH_TERM]',
+            searching: 'بيدوّر...',
+            clear_search: 'امسح',
           },
         });
+        const box = searchBox.querySelector('.pagefind-ui__search-input');
+        if (box && typed) { box.value = typed; box.dispatchEvent(new Event('input', { bubbles: true })); box.focus(); }
       };
       document.body.appendChild(pf);
     };
-    const searchBox = document.getElementById('search');
     if (searchBox) {
-      searchBox.addEventListener('focusin', loadSearch, { once: true });
-      searchBox.addEventListener('pointerdown', loadSearch, { once: true });
+      searchBox.addEventListener('focusin', mountSearch, { once: true });
+      (window.requestIdleCallback || ((f) => setTimeout(f, 800)))(mountSearch);
     }
 
     const btns = document.querySelectorAll('#filters button');
